@@ -3,39 +3,37 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <meta name="theme-color" content="#07090E" />
+  <meta name="theme-color" content="#2563EB" />
   <meta name="description" content="KreatorFai Trip - Sistem Pendaftaran Open Trip, Private Trip, Pricelist Gunung Termurah & Layanan Antar Jemput Basecamp" />
   <title>KreatorFai Trip - Sistem Pendaftaran &amp; Manajemen Pendakian</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%230EA5E9'/%3E%3Cstop offset='50%25' stop-color='%233B82F6'/%3E%3Cstop offset='100%25' stop-color='%239333EA'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='120' height='120' rx='26' fill='%2307090E'/%3E%3Cpath d='M44 36 L52 21 Q55 16 62 16 L88 16 L44 47 Z' fill='url(%23g)'/%3E%3Cpath d='M48 66 Q52 62 60 63 L93 94 L66 94 Q60 94 56 89 L46 76 Z' fill='url(%23g)'/%3E%3Cpath d='M75 43 Q75 39 79 41 L103 55 Q107 57.5 103 60 L79 74 Q75 76 75 72 Z' fill='url(%23g)'/%3E%3Cpath d='M25 25 Q25 19 31 19 L39 19 Q44 19 44 25 L44 52 L89 29 L44 67 L25 94 Z' fill='%23FFFFFF'/%3E%3C/svg%3E" />
   <style>
     :root {
-      --bg-page: #F8FAFC;
-      --bg-card: #FFFFFF;
-      --bg-subtle: #F1F5F9;
+      --glass-bg: rgba(255, 255, 255, 0.56);
+      --glass-bg-strong: rgba(255, 255, 255, 0.74);
+      --glass-bg-soft: rgba(255, 255, 255, 0.42);
+      --glass-border: rgba(255, 255, 255, 0.85);
+      --glass-border-subtle: rgba(148, 163, 184, 0.28);
       --text-main: #0F172A;
-      --text-muted: #475569;
-      --text-light: #64748B;
-      --border: #E2E8F0;
-      --border-strong: #CBD5E1;
+      --text-muted: #334155;
+      --text-light: #475569;
       --primary: #2563EB;
       --primary-dark: #1D4ED8;
-      --primary-soft: #EFF6FF;
+      --primary-soft: rgba(239, 246, 255, 0.78);
       --accent: #7C3AED;
       --success: #059669;
-      --success-soft: #ECFDF5;
+      --success-soft: rgba(236, 253, 245, 0.78);
       --danger: #DC2626;
-      --danger-soft: #FEF2F2;
+      --danger-soft: rgba(254, 242, 242, 0.78);
       --warning: #D97706;
-      --warning-soft: #FFFBEB;
-      --radius-sm: 8px;
-      --radius-md: 12px;
-      --radius-lg: 16px;
-      --radius-xl: 20px;
+      --warning-soft: rgba(255, 251, 235, 0.8);
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 18px;
+      --radius-xl: 22px;
       --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-      --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.05);
-      --shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.05);
-      --shadow-md: 0 12px 28px rgba(15, 23, 42, 0.08);
-      --shadow-lg: 0 20px 40px rgba(37, 99, 235, 0.14);
+      --shadow-glass: 0 10px 32px rgba(30, 58, 138, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.88);
+      --shadow-glass-hover: 0 18px 40px rgba(37, 99, 235, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.94);
     }
 
     *, *::before, *::after {
@@ -45,7 +43,6 @@
     }
 
     html {
-      background-color: var(--bg-page);
       color: var(--text-main);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
       line-height: 1.5;
@@ -54,10 +51,114 @@
     }
 
     body {
-      background-color: var(--bg-page);
+      background: linear-gradient(135deg, #DBEAFE 0%, #E0E7FF 30%, #FCE7F3 60%, #CCFBF1 86%, #BAE6FD 100%);
+      background-attachment: fixed;
       color: var(--text-main);
       min-height: 100vh;
       overflow-x: clip;
+      position: relative;
+    }
+
+    /* ==================== ANIMATED WALLPAPER LAYER ==================== */
+    .wallpaper-scene {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 15% 18%, rgba(56, 189, 248, 0.40) 0%, transparent 45%),
+        radial-gradient(circle at 85% 22%, rgba(168, 85, 247, 0.32) 0%, transparent 46%),
+        radial-gradient(circle at 50% 85%, rgba(20, 184, 166, 0.34) 0%, transparent 50%),
+        linear-gradient(135deg, #DBEAFE 0%, #E0E7FF 34%, #F3E8FF 66%, #CCFBF1 100%);
+    }
+
+    .aurora-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(46px);
+      opacity: 0.7;
+      will-change: transform;
+    }
+
+    .aurora-orb.orb-1 {
+      width: 420px;
+      height: 420px;
+      top: -90px;
+      left: -80px;
+      background: radial-gradient(circle, rgba(14, 165, 233, 0.68), rgba(59, 130, 246, 0.14));
+      animation: floatOrb1 16s ease-in-out infinite alternate;
+    }
+
+    .aurora-orb.orb-2 {
+      width: 460px;
+      height: 460px;
+      top: 12%;
+      right: -110px;
+      background: radial-gradient(circle, rgba(139, 92, 246, 0.58), rgba(236, 72, 153, 0.16));
+      animation: floatOrb2 20s ease-in-out infinite alternate;
+    }
+
+    .aurora-orb.orb-3 {
+      width: 390px;
+      height: 390px;
+      bottom: -80px;
+      left: 24%;
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.54), rgba(14, 165, 233, 0.15));
+      animation: floatOrb3 18s ease-in-out infinite alternate;
+    }
+
+    .cursor-aurora {
+      position: absolute;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(59, 130, 246, 0.25) 0%, rgba(168, 85, 247, 0.12) 45%, transparent 72%);
+      transform: translate3d(-50%, -50%, 0);
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+    }
+
+    .wallpaper-grid-pattern {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.32) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.32) 1px, transparent 1px);
+      background-size: 44px 44px;
+      mask-image: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.65) 15%, transparent 82%);
+      -webkit-mask-image: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.65) 15%, transparent 82%);
+    }
+
+    .wallpaper-mountains {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 36vh;
+      min-height: 210px;
+      opacity: 0.4;
+    }
+
+    @keyframes floatOrb1 {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(85px, 55px, 0) scale(1.12); }
+    }
+
+    @keyframes floatOrb2 {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(-90px, 70px, 0) scale(1.08); }
+    }
+
+    @keyframes floatOrb3 {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(65px, -60px, 0) scale(1.14); }
+    }
+
+    #auth-screen,
+    #main-app {
+      position: relative;
+      z-index: 1;
     }
 
     img, svg {
@@ -110,7 +211,7 @@
       min-height: 44px;
       padding: 10px 18px;
       border-radius: var(--radius-sm);
-      font-weight: 600;
+      font-weight: 700;
       font-size: 14px;
       text-decoration: none;
       transition: transform 0.25s var(--ease-out), background-color 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out), border-color 0.25s var(--ease-out);
@@ -123,21 +224,26 @@
     }
 
     .btn-primary {
-      background: linear-gradient(135deg, #0EA5E9 0%, #2563EB 50%, #7C3AED 100%);
+      background: linear-gradient(135deg, #0EA5E9 0%, #2563EB 52%, #7C3AED 100%);
       color: #FFFFFF;
-      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.28);
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.28);
     }
 
     .btn-outline {
-      background: #FFFFFF;
+      background: rgba(255, 255, 255, 0.65);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       color: var(--text-main);
-      border: 1px solid var(--border-strong);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
     }
 
     .btn-soft {
-      background: var(--primary-soft);
+      background: rgba(239, 246, 255, 0.78);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       color: var(--primary);
-      border: 1px solid #DBEAFE;
+      border: 1px solid rgba(191, 219, 254, 0.85);
     }
 
     .btn-success {
@@ -146,9 +252,9 @@
     }
 
     .btn-danger {
-      background: var(--danger-soft);
+      background: rgba(254, 242, 242, 0.82);
       color: var(--danger);
-      border: 1px solid #FECACA;
+      border: 1px solid rgba(254, 202, 202, 0.9);
     }
 
     .btn-sm {
@@ -164,16 +270,16 @@
     @media (hover: hover) and (pointer: fine) {
       .btn-primary:hover {
         transform: translateY(-2px);
-        box-shadow: 0 8px 22px rgba(37, 99, 235, 0.36);
+        box-shadow: 0 10px 24px rgba(37, 99, 235, 0.36);
       }
       .btn-outline:hover {
-        background: var(--bg-subtle);
+        background: rgba(255, 255, 255, 0.9);
         border-color: var(--primary);
         color: var(--primary);
         transform: translateY(-1px);
       }
       .btn-soft:hover {
-        background: #DBEAFE;
+        background: rgba(219, 234, 254, 0.92);
         transform: translateY(-1px);
       }
       .btn-success:hover {
@@ -181,7 +287,7 @@
         transform: translateY(-1px);
       }
       .btn-danger:hover {
-        background: #FEE2E2;
+        background: rgba(254, 226, 226, 0.95);
         transform: translateY(-1px);
       }
     }
@@ -196,7 +302,7 @@
 
     .form-label {
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--text-main);
     }
 
@@ -209,18 +315,21 @@
       width: 100%;
       min-height: 44px;
       padding: 10px 14px;
-      background: #FFFFFF;
-      border: 1px solid var(--border-strong);
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(148, 163, 184, 0.42);
       border-radius: var(--radius-sm);
       font-size: 15px;
       color: var(--text-main);
-      transition: border-color 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out);
+      transition: border-color 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out), background-color 0.2s;
     }
 
     .form-control:focus {
       outline: none;
+      background: rgba(255, 255, 255, 0.96);
       border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16);
     }
 
     textarea.form-control {
@@ -252,68 +361,84 @@
 
     @media (hover: hover) and (pointer: fine) {
       .password-toggle:hover {
-        background: var(--bg-subtle);
+        background: rgba(255, 255, 255, 0.75);
         color: var(--text-main);
       }
     }
 
-    /* ==================== AUTH SCREEN ==================== */
+    /* ==================== AUTH SCREEN (CLEAR FROSTED GLASS) ==================== */
     #auth-screen {
       min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 24px 16px;
-      background: radial-gradient(circle at top right, #EFF6FF 0%, #F8FAFC 55%, #FFFFFF 100%);
     }
 
     .auth-shell {
       width: 100%;
       max-width: 960px;
-      background: #FFFFFF;
-      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.44);
+      backdrop-filter: blur(22px) saturate(175%);
+      -webkit-backdrop-filter: blur(22px) saturate(175%);
+      border: 1px solid rgba(255, 255, 255, 0.88);
       border-radius: var(--radius-xl);
-      box-shadow: var(--shadow-md);
+      box-shadow: var(--shadow-glass);
       overflow: hidden;
       display: grid;
       grid-template-columns: 1fr 1.15fr;
     }
 
+    /* Kotak luar bagian login: Transparan Blur Jelas & Terang */
     .auth-brand {
-      background: #07090E;
-      color: #FFFFFF;
-      padding: 34px 28px;
+      background: linear-gradient(
+        155deg,
+        rgba(255, 255, 255, 0.62) 0%,
+        rgba(239, 246, 255, 0.46) 52%,
+        rgba(243, 232, 255, 0.52) 100%
+      );
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      border-right: 1px solid rgba(255, 255, 255, 0.82);
+      color: var(--text-main);
+      padding: 32px 26px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 20px;
+      gap: 18px;
       position: relative;
       overflow: hidden;
     }
 
+    /* Kotak logo di dalam auth-brand: Transparan Blur Bersih */
     .auth-logo-card {
-      background: #05060A;
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.68);
+      backdrop-filter: blur(16px) saturate(175%);
+      -webkit-backdrop-filter: blur(16px) saturate(175%);
+      border: 1px solid rgba(255, 255, 255, 0.94);
       border-radius: var(--radius-lg);
       padding: 18px 16px;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 10px 26px rgba(37, 99, 235, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.95);
     }
 
     .auth-brand h1 {
       font-size: 24px;
       font-weight: 800;
       line-height: 1.25;
-      margin-top: 14px;
+      margin-top: 16px;
       letter-spacing: -0.02em;
+      color: var(--text-main);
     }
 
     .auth-brand p {
       font-size: 13.5px;
-      color: rgba(255, 255, 255, 0.8);
+      color: var(--text-muted);
+      font-weight: 500;
       margin-top: 8px;
+      line-height: 1.55;
     }
 
     .auth-features {
@@ -327,23 +452,30 @@
       align-items: center;
       gap: 10px;
       font-size: 12.5px;
-      background: rgba(255, 255, 255, 0.07);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      padding: 9px 12px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.68);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      padding: 10px 12px;
       border-radius: var(--radius-sm);
-      color: #F1F5F9;
+      color: var(--text-main);
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
     }
 
     .auth-panel {
       padding: 32px 30px;
-      background: #FFFFFF;
+      background: rgba(255, 255, 255, 0.56);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
     }
 
     .role-switcher {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
-      background: var(--bg-subtle);
+      background: rgba(255, 255, 255, 0.62);
+      border: 1px solid rgba(255, 255, 255, 0.9);
       padding: 5px;
       border-radius: var(--radius-md);
       margin-bottom: 20px;
@@ -363,9 +495,9 @@
     }
 
     .role-btn.active {
-      background: #FFFFFF;
+      background: rgba(255, 255, 255, 0.95);
       color: var(--primary);
-      box-shadow: var(--shadow-xs);
+      box-shadow: 0 2px 10px rgba(37, 99, 235, 0.14);
     }
 
     .guest-subtabs {
@@ -373,7 +505,7 @@
       grid-template-columns: repeat(3, 1fr);
       gap: 6px;
       margin-bottom: 18px;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--glass-border-subtle);
       padding-bottom: 10px;
     }
 
@@ -381,16 +513,17 @@
       padding: 8px 6px;
       border-radius: var(--radius-sm);
       font-size: 12.5px;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--text-muted);
-      background: var(--bg-subtle);
+      background: rgba(255, 255, 255, 0.58);
+      border: 1px solid rgba(255, 255, 255, 0.85);
       transition: all 0.2s var(--ease-out);
     }
 
     .subtab-btn.active {
-      background: var(--primary-soft);
+      background: rgba(239, 246, 255, 0.95);
       color: var(--primary);
-      border: 1px solid #BFDBFE;
+      border-color: #93C5FD;
     }
 
     .auth-links {
@@ -405,19 +538,21 @@
 
     .link-btn {
       color: var(--primary);
-      font-weight: 600;
+      font-weight: 700;
       text-decoration: underline;
       text-underline-offset: 3px;
     }
 
-    /* ==================== TOP NAVBAR ==================== */
+    /* ==================== TOP NAVBAR (GLASS) ==================== */
     .topbar {
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(255, 255, 255, 0.95);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.58);
+      backdrop-filter: blur(18px) saturate(170%);
+      -webkit-backdrop-filter: blur(18px) saturate(170%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
     }
 
     .topbar-inner {
@@ -439,14 +574,15 @@
     .brand-icon-box {
       width: 44px;
       height: 44px;
-      border-radius: 11px;
-      background: #07090E;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.95);
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
       padding: 4px;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.16);
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.12);
     }
 
     .brand-title {
@@ -468,7 +604,7 @@
     .brand-sub {
       font-size: 11.5px;
       color: var(--text-light);
-      font-weight: 500;
+      font-weight: 600;
     }
 
     .topbar-actions {
@@ -486,15 +622,15 @@
       border-radius: 999px;
       font-size: 11.5px;
       font-weight: 700;
-      background: var(--bg-subtle);
+      background: rgba(255, 255, 255, 0.65);
       color: var(--text-muted);
-      border: 1px solid var(--border);
+      border: 1px solid rgba(255, 255, 255, 0.85);
     }
 
     .cloud-pill.connected {
-      background: var(--success-soft);
+      background: rgba(236, 253, 245, 0.85);
       color: var(--success);
-      border-color: #A7F3D0;
+      border-color: #6EE7B7;
     }
 
     .cloud-dot {
@@ -510,10 +646,10 @@
       gap: 8px;
       padding: 6px 12px;
       border-radius: 999px;
-      background: var(--bg-subtle);
-      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.68);
+      border: 1px solid rgba(255, 255, 255, 0.88);
       font-size: 12.5px;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--text-main);
     }
 
@@ -522,26 +658,28 @@
       border-radius: 999px;
       font-size: 11px;
       font-weight: 700;
-      background: var(--primary-soft);
+      background: rgba(219, 234, 254, 0.85);
       color: var(--primary);
     }
 
     .role-tag.admin {
-      background: #FEF3C7;
+      background: rgba(254, 243, 199, 0.9);
       color: #92400E;
     }
 
-    /* ==================== HERO & CATALOG SHOWCASE SLIDER ==================== */
+    /* ==================== HERO & CLEAN GLASS SLIDER BOX ==================== */
     .hero-section {
       padding: 22px 0 12px;
     }
 
     .hero-card {
-      background: #FFFFFF;
-      border: 1px solid var(--border);
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px) saturate(165%);
+      -webkit-backdrop-filter: blur(18px) saturate(165%);
+      border: 1px solid var(--glass-border);
       border-radius: var(--radius-xl);
       padding: 24px;
-      box-shadow: var(--shadow-sm);
+      box-shadow: var(--shadow-glass);
       display: grid;
       grid-template-columns: 1.15fr 1.1fr;
       gap: 24px;
@@ -552,14 +690,15 @@
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      background: linear-gradient(90deg, #EFF6FF, #F5F3FF);
+      background: rgba(255, 255, 255, 0.72);
       color: var(--primary);
-      border: 1px solid #DBEAFE;
-      padding: 6px 12px;
+      border: 1px solid rgba(191, 219, 254, 0.9);
+      padding: 6px 13px;
       border-radius: 999px;
       font-size: 12px;
       font-weight: 700;
       margin-bottom: 12px;
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.08);
     }
 
     .hero-card h2 {
@@ -588,13 +727,16 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: var(--bg-subtle);
-      border: 1px solid var(--border);
-      padding: 5px 10px;
-      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.68);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      padding: 6px 11px;
+      border-radius: 9px;
       font-size: 12px;
       font-weight: 700;
       color: var(--text-main);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
     }
 
     .hero-cta-row {
@@ -604,42 +746,17 @@
       margin-top: 18px;
     }
 
-    /* Interactive Large Catalog Showcase Box */
+    /* Clean Transparent Glass Showcase Box */
     .hero-showcase-box {
       position: relative;
-      background: #F8FAFC;
-      border: 1px solid #CBD5E1;
+      background: rgba(255, 255, 255, 0.52);
+      backdrop-filter: blur(18px) saturate(170%);
+      -webkit-backdrop-filter: blur(18px) saturate(170%);
+      border: 1px solid rgba(255, 255, 255, 0.88);
       border-radius: var(--radius-lg);
       overflow: hidden;
-      box-shadow: var(--shadow-md);
+      box-shadow: var(--shadow-glass);
       user-select: none;
-    }
-
-    .showcase-topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 10px 14px;
-      background: #07090E;
-      color: #FFFFFF;
-      font-size: 12px;
-    }
-
-    .showcase-brand-mini {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      font-weight: 700;
-    }
-
-    .showcase-counter {
-      background: rgba(255, 255, 255, 0.14);
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
-      color: #E2E8F0;
     }
 
     .showcase-viewport {
@@ -668,15 +785,15 @@
     .showcase-slide {
       flex: 0 0 100%;
       width: 100%;
-      background: #FFFFFF;
+      background: transparent;
       display: flex;
       flex-direction: column;
     }
 
     .showcase-media {
       position: relative;
-      height: 175px;
-      background: linear-gradient(135deg, #DBEAFE, #EDE9FE);
+      height: 188px;
+      background: linear-gradient(135deg, rgba(191, 219, 254, 0.65), rgba(221, 214, 254, 0.65));
       overflow: hidden;
     }
 
@@ -690,38 +807,45 @@
 
     .showcase-badge-left {
       position: absolute;
-      top: 10px;
-      left: 10px;
-      background: rgba(7, 9, 14, 0.85);
-      color: #FFFFFF;
-      padding: 4px 10px;
+      top: 12px;
+      left: 12px;
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: var(--text-main);
+      padding: 4px 11px;
       border-radius: 999px;
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 800;
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      border: 1px solid rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
     }
 
     .showcase-badge-right {
       position: absolute;
-      top: 10px;
-      right: 10px;
-      background: rgba(255, 255, 255, 0.95);
+      top: 12px;
+      right: 12px;
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       color: var(--primary);
-      padding: 4px 10px;
+      padding: 4px 11px;
       border-radius: 999px;
       font-size: 11px;
       font-weight: 800;
-      border: 1px solid #BFDBFE;
+      border: 1px solid rgba(191, 219, 254, 0.95);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
     }
 
     .showcase-content {
-      padding: 14px 16px 16px;
+      padding: 15px 16px 16px;
       display: flex;
       flex-direction: column;
       gap: 10px;
+      background: rgba(255, 255, 255, 0.42);
     }
 
     .showcase-mtn-row {
@@ -745,11 +869,11 @@
     }
 
     .showcase-shuttle-pill {
-      background: var(--success-soft);
+      background: rgba(236, 253, 245, 0.82);
       color: var(--success);
-      border: 1px solid #A7F3D0;
-      padding: 3px 8px;
-      border-radius: 6px;
+      border: 1px solid rgba(167, 243, 208, 0.95);
+      padding: 4px 9px;
+      border-radius: 7px;
       font-size: 11px;
       font-weight: 700;
       white-space: nowrap;
@@ -762,9 +886,9 @@
     }
 
     .showcase-price-box {
-      background: var(--bg-page);
-      border: 1px solid var(--border);
-      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.64);
+      border: 1px solid rgba(255, 255, 255, 0.88);
+      border-radius: 9px;
       padding: 8px 10px;
     }
 
@@ -787,19 +911,22 @@
 
     .showcase-nav-btn {
       position: absolute;
-      top: 88px;
+      top: 94px;
       transform: translateY(-50%);
       width: 34px;
       height: 34px;
       border-radius: 50%;
-      background: rgba(7, 9, 14, 0.78);
-      color: #FFFFFF;
-      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: var(--text-main);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       z-index: 5;
-      transition: background-color 0.2s, transform 0.2s;
+      transition: background-color 0.2s, transform 0.2s, color 0.2s;
     }
 
     .showcase-nav-btn.prev {
@@ -812,7 +939,8 @@
 
     @media (hover: hover) and (pointer: fine) {
       .showcase-nav-btn:hover {
-        background: #2563EB;
+        background: var(--primary);
+        color: #FFFFFF;
         transform: translateY(-50%) scale(1.06);
       }
     }
@@ -822,9 +950,9 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding: 8px 14px 10px;
-      background: #F8FAFC;
-      border-top: 1px solid var(--border);
+      padding: 9px 14px 11px;
+      background: rgba(255, 255, 255, 0.52);
+      border-top: 1px solid rgba(255, 255, 255, 0.75);
     }
 
     .showcase-dots {
@@ -838,7 +966,7 @@
       width: 8px;
       height: 8px;
       border-radius: 999px;
-      background: #CBD5E1;
+      background: rgba(100, 116, 139, 0.35);
       transition: all 0.25s var(--ease-out);
     }
 
@@ -847,10 +975,13 @@
       background: linear-gradient(90deg, #0EA5E9, #2563EB, #7C3AED);
     }
 
-    .showcase-swipe-hint {
+    .showcase-slide-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
       font-size: 11px;
       color: var(--text-light);
-      font-weight: 600;
+      font-weight: 700;
     }
 
     .guide-grid {
@@ -861,21 +992,24 @@
     }
 
     .guide-card {
-      background: #FFFFFF;
-      border: 1px solid var(--border);
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px) saturate(160%);
+      -webkit-backdrop-filter: blur(16px) saturate(160%);
+      border: 1px solid var(--glass-border);
       border-radius: var(--radius-md);
-      padding: 14px;
-      transition: transform 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out), border-color 0.25s var(--ease-out);
+      padding: 15px;
+      box-shadow: var(--shadow-glass);
+      transition: transform 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out), background-color 0.25s var(--ease-out);
     }
 
     .guide-step {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 26px;
-      height: 26px;
+      width: 28px;
+      height: 28px;
       border-radius: 8px;
-      background: var(--primary-soft);
+      background: rgba(219, 234, 254, 0.85);
       color: var(--primary);
       font-size: 12px;
       font-weight: 800;
@@ -884,7 +1018,8 @@
 
     .guide-card h3 {
       font-size: 13.5px;
-      font-weight: 700;
+      font-weight: 800;
+      color: var(--text-main);
       margin-bottom: 4px;
     }
 
@@ -896,12 +1031,12 @@
     @media (hover: hover) and (pointer: fine) {
       .guide-card:hover {
         transform: translateY(-3px);
-        border-color: #BFDBFE;
-        box-shadow: var(--shadow-sm);
+        background: var(--glass-bg-strong);
+        box-shadow: var(--shadow-glass-hover);
       }
     }
 
-    /* ==================== STATS BAR ==================== */
+    /* ==================== STATS BAR (GLASS) ==================== */
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(6, 1fr);
@@ -910,17 +1045,20 @@
     }
 
     .stat-card {
-      background: #FFFFFF;
-      border: 1px solid var(--border);
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px) saturate(160%);
+      -webkit-backdrop-filter: blur(16px) saturate(160%);
+      border: 1px solid var(--glass-border);
       border-radius: var(--radius-md);
       padding: 14px;
-      transition: transform 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out), border-color 0.25s var(--ease-out);
+      box-shadow: var(--shadow-glass);
+      transition: transform 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out), background-color 0.25s var(--ease-out);
     }
 
     .stat-label {
       font-size: 12px;
       color: var(--text-light);
-      font-weight: 600;
+      font-weight: 700;
     }
 
     .stat-value {
@@ -933,12 +1071,12 @@
     @media (hover: hover) and (pointer: fine) {
       .stat-card:hover {
         transform: translateY(-3px);
-        border-color: #BFDBFE;
-        box-shadow: var(--shadow-sm);
+        background: var(--glass-bg-strong);
+        box-shadow: var(--shadow-glass-hover);
       }
     }
 
-    /* ==================== TABS NAVIGATION ==================== */
+    /* ==================== TABS NAVIGATION (GLASS) ==================== */
     .tabs-bar {
       display: flex;
       gap: 8px;
@@ -955,36 +1093,40 @@
       min-height: 42px;
       padding: 9px 16px;
       border-radius: 999px;
-      background: #FFFFFF;
-      border: 1px solid var(--border);
+      background: var(--glass-bg);
+      backdrop-filter: blur(14px) saturate(150%);
+      -webkit-backdrop-filter: blur(14px) saturate(150%);
+      border: 1px solid var(--glass-border);
       font-size: 13.5px;
       font-weight: 700;
       color: var(--text-muted);
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
       transition: all 0.22s var(--ease-out);
     }
 
     .tab-btn.active {
-      background: var(--primary);
+      background: linear-gradient(135deg, #0EA5E9 0%, #2563EB 55%, #7C3AED 100%);
       color: #FFFFFF;
-      border-color: var(--primary);
-      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+      border-color: transparent;
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.28);
     }
 
     @media (hover: hover) and (pointer: fine) {
       .tab-btn:not(.active):hover {
-        border-color: var(--primary);
+        background: var(--glass-bg-strong);
         color: var(--primary);
-        background: var(--primary-soft);
       }
     }
 
-    /* ==================== FILTER & CATALOG ==================== */
+    /* ==================== FILTER & GLASS CATALOG ==================== */
     .section-card {
-      background: #FFFFFF;
-      border: 1px solid var(--border);
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px) saturate(165%);
+      -webkit-backdrop-filter: blur(18px) saturate(165%);
+      border: 1px solid var(--glass-border);
       border-radius: var(--radius-lg);
       padding: 20px;
-      box-shadow: var(--shadow-xs);
+      box-shadow: var(--shadow-glass);
       margin-bottom: 24px;
     }
 
@@ -1044,24 +1186,26 @@
       white-space: nowrap;
       padding: 6px 13px;
       border-radius: 999px;
-      background: var(--bg-subtle);
-      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.62);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.85);
       font-size: 12.5px;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--text-muted);
       transition: all 0.2s var(--ease-out);
     }
 
     .chip-btn.active {
-      background: var(--text-main);
+      background: linear-gradient(135deg, #2563EB, #7C3AED);
       color: #FFFFFF;
-      border-color: var(--text-main);
+      border-color: transparent;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
     }
 
     @media (hover: hover) and (pointer: fine) {
       .chip-btn:not(.active):hover {
-        background: var(--primary-soft);
-        border-color: #BFDBFE;
+        background: rgba(255, 255, 255, 0.9);
         color: var(--primary);
       }
     }
@@ -1073,20 +1217,23 @@
     }
 
     .mtn-card {
-      background: #FFFFFF;
-      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.56);
+      backdrop-filter: blur(18px) saturate(170%);
+      -webkit-backdrop-filter: blur(18px) saturate(170%);
+      border: 1px solid rgba(255, 255, 255, 0.88);
       border-radius: var(--radius-lg);
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      transition: transform 0.28s var(--ease-out), box-shadow 0.28s var(--ease-out), border-color 0.28s var(--ease-out);
+      box-shadow: var(--shadow-glass);
+      transition: transform 0.28s var(--ease-out), box-shadow 0.28s var(--ease-out), background-color 0.28s var(--ease-out);
     }
 
     @media (hover: hover) and (pointer: fine) {
       .mtn-card:hover {
         transform: translateY(-5px);
-        border-color: #93C5FD;
-        box-shadow: var(--shadow-lg);
+        background: rgba(255, 255, 255, 0.74);
+        box-shadow: var(--shadow-glass-hover);
       }
       .mtn-card:hover .mtn-media-inner {
         transform: scale(1.045);
@@ -1096,7 +1243,7 @@
     .mtn-media {
       position: relative;
       height: 156px;
-      background: linear-gradient(135deg, #DBEAFE, #E0E7FF);
+      background: linear-gradient(135deg, rgba(219, 234, 254, 0.75), rgba(224, 231, 255, 0.75));
       overflow: hidden;
     }
 
@@ -1111,13 +1258,15 @@
       position: absolute;
       top: 10px;
       right: 10px;
-      background: rgba(255, 255, 255, 0.94);
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       color: var(--primary);
       padding: 4px 10px;
       border-radius: 999px;
       font-size: 11.5px;
-      font-weight: 700;
-      border: 1px solid #BFDBFE;
+      font-weight: 800;
+      border: 1px solid rgba(255, 255, 255, 0.95);
     }
 
     .mtn-body {
@@ -1136,7 +1285,7 @@
 
     .mtn-via {
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--primary);
     }
 
@@ -1147,11 +1296,12 @@
     }
 
     .pkg-box {
-      border: 1px solid var(--border);
+      border: 1px solid rgba(255, 255, 255, 0.88);
       border-radius: var(--radius-sm);
       padding: 10px;
-      background: var(--bg-page);
-      transition: border-color 0.2s var(--ease-out), background-color 0.2s var(--ease-out);
+      background: rgba(255, 255, 255, 0.58);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
     }
 
     .pkg-tag {
@@ -1178,17 +1328,19 @@
       padding: 8px 10px;
       font-size: 11.5px;
       line-height: 1.45;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
     }
 
     .inc-block {
       background: var(--success-soft);
-      border: 1px solid #A7F3D0;
+      border: 1px solid rgba(167, 243, 208, 0.9);
       color: #065F46;
     }
 
     .exc-block {
       background: var(--danger-soft);
-      border: 1px solid #FECACA;
+      border: 1px solid rgba(254, 202, 202, 0.9);
       color: #991B1B;
     }
 
@@ -1199,7 +1351,8 @@
     }
 
     .mtn-participants-mini {
-      background: var(--bg-subtle);
+      background: rgba(255, 255, 255, 0.56);
+      border: 1px solid rgba(255, 255, 255, 0.82);
       border-radius: var(--radius-sm);
       padding: 8px 10px;
       font-size: 12px;
@@ -1219,7 +1372,7 @@
       gap: 6px;
     }
 
-    /* ==================== REGISTRATION 2-COLUMN ==================== */
+    /* ==================== REGISTRATION 2-COLUMN (GLASS) ==================== */
     .reg-layout {
       display: grid;
       grid-template-columns: 1.4fr 1fr;
@@ -1228,11 +1381,14 @@
     }
 
     .form-block {
-      background: #FFFFFF;
-      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.58);
+      backdrop-filter: blur(14px) saturate(155%);
+      -webkit-backdrop-filter: blur(14px) saturate(155%);
+      border: 1px solid rgba(255, 255, 255, 0.88);
       border-radius: var(--radius-md);
       padding: 16px;
       margin-bottom: 14px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
     }
 
     .form-block-title {
@@ -1241,7 +1397,7 @@
       color: var(--text-main);
       margin-bottom: 12px;
       padding-bottom: 8px;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--glass-border-subtle);
       display: flex;
       align-items: center;
       gap: 8px;
@@ -1260,7 +1416,8 @@
     }
 
     .radio-card {
-      border: 1.5px solid var(--border-strong);
+      background: rgba(255, 255, 255, 0.6);
+      border: 1.5px solid rgba(255, 255, 255, 0.88);
       border-radius: var(--radius-sm);
       padding: 12px;
       cursor: pointer;
@@ -1272,12 +1429,12 @@
 
     .radio-card.selected {
       border-color: var(--primary);
-      background: var(--primary-soft);
+      background: rgba(239, 246, 255, 0.88);
     }
 
     .bank-box {
-      background: linear-gradient(135deg, #EFF6FF, #EEF2FF);
-      border: 1px solid #BFDBFE;
+      background: linear-gradient(135deg, rgba(239, 246, 255, 0.82), rgba(238, 242, 255, 0.82));
+      border: 1px solid rgba(191, 219, 254, 0.92);
       border-radius: var(--radius-md);
       padding: 14px;
       margin-bottom: 12px;
@@ -1303,16 +1460,18 @@
     .summary-sticky {
       position: sticky;
       top: 82px;
-      background: #FFFFFF;
-      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.62);
+      backdrop-filter: blur(18px) saturate(165%);
+      -webkit-backdrop-filter: blur(18px) saturate(165%);
+      border: 1px solid rgba(255, 255, 255, 0.9);
       border-radius: var(--radius-lg);
       padding: 18px;
-      box-shadow: var(--shadow-sm);
+      box-shadow: var(--shadow-glass);
     }
 
     .summary-price-box {
-      background: var(--primary-soft);
-      border: 1px solid #BFDBFE;
+      background: rgba(239, 246, 255, 0.78);
+      border: 1px solid rgba(191, 219, 254, 0.9);
       border-radius: var(--radius-md);
       padding: 14px;
       margin: 12px 0;
@@ -1324,20 +1483,22 @@
       align-items: center;
       font-size: 13.5px;
       padding: 6px 0;
-      border-bottom: 1px dashed var(--border);
+      border-bottom: 1px dashed rgba(148, 163, 184, 0.35);
     }
 
     .summary-row:last-child {
       border-bottom: none;
     }
 
-    /* ==================== TABLES & BADGES ==================== */
+    /* ==================== TABLES & BADGES (GLASS) ==================== */
     .privacy-banner {
       display: flex;
       align-items: center;
       gap: 10px;
-      background: var(--primary-soft);
-      border: 1px solid #BFDBFE;
+      background: rgba(239, 246, 255, 0.78);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(191, 219, 254, 0.9);
       color: #1E40AF;
       padding: 11px 14px;
       border-radius: var(--radius-sm);
@@ -1349,7 +1510,10 @@
     .table-wrap {
       width: 100%;
       overflow-x: auto;
-      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.56);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.85);
       border-radius: var(--radius-md);
     }
 
@@ -1357,27 +1521,27 @@
       width: 100%;
       border-collapse: collapse;
       min-width: 760px;
-      background: #FFFFFF;
+      background: transparent;
     }
 
     th, td {
       padding: 11px 12px;
       text-align: left;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.22);
       font-size: 13px;
       vertical-align: middle;
     }
 
     th {
-      background: var(--bg-subtle);
-      font-weight: 700;
+      background: rgba(255, 255, 255, 0.65);
+      font-weight: 800;
       color: var(--text-main);
       white-space: nowrap;
     }
 
     @media (hover: hover) and (pointer: fine) {
       tbody tr:hover {
-        background: #F8FAFC;
+        background: rgba(255, 255, 255, 0.55);
       }
     }
 
@@ -1392,12 +1556,12 @@
     }
 
     .badge-tektok {
-      background: #DBEAFE;
+      background: rgba(219, 234, 254, 0.88);
       color: #1E40AF;
     }
 
     .badge-camp {
-      background: #E0E7FF;
+      background: rgba(224, 231, 255, 0.88);
       color: #3730A3;
     }
 
@@ -1417,7 +1581,7 @@
     }
 
     .code-snippet-box {
-      background: #0F172A;
+      background: rgba(15, 23, 42, 0.9);
       color: #E2E8F0;
       padding: 10px 12px;
       border-radius: var(--radius-sm);
@@ -1428,14 +1592,13 @@
       word-break: break-all;
     }
 
-    /* Checklist box in hero edit modal */
     .route-checklist-box {
       max-height: 200px;
       overflow-y: auto;
-      border: 1px solid var(--border-strong);
+      border: 1px solid rgba(148, 163, 184, 0.4);
       border-radius: var(--radius-sm);
       padding: 8px;
-      background: var(--bg-page);
+      background: rgba(255, 255, 255, 0.55);
       display: grid;
       gap: 6px;
     }
@@ -1445,19 +1608,20 @@
       align-items: center;
       gap: 8px;
       padding: 6px 8px;
-      background: #FFFFFF;
-      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.9);
       border-radius: 6px;
       font-size: 12.5px;
       cursor: pointer;
     }
 
-    /* ==================== MODALS & TOAST ==================== */
+    /* ==================== MODALS & TOAST (GLASS) ==================== */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.55);
-      backdrop-filter: blur(3px);
+      background: rgba(15, 23, 42, 0.42);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
       z-index: 100;
       display: flex;
       align-items: center;
@@ -1467,13 +1631,16 @@
 
     .modal-card {
       width: 100%;
-      max-width: 600px;
+      max-width: 620px;
       max-height: 90dvh;
       overflow-y: auto;
-      background: #FFFFFF;
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.95);
       border-radius: var(--radius-lg);
       padding: 20px;
-      box-shadow: var(--shadow-lg);
+      box-shadow: 0 24px 48px rgba(15, 23, 42, 0.18);
     }
 
     .modal-header {
@@ -1482,7 +1649,7 @@
       justify-content: space-between;
       padding-bottom: 12px;
       margin-bottom: 14px;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--glass-border-subtle);
     }
 
     .modal-title {
@@ -1497,13 +1664,15 @@
       left: 20px;
       max-width: 420px;
       margin-left: auto;
-      background: #0F172A;
+      background: rgba(15, 23, 42, 0.9);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       color: #FFFFFF;
       padding: 13px 16px;
       border-radius: var(--radius-md);
       font-size: 13.5px;
       font-weight: 600;
-      box-shadow: var(--shadow-lg);
+      box-shadow: 0 16px 32px rgba(15, 23, 42, 0.22);
       z-index: 9999;
       display: flex;
       align-items: center;
@@ -1512,11 +1681,11 @@
     }
 
     .toast-box.error {
-      background: #991B1B;
+      background: rgba(153, 27, 27, 0.92);
     }
 
     .toast-box.success {
-      background: #065F46;
+      background: rgba(6, 95, 70, 0.92);
     }
 
     /* ==================== RESPONSIVE BREAKPOINTS ==================== */
@@ -1548,6 +1717,8 @@
       }
       .auth-brand {
         padding: 24px 20px;
+        border-right: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.85);
       }
       .auth-panel {
         padding: 22px 18px;
@@ -1593,39 +1764,59 @@
   </style>
 </head>
 <body>
+  <!-- ANIMATED AURORA & MOUNTAIN WALLPAPER -->
+  <div class="wallpaper-scene" aria-hidden="true">
+    <div class="aurora-orb orb-1"></div>
+    <div class="aurora-orb orb-2"></div>
+    <div class="aurora-orb orb-3"></div>
+    <div class="cursor-aurora" id="cursor-aurora"></div>
+    <div class="wallpaper-grid-pattern"></div>
+    <svg class="wallpaper-mountains" viewBox="0 0 1440 320" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="wpMtnBack" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#60A5FA" stop-opacity="0.38" />
+          <stop offset="50%" stop-color="#818CF8" stop-opacity="0.38" />
+          <stop offset="100%" stop-color="#C084FC" stop-opacity="0.38" />
+        </linearGradient>
+        <linearGradient id="wpMtnFront" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.30" />
+          <stop offset="55%" stop-color="#6366F1" stop-opacity="0.28" />
+          <stop offset="100%" stop-color="#2DD4BF" stop-opacity="0.30" />
+        </linearGradient>
+      </defs>
+      <path d="M0,260 L190,115 L360,210 L560,75 L780,195 L1010,65 L1230,180 L1440,95 L1440,320 L0,320 Z" fill="url(#wpMtnBack)" />
+      <path d="M0,290 L140,175 L310,255 L490,135 L690,245 L910,120 L1140,235 L1320,145 L1440,215 L1440,320 L0,320 Z" fill="url(#wpMtnFront)" />
+    </svg>
+  </div>
+
   <div id="scroll-progress" aria-hidden="true"></div>
 
-  <!-- ==================== AUTHENTICATION SCREEN ==================== -->
+  <!-- ==================== AUTHENTICATION SCREEN (TRANSPARENT GLASS) ==================== -->
   <section id="auth-screen">
     <div class="auth-shell">
       <div class="auth-brand">
         <div>
-          <!-- LOGO KREATORFAI SAMA PERSIS DENGAN GAMBAR LOGO -->
+          <!-- LOGO KREATORFAI ON CLEAR GLASS CARD -->
           <div class="auth-logo-card">
             <svg viewBox="0 0 280 185" width="230" height="152" role="img" aria-label="Logo KreatorFai">
               <defs>
                 <linearGradient id="kfGradAuth" x1="0%" y1="0%" x2="100%" y2="100%">
                   <stop offset="0%" stop-color="#0EA5E9" />
-                  <stop offset="50%" stop-color="#3B82F6" />
+                  <stop offset="50%" stop-color="#2563EB" />
                   <stop offset="100%" stop-color="#9333EA" />
                 </linearGradient>
                 <linearGradient id="kfWordAuth" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stop-color="#0EA5E9" />
-                  <stop offset="55%" stop-color="#3B82F6" />
-                  <stop offset="100%" stop-color="#9333EA" />
+                  <stop offset="0%" stop-color="#0284C7" />
+                  <stop offset="55%" stop-color="#2563EB" />
+                  <stop offset="100%" stop-color="#7C3AED" />
                 </linearGradient>
               </defs>
-              <!-- Sayap Atas Kanan -->
               <path d="M114 38 L124 20 Q128 14 136 14 L168 14 L114 52 Z" fill="url(#kfGradAuth)" />
-              <!-- Kaki Bawah Kanan -->
               <path d="M119 74 Q124 69 133 70 L173 108 L141 108 Q134 108 129 102 L117 86 Z" fill="url(#kfGradAuth)" />
-              <!-- Segitiga Play Kanan -->
               <path d="M153 46 Q153 41 158 43.5 L187 60.5 Q192 63.5 187 66.5 L158 83.5 Q153 86 153 81 Z" fill="url(#kfGradAuth)" />
-              <!-- Huruf K Putih Utama -->
-              <path d="M91 25 Q91 18 98 18 L108 18 Q114 18 114 25 L114 58 L169 30 L114 76 L91 108 Z" fill="#FFFFFF" />
-              <!-- Wordmark KreatorFai -->
+              <path d="M91 25 Q91 18 98 18 L108 18 Q114 18 114 25 L114 58 L169 30 L114 76 L91 108 Z" fill="#0F172A" />
               <text x="140" y="156" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="37" font-weight="800" letter-spacing="-0.8">
-                <tspan fill="#FFFFFF">Kreator</tspan><tspan fill="url(#kfWordAuth)">Fai</tspan>
+                <tspan fill="#0F172A">Kreator</tspan><tspan fill="url(#kfWordAuth)">Fai</tspan>
               </text>
             </svg>
           </div>
@@ -1634,20 +1825,20 @@
           <p>Paket pendakian paling hemat untuk 39 jalur gunung lengkap dengan layanan antar jemput langsung ke basecamp.</p>
           <div class="auth-features">
             <div class="auth-feature-item">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2.4">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2.5">
                 <polyline points="20 6 9 17 4 12" />
               </svg>
               <span>Pricelist Termurah 39 Jalur (Tektok &amp; Camp)</span>
             </div>
             <div class="auth-feature-item">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2.4">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2.5">
                 <path d="M5 17H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-1" />
                 <polygon points="12 15 17 21 7 21 12 15" />
               </svg>
               <span>Tersedia Layanan Antar Jemput Basecamp</span>
             </div>
             <div class="auth-feature-item">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2.4">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2.5">
                 <rect x="3" y="11" width="18" height="11" rx="2" />
                 <path d="M7 11V7a5 5 0 0 1 10 0v4" />
               </svg>
@@ -1794,7 +1985,7 @@
           </form>
         </div>
 
-        <!-- ADMIN AUTH FORM (TANPA PETUNJUK KREDENSIAL DI UI) -->
+        <!-- ADMIN AUTH FORM -->
         <div id="admin-auth-box" class="hidden">
           <form id="form-admin-login" autocomplete="off">
             <div class="form-group">
@@ -1837,20 +2028,19 @@
     <header class="topbar">
       <div class="container topbar-inner">
         <div class="brand-logo">
-          <!-- IKON LOGO KREATORFAI DI NAVBAR -->
           <div class="brand-icon-box" aria-hidden="true">
-            <svg viewBox="0 0 120 120" width="36" height="36">
+            <svg viewBox="0 0 120 120" width="34" height="34">
               <defs>
                 <linearGradient id="kfGradNav" x1="0%" y1="0%" x2="100%" y2="100%">
                   <stop offset="0%" stop-color="#0EA5E9" />
-                  <stop offset="50%" stop-color="#3B82F6" />
+                  <stop offset="50%" stop-color="#2563EB" />
                   <stop offset="100%" stop-color="#9333EA" />
                 </linearGradient>
               </defs>
               <path d="M44 36 L52 21 Q55 16 62 16 L88 16 L44 47 Z" fill="url(#kfGradNav)" />
               <path d="M48 66 Q52 62 60 63 L93 94 L66 94 Q60 94 56 89 L46 76 Z" fill="url(#kfGradNav)" />
               <path d="M75 43 Q75 39 79 41 L103 55 Q107 57.5 103 60 L79 74 Q75 76 75 72 Z" fill="url(#kfGradNav)" />
-              <path d="M25 25 Q25 19 31 19 L39 19 Q44 19 44 25 L44 52 L89 29 L44 67 L25 94 Z" fill="#FFFFFF" />
+              <path d="M25 25 Q25 19 31 19 L39 19 Q44 19 44 25 L44 52 L89 29 L44 67 L25 94 Z" fill="#0F172A" />
             </svg>
           </div>
           <div>
@@ -1878,10 +2068,9 @@
     </header>
 
     <main class="container">
-      <!-- HERO: UCAPAN SELAMAT DATANG & KOTAK BESAR SLIDER KATALOG -->
+      <!-- HERO: UCAPAN SELAMAT DATANG & KOTAK BESAR SLIDER KATALOG BERSIH -->
       <section class="hero-section">
         <div class="hero-card">
-          <!-- KIRI: UCAPAN SELAMAT DATANG & CAPTION MENARIK -->
           <div>
             <span class="hero-eyebrow" id="hero-eyebrow-text">Trip Pendakian Termurah + Antar Jemput Basecamp</span>
             <h2 id="hero-welcome-title">Selamat Datang di KreatorFai Trip</h2>
@@ -1889,42 +2078,19 @@
               Mau muncak tanpa ribet mikirin biaya mahal dan transportasi? Di KreatorFai Trip, Anda bisa nikmati paket Open Trip &amp; Private Trip paling murah untuk 39 jalur gunung populer di Pulau Jawa, lengkap dengan fasilitas antar jemput langsung ke basecamp! Cek tarif hemat Tektok maupun Camp di samping dan amankan kuota pendakian Anda sekarang.
             </p>
             <div class="hero-highlights">
-              <span class="hero-highlight-tag">Tarif Trip Paling Hemat</span>
-              <span class="hero-highlight-tag">Antar Jemput Basecamp</span>
-              <span class="hero-highlight-tag">Paket Tektok &amp; Camp Lengkap</span>
+              <span class="hero-highlight-tag" id="hero-tag-1">Tarif Trip Paling Hemat</span>
+              <span class="hero-highlight-tag" id="hero-tag-2">Antar Jemput Basecamp</span>
+              <span class="hero-highlight-tag" id="hero-tag-3">Paket Tektok &amp; Camp Lengkap</span>
             </div>
             <div class="hero-cta-row">
               <button type="button" class="btn btn-primary" data-action="switch-tab" data-tab="catalog">Lihat Katalog &amp; Pricelist</button>
               <button type="button" class="btn btn-outline" data-action="switch-tab" data-tab="register">Isi Form Pendaftaran</button>
-              <button type="button" class="btn btn-soft admin-only hidden" data-action="open-modal" data-modal="modal-hero-edit">Edit Sambutan &amp; Slide</button>
+              <button type="button" class="btn btn-soft admin-only hidden" data-action="open-modal" data-modal="modal-hero-edit">Edit Label &amp; Slide</button>
             </div>
           </div>
 
-          <!-- KANAN: KOTAK BESAR KATALOG BERGERAK OTOMATIS & BISA DIGESER -->
+          <!-- KOTAK BESAR SLIDER KATALOG (TANPA BAR HITAM & TANPA LOGO) -->
           <div class="hero-showcase-box" id="hero-showcase-box">
-            <div class="showcase-topbar">
-              <div class="showcase-brand-mini">
-                <svg viewBox="0 0 120 120" width="18" height="18" aria-hidden="true">
-                  <defs>
-                    <linearGradient id="kfGradBox" x1="0%" y1="0%" x2="100%" y2="100%">
-                      <stop offset="0%" stop-color="#0EA5E9" />
-                      <stop offset="50%" stop-color="#3B82F6" />
-                      <stop offset="100%" stop-color="#9333EA" />
-                    </linearGradient>
-                  </defs>
-                  <path d="M44 36 L52 21 Q55 16 62 16 L88 16 L44 47 Z" fill="url(#kfGradBox)" />
-                  <path d="M48 66 Q52 62 60 63 L93 94 L66 94 Q60 94 56 89 L46 76 Z" fill="url(#kfGradBox)" />
-                  <path d="M75 43 Q75 39 79 41 L103 55 Q107 57.5 103 60 L79 74 Q75 76 75 72 Z" fill="url(#kfGradBox)" />
-                  <path d="M25 25 Q25 19 31 19 L39 19 Q44 19 44 25 L44 52 L89 29 L44 67 L25 94 Z" fill="#FFFFFF" />
-                </svg>
-                <span>Katalog Unggulan KreatorFai</span>
-              </div>
-              <div style="display:flex;align-items:center;gap:6px;">
-                <span class="showcase-counter" id="showcase-counter">1 / 39</span>
-                <button type="button" class="btn btn-soft btn-sm admin-only hidden" style="min-height:26px;padding:2px 8px;font-size:11px;" data-action="open-modal" data-modal="modal-hero-edit">Edit</button>
-              </div>
-            </div>
-
             <div class="showcase-viewport" id="showcase-viewport">
               <button type="button" class="showcase-nav-btn prev" id="showcase-prev" aria-label="Slide katalog sebelumnya">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
@@ -1941,7 +2107,10 @@
 
             <div class="showcase-footer">
               <div class="showcase-dots" id="showcase-dots"></div>
-              <span class="showcase-swipe-hint">Geser kartu &harr;</span>
+              <div class="showcase-slide-meta">
+                <span id="showcase-counter">1 / 39</span>
+                <span>• Geser &harr;</span>
+              </div>
             </div>
           </div>
         </div>
@@ -1949,23 +2118,23 @@
         <div class="guide-grid">
           <div class="guide-card">
             <span class="guide-step">01</span>
-            <h3>Cek Gunung &amp; Harga</h3>
-            <p>Bandingkan tarif hemat, Include, dan Exclude paket Tektok maupun Camp di 39 jalur gunung.</p>
+            <h3 id="guide-step1-title">Cek Gunung &amp; Harga</h3>
+            <p id="guide-step1-desc">Bandingkan tarif hemat, Include, dan Exclude paket Tektok maupun Camp di 39 jalur gunung.</p>
           </div>
           <div class="guide-card">
             <span class="guide-step">02</span>
-            <h3>Isi Biodata &amp; Darurat</h3>
-            <p>Lengkapi data SIMAKSI, kontak darurat keluarga, tanggal pendakian, dan opsi antar jemput.</p>
+            <h3 id="guide-step2-title">Isi Biodata &amp; Darurat</h3>
+            <p id="guide-step2-desc">Lengkapi data SIMAKSI, kontak darurat keluarga, tanggal pendakian, dan opsi antar jemput.</p>
           </div>
           <div class="guide-card">
             <span class="guide-step">03</span>
-            <h3>Transfer BANK BRI</h3>
-            <p>Lakukan pembayaran DP/Lunas ke rekening BRI resmi dan unggah bukti transfer Anda.</p>
+            <h3 id="guide-step3-title">Transfer BANK BRI</h3>
+            <p id="guide-step3-desc">Lakukan pembayaran DP/Lunas ke rekening BRI resmi dan unggah bukti transfer Anda.</p>
           </div>
           <div class="guide-card">
             <span class="guide-step">04</span>
-            <h3>Pantau Kuota &amp; Jadwal</h3>
-            <p>Cek status pendaftaran peserta (dengan privasi sensor nama tamu) serta jadwal penjemputan.</p>
+            <h3 id="guide-step4-title">Pantau Kuota &amp; Jadwal</h3>
+            <p id="guide-step4-desc">Cek status pendaftaran peserta (dengan privasi sensor nama tamu) serta jadwal penjemputan.</p>
           </div>
         </div>
       </section>
@@ -2302,16 +2471,16 @@
     </main>
   </div>
 
-  <!-- ==================== MODAL: EDIT TAMPILAN AWAL & SLIDER KATALOG (ADMIN) ==================== -->
+  <!-- ==================== MODAL: EDIT TAMPILAN AWAL, LABEL & SLIDER (ADMIN) ==================== -->
   <div id="modal-hero-edit" class="modal-backdrop hidden" data-lenis-prevent>
     <div class="modal-card">
       <div class="modal-header">
-        <h3 class="modal-title">Edit Ucapan Selamat Datang &amp; Slide Katalog Awal</h3>
+        <h3 class="modal-title">Edit Ucapan, Label Tulisan &amp; Slide Katalog Awal</h3>
         <button type="button" class="btn btn-outline btn-sm" data-action="close-modal" data-modal="modal-hero-edit">Tutup</button>
       </div>
       <form id="form-hero-edit">
         <div class="form-group">
-          <label class="form-label" for="edit-hero-eyebrow">Label Badge Atas</label>
+          <label class="form-label" for="edit-hero-eyebrow">Label Badge Atas Sambutan</label>
           <input type="text" id="edit-hero-eyebrow" class="form-control" required />
         </div>
         <div class="form-group">
@@ -2319,8 +2488,80 @@
           <input type="text" id="edit-hero-title" class="form-control" required />
         </div>
         <div class="form-group">
-          <label class="form-label" for="edit-hero-caption">Caption Promosi Menarik (Harga Murah &amp; Antar Jemput)</label>
-          <textarea id="edit-hero-caption" class="form-control" rows="4" required></textarea>
+          <label class="form-label" for="edit-hero-caption">Caption Promosi Menarik</label>
+          <textarea id="edit-hero-caption" class="form-control" rows="3" required></textarea>
+        </div>
+
+        <div class="form-block">
+          <div class="form-block-title">Edit 3 Label Tulisan di Bawah Caption &amp; Label Slide</div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label" for="edit-hero-tag1">Label Kotak 1</label>
+              <input type="text" id="edit-hero-tag1" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="edit-hero-tag2">Label Kotak 2</label>
+              <input type="text" id="edit-hero-tag2" class="form-control" required />
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label" for="edit-hero-tag3">Label Kotak 3</label>
+              <input type="text" id="edit-hero-tag3" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="edit-slide-badge">Badge Kiri pada Slide</label>
+              <input type="text" id="edit-slide-badge" class="form-control" required />
+            </div>
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label" for="edit-slide-shuttle">Badge Antar Jemput pada Slide</label>
+            <input type="text" id="edit-slide-shuttle" class="form-control" required />
+          </div>
+        </div>
+
+        <div class="form-block">
+          <div class="form-block-title">Edit 4 Kartu Langkah Panduan (01 – 04)</div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label" for="edit-step1-title">Judul Langkah 01</label>
+              <input type="text" id="edit-step1-title" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="edit-step1-desc">Deskripsi Langkah 01</label>
+              <input type="text" id="edit-step1-desc" class="form-control" required />
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label" for="edit-step2-title">Judul Langkah 02</label>
+              <input type="text" id="edit-step2-title" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="edit-step2-desc">Deskripsi Langkah 02</label>
+              <input type="text" id="edit-step2-desc" class="form-control" required />
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label" for="edit-step3-title">Judul Langkah 03</label>
+              <input type="text" id="edit-step3-title" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="edit-step3-desc">Deskripsi Langkah 03</label>
+              <input type="text" id="edit-step3-desc" class="form-control" required />
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label" for="edit-step4-title">Judul Langkah 04</label>
+              <input type="text" id="edit-step4-title" class="form-control" required />
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label" for="edit-step4-desc">Deskripsi Langkah 04</label>
+              <input type="text" id="edit-step4-desc" class="form-control" required />
+            </div>
+          </div>
         </div>
 
         <div class="grid-2">
@@ -2605,21 +2846,44 @@
         }
       }
 
-      /* ==================== DEFAULT HERO & SLIDER CONFIG ==================== */
+      /* ==================== INTERACTIVE CURSOR GLOW ON WALLPAPER ==================== */
+      (function initCursorGlow() {
+        var glow = $id("cursor-aurora");
+        if (!glow) return;
+        window.addEventListener("pointermove", function (e) {
+          if (e.pointerType === "mouse") {
+            glow.style.left = e.clientX + "px";
+            glow.style.top = e.clientY + "px";
+          }
+        }, { passive: true });
+      })();
+
+      /* ==================== DEFAULT HERO & LABELS CONFIG ==================== */
       var DEFAULT_HERO_CONFIG = {
         eyebrow: "Trip Pendakian Termurah + Antar Jemput Basecamp",
         title: "Selamat Datang di KreatorFai Trip",
         caption: "Mau muncak tanpa ribet mikirin biaya mahal dan transportasi? Di KreatorFai Trip, Anda bisa nikmati paket Open Trip & Private Trip paling murah untuk 39 jalur gunung populer di Pulau Jawa, lengkap dengan fasilitas antar jemput langsung ke basecamp! Cek tarif hemat Tektok maupun Camp di samping dan amankan kuota pendakian Anda sekarang.",
+        tag1: "Tarif Trip Paling Hemat",
+        tag2: "Antar Jemput Basecamp",
+        tag3: "Paket Tektok & Camp Lengkap",
+        slideBadge: "Paket Hemat",
+        slideShuttle: "Antar Jemput Tersedia",
+        step1Title: "Cek Gunung & Harga",
+        step1Desc: "Bandingkan tarif hemat, Include, dan Exclude paket Tektok maupun Camp di 39 jalur gunung.",
+        step2Title: "Isi Biodata & Darurat",
+        step2Desc: "Lengkapi data SIMAKSI, kontak darurat keluarga, tanggal pendakian, dan opsi antar jemput.",
+        step3Title: "Transfer BANK BRI",
+        step3Desc: "Lakukan pembayaran DP/Lunas ke rekening BRI resmi dan unggah bukti transfer Anda.",
+        step4Title: "Pantau Kuota & Jadwal",
+        step4Desc: "Cek status pendaftaran peserta (dengan privasi sensor nama tamu) serta jadwal penjemputan.",
         mode: "ALL",
         selectedIds: [],
         intervalMs: 3500
       };
 
-      var heroConfig = readStorage(KEYS.HERO_CONFIG, null);
-      if (!heroConfig || typeof heroConfig !== "object") {
-        heroConfig = Object.assign({}, DEFAULT_HERO_CONFIG);
-        writeStorage(KEYS.HERO_CONFIG, heroConfig);
-      }
+      var savedHero = readStorage(KEYS.HERO_CONFIG, null);
+      var heroConfig = Object.assign({}, DEFAULT_HERO_CONFIG, savedHero && typeof savedHero === "object" ? savedHero : {});
+      writeStorage(KEYS.HERO_CONFIG, heroConfig);
 
       /* ==================== FIREBASE CLOUD SYNC ENGINE ==================== */
       function getFirebaseBaseUrl() {
@@ -2714,7 +2978,6 @@
 
           var changed = false;
 
-          // 1. Sync Routes
           if (fbRoutesRaw && fbRoutesRaw !== "__ERR__") {
             var cloudRoutes = normalizeFirebaseCollection(fbRoutesRaw);
             if (cloudRoutes.length > 0) {
@@ -2733,7 +2996,6 @@
             fbPut("routes", routeMap).catch(function () {});
           }
 
-          // 2. Sync Guest Accounts
           if (fbGuestsRaw && fbGuestsRaw !== "__ERR__") {
             var cloudGuests = normalizeFirebaseCollection(fbGuestsRaw);
             var mergedMap = {};
@@ -2750,7 +3012,6 @@
             }
           }
 
-          // 3. Sync Participants
           if (fbPartsRaw && fbPartsRaw !== "__ERR__") {
             var cloudParts = normalizeFirebaseCollection(fbPartsRaw);
             cloudParts.sort(function (a, b) {
@@ -2763,7 +3024,6 @@
             }
           }
 
-          // 4. Sync Hero Config (Ucapan Selamat Datang & Pengaturan Slide)
           if (fbHeroRaw && fbHeroRaw !== "__ERR__" && typeof fbHeroRaw === "object") {
             var mergedHero = Object.assign({}, DEFAULT_HERO_CONFIG, fbHeroRaw);
             if (!Array.isArray(mergedHero.selectedIds)) mergedHero.selectedIds = [];
@@ -2950,12 +3210,23 @@
       }
 
       function renderHeroAndShowcase() {
-        // 1. Update Welcome Greeting & Promo Caption
         if ($id("hero-eyebrow-text")) $id("hero-eyebrow-text").textContent = heroConfig.eyebrow || DEFAULT_HERO_CONFIG.eyebrow;
         if ($id("hero-welcome-title")) $id("hero-welcome-title").textContent = heroConfig.title || DEFAULT_HERO_CONFIG.title;
         if ($id("hero-welcome-caption")) $id("hero-welcome-caption").textContent = heroConfig.caption || DEFAULT_HERO_CONFIG.caption;
 
-        // 2. Render Slides inside Large Catalog Showcase Box
+        if ($id("hero-tag-1")) $id("hero-tag-1").textContent = heroConfig.tag1 || DEFAULT_HERO_CONFIG.tag1;
+        if ($id("hero-tag-2")) $id("hero-tag-2").textContent = heroConfig.tag2 || DEFAULT_HERO_CONFIG.tag2;
+        if ($id("hero-tag-3")) $id("hero-tag-3").textContent = heroConfig.tag3 || DEFAULT_HERO_CONFIG.tag3;
+
+        if ($id("guide-step1-title")) $id("guide-step1-title").textContent = heroConfig.step1Title || DEFAULT_HERO_CONFIG.step1Title;
+        if ($id("guide-step1-desc")) $id("guide-step1-desc").textContent = heroConfig.step1Desc || DEFAULT_HERO_CONFIG.step1Desc;
+        if ($id("guide-step2-title")) $id("guide-step2-title").textContent = heroConfig.step2Title || DEFAULT_HERO_CONFIG.step2Title;
+        if ($id("guide-step2-desc")) $id("guide-step2-desc").textContent = heroConfig.step2Desc || DEFAULT_HERO_CONFIG.step2Desc;
+        if ($id("guide-step3-title")) $id("guide-step3-title").textContent = heroConfig.step3Title || DEFAULT_HERO_CONFIG.step3Title;
+        if ($id("guide-step3-desc")) $id("guide-step3-desc").textContent = heroConfig.step3Desc || DEFAULT_HERO_CONFIG.step3Desc;
+        if ($id("guide-step4-title")) $id("guide-step4-title").textContent = heroConfig.step4Title || DEFAULT_HERO_CONFIG.step4Title;
+        if ($id("guide-step4-desc")) $id("guide-step4-desc").textContent = heroConfig.step4Desc || DEFAULT_HERO_CONFIG.step4Desc;
+
         showcaseSlides = getShowcaseRoutes();
         if (showcaseSlides.length === 0) return;
         if (showcaseIndex >= showcaseSlides.length) showcaseIndex = 0;
@@ -2963,6 +3234,9 @@
         var track = $id("showcase-track");
         var dotsWrap = $id("showcase-dots");
         if (!track || !dotsWrap) return;
+
+        var badgeLeftTxt = heroConfig.slideBadge || DEFAULT_HERO_CONFIG.slideBadge;
+        var shuttleBadgeTxt = heroConfig.slideShuttle || DEFAULT_HERO_CONFIG.slideShuttle;
 
         track.innerHTML = showcaseSlides.map(function (r) {
           var bookedCount = participants.filter(function (p) { return p.routeId === r.id; }).length;
@@ -2974,8 +3248,8 @@
             '<div class="showcase-slide">' +
               '<div class="showcase-media">' +
                 mediaHtml +
-                '<span class="showcase-badge-left">Paket Hemat</span>' +
-                '<span class="showcase-badge-right">' + bookedCount + ' Peserta Terdaftar</span>' +
+                '<span class="showcase-badge-left">' + escapeHtml(badgeLeftTxt) + "</span>" +
+                '<span class="showcase-badge-right">' + bookedCount + " Peserta Terdaftar</span>" +
               "</div>" +
               '<div class="showcase-content">' +
                 '<div class="showcase-mtn-row">' +
@@ -2983,7 +3257,7 @@
                     '<div class="showcase-mtn-name">' + escapeHtml(r.mountain) + "</div>" +
                     '<div class="showcase-mtn-via">' + escapeHtml(r.via) + "</div>" +
                   "</div>" +
-                  '<span class="showcase-shuttle-pill">Antar Jemput Tersedia</span>' +
+                  '<span class="showcase-shuttle-pill">' + escapeHtml(shuttleBadgeTxt) + "</span>" +
                 "</div>" +
                 '<div class="showcase-prices">' +
                   '<div class="showcase-price-box">' +
@@ -3001,7 +3275,6 @@
           );
         }).join("");
 
-        // Render up to 10 dots (windowed if >10 slides)
         var maxDots = Math.min(showcaseSlides.length, 10);
         var dotsHtml = "";
         for (var i = 0; i < maxDots; i++) {
@@ -3061,7 +3334,6 @@
         }
       }
 
-      /* Swipe & Mouse Drag Support on Showcase Viewport */
       (function initShowcaseSwipe() {
         var viewport = $id("showcase-viewport");
         var track = $id("showcase-track");
@@ -3103,7 +3375,6 @@
           startShowcaseAutoPlay();
         }
 
-        // Touch events (HP / Tablet)
         viewport.addEventListener("touchstart", function (e) {
           if (e.target.closest("button")) return;
           if (e.touches && e.touches.length === 1) {
@@ -3120,7 +3391,6 @@
         viewport.addEventListener("touchend", onDragEnd);
         viewport.addEventListener("touchcancel", onDragEnd);
 
-        // Mouse drag events (Laptop / Desktop)
         viewport.addEventListener("mousedown", function (e) {
           if (e.button !== 0 || e.target.closest("button")) return;
           onDragStart(e.clientX);
@@ -3139,7 +3409,6 @@
           if (!isPointerDragging) startShowcaseAutoPlay();
         });
 
-        // Prevent accidental click when finishing a swipe
         viewport.addEventListener("click", function (e) {
           if (didDragMove) {
             e.preventDefault();
@@ -3182,7 +3451,7 @@
         }
       }
 
-      /* ==================== AUTHENTICATION LOGIC (SYNCED WITH FIREBASE) ==================== */
+      /* ==================== AUTHENTICATION LOGIC ==================== */
       function switchAuthRole(role) {
         var isAdmin = role === "admin";
         $id("role-tab-guest").classList.toggle("active", !isAdmin);
@@ -3402,11 +3671,27 @@
         showToast("Kredensial Admin berhasil diperbarui.", "success");
       });
 
-      /* Admin Hero & Showcase Editor */
+      /* Admin Hero, Labels & Showcase Editor */
       function openHeroEditModal() {
         $id("edit-hero-eyebrow").value = heroConfig.eyebrow || DEFAULT_HERO_CONFIG.eyebrow;
         $id("edit-hero-title").value = heroConfig.title || DEFAULT_HERO_CONFIG.title;
         $id("edit-hero-caption").value = heroConfig.caption || DEFAULT_HERO_CONFIG.caption;
+
+        $id("edit-hero-tag1").value = heroConfig.tag1 || DEFAULT_HERO_CONFIG.tag1;
+        $id("edit-hero-tag2").value = heroConfig.tag2 || DEFAULT_HERO_CONFIG.tag2;
+        $id("edit-hero-tag3").value = heroConfig.tag3 || DEFAULT_HERO_CONFIG.tag3;
+        $id("edit-slide-badge").value = heroConfig.slideBadge || DEFAULT_HERO_CONFIG.slideBadge;
+        $id("edit-slide-shuttle").value = heroConfig.slideShuttle || DEFAULT_HERO_CONFIG.slideShuttle;
+
+        $id("edit-step1-title").value = heroConfig.step1Title || DEFAULT_HERO_CONFIG.step1Title;
+        $id("edit-step1-desc").value = heroConfig.step1Desc || DEFAULT_HERO_CONFIG.step1Desc;
+        $id("edit-step2-title").value = heroConfig.step2Title || DEFAULT_HERO_CONFIG.step2Title;
+        $id("edit-step2-desc").value = heroConfig.step2Desc || DEFAULT_HERO_CONFIG.step2Desc;
+        $id("edit-step3-title").value = heroConfig.step3Title || DEFAULT_HERO_CONFIG.step3Title;
+        $id("edit-step3-desc").value = heroConfig.step3Desc || DEFAULT_HERO_CONFIG.step3Desc;
+        $id("edit-step4-title").value = heroConfig.step4Title || DEFAULT_HERO_CONFIG.step4Title;
+        $id("edit-step4-desc").value = heroConfig.step4Desc || DEFAULT_HERO_CONFIG.step4Desc;
+
         $id("edit-hero-mode").value = heroConfig.mode || "ALL";
         $id("edit-hero-interval").value = String(heroConfig.intervalMs != null ? heroConfig.intervalMs : 3500);
 
@@ -3439,6 +3724,19 @@
           eyebrow: $id("edit-hero-eyebrow").value.trim(),
           title: $id("edit-hero-title").value.trim(),
           caption: $id("edit-hero-caption").value.trim(),
+          tag1: $id("edit-hero-tag1").value.trim(),
+          tag2: $id("edit-hero-tag2").value.trim(),
+          tag3: $id("edit-hero-tag3").value.trim(),
+          slideBadge: $id("edit-slide-badge").value.trim(),
+          slideShuttle: $id("edit-slide-shuttle").value.trim(),
+          step1Title: $id("edit-step1-title").value.trim(),
+          step1Desc: $id("edit-step1-desc").value.trim(),
+          step2Title: $id("edit-step2-title").value.trim(),
+          step2Desc: $id("edit-step2-desc").value.trim(),
+          step3Title: $id("edit-step3-title").value.trim(),
+          step3Desc: $id("edit-step3-desc").value.trim(),
+          step4Title: $id("edit-step4-title").value.trim(),
+          step4Desc: $id("edit-step4-desc").value.trim(),
           mode: $id("edit-hero-mode").value,
           selectedIds: pickedIds,
           intervalMs: Number($id("edit-hero-interval").value)
@@ -3452,13 +3750,13 @@
         if (getFirebaseBaseUrl()) {
           fbPut("heroConfig", heroConfig)
             .then(function () {
-              showToast("Tampilan awal & slide katalog tersimpan ke Firebase Cloud!", "success");
+              showToast("Tampilan awal, label tulisan & slide tersimpan ke Firebase Cloud!", "success");
             })
             .catch(function () {
               showToast("Tersimpan lokal, namun gagal sinkron ke Firebase.", "error");
             });
         } else {
-          showToast("Tampilan awal & slide katalog diperbarui.", "success");
+          showToast("Tampilan awal, label tulisan & slide diperbarui.", "success");
         }
       });
 
@@ -3509,14 +3807,14 @@
       function getMountainBannerSvg(title) {
         return (
           '<svg class="mtn-media-inner" viewBox="0 0 360 156" preserveAspectRatio="none" aria-hidden="true">' +
-            '<defs><linearGradient id="gCard" x1="0" y1="0" x2="0" y2="1">' +
-              '<stop offset="0%" stop-color="#DBEAFE"/><stop offset="100%" stop-color="#EEF2FF"/>' +
+            '<defs><linearGradient id="gCard" x1="0" y1="0" x2="1" y2="1">' +
+              '<stop offset="0%" stop-color="#93C5FD"/><stop offset="55%" stop-color="#A5B4FC"/><stop offset="100%" stop-color="#C4B5FD"/>' +
             '</linearGradient></defs>' +
             '<rect width="360" height="156" fill="url(#gCard)"/>' +
-            '<circle cx="295" cy="36" r="15" fill="#FDE047" opacity="0.85"/>' +
-            '<path d="M0 156 L72 64 L138 118 L205 42 L285 114 L325 74 L360 156 Z" fill="#93C5FD" opacity="0.55"/>' +
+            '<circle cx="295" cy="36" r="15" fill="#FDE047" opacity="0.9"/>' +
+            '<path d="M0 156 L72 64 L138 118 L205 42 L285 114 L325 74 L360 156 Z" fill="#60A5FA" opacity="0.65"/>' +
             '<path d="M0 156 L55 92 L125 156 L195 66 L278 156 L325 98 L360 156 Z" fill="#2563EB" opacity="0.88"/>' +
-            '<text x="16" y="142" fill="#FFFFFF" font-size="12" font-weight="700" opacity="0.95">' + escapeHtml(title) + '</text>' +
+            '<text x="16" y="142" fill="#FFFFFF" font-size="12" font-weight="700" opacity="0.96">' + escapeHtml(title) + '</text>' +
           '</svg>'
         );
       }
@@ -3808,7 +4106,6 @@
           }).join("");
         }
 
-        // Shuttle Table
         var shuttleList = participants.filter(function (p) {
           return p.shuttle && p.shuttle.indexOf("Ya") === 0;
         });
