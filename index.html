@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <meta name="theme-color" content="#FFFFFF" />
-  <meta name="description" content="KreatorFai Trip - Sistem Pendaftaran Open Trip, Private Trip, Pricelist Gunung & Manajemen Pendakian" />
+  <meta name="theme-color" content="#07090E" />
+  <meta name="description" content="KreatorFai Trip - Sistem Pendaftaran Open Trip, Private Trip, Pricelist Gunung Termurah & Layanan Antar Jemput Basecamp" />
   <title>KreatorFai Trip - Sistem Pendaftaran &amp; Manajemen Pendakian</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563EB'/%3E%3Cpath d='M6 23l7-11 4.5 6.5L21 13l5 10H6z' fill='%23FFFFFF'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%230EA5E9'/%3E%3Cstop offset='50%25' stop-color='%233B82F6'/%3E%3Cstop offset='100%25' stop-color='%239333EA'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='120' height='120' rx='26' fill='%2307090E'/%3E%3Cpath d='M44 36 L52 21 Q55 16 62 16 L88 16 L44 47 Z' fill='url(%23g)'/%3E%3Cpath d='M48 66 Q52 62 60 63 L93 94 L66 94 Q60 94 56 89 L46 76 Z' fill='url(%23g)'/%3E%3Cpath d='M75 43 Q75 39 79 41 L103 55 Q107 57.5 103 60 L79 74 Q75 76 75 72 Z' fill='url(%23g)'/%3E%3Cpath d='M25 25 Q25 19 31 19 L39 19 Q44 19 44 25 L44 52 L89 29 L44 67 L25 94 Z' fill='%23FFFFFF'/%3E%3C/svg%3E" />
   <style>
     :root {
       --bg-page: #F8FAFC;
@@ -20,7 +20,7 @@
       --primary: #2563EB;
       --primary-dark: #1D4ED8;
       --primary-soft: #EFF6FF;
-      --accent: #4F46E5;
+      --accent: #7C3AED;
       --success: #059669;
       --success-soft: #ECFDF5;
       --danger: #DC2626;
@@ -35,7 +35,7 @@
       --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.05);
       --shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.05);
       --shadow-md: 0 12px 28px rgba(15, 23, 42, 0.08);
-      --shadow-lg: 0 20px 40px rgba(37, 99, 235, 0.12);
+      --shadow-lg: 0 20px 40px rgba(37, 99, 235, 0.14);
     }
 
     *, *::before, *::after {
@@ -87,7 +87,7 @@
       left: 0;
       width: 0%;
       height: 3px;
-      background: linear-gradient(90deg, var(--primary), var(--accent));
+      background: linear-gradient(90deg, #0EA5E9, var(--primary), var(--accent));
       z-index: 9999;
       pointer-events: none;
       transition: width 0.08s linear;
@@ -123,9 +123,9 @@
     }
 
     .btn-primary {
-      background: linear-gradient(135deg, var(--primary), var(--accent));
+      background: linear-gradient(135deg, #0EA5E9 0%, #2563EB 50%, #7C3AED 100%);
       color: #FFFFFF;
-      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.25);
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.28);
     }
 
     .btn-outline {
@@ -164,7 +164,7 @@
     @media (hover: hover) and (pointer: fine) {
       .btn-primary:hover {
         transform: translateY(-2px);
-        box-shadow: 0 8px 22px rgba(37, 99, 235, 0.35);
+        box-shadow: 0 8px 22px rgba(37, 99, 235, 0.36);
       }
       .btn-outline:hover {
         background: var(--bg-subtle);
@@ -280,65 +280,58 @@
     }
 
     .auth-brand {
-      background: linear-gradient(155deg, #1E3A8A 0%, #2563EB 52%, #4F46E5 100%);
+      background: #07090E;
       color: #FFFFFF;
-      padding: 36px 30px;
+      padding: 34px 28px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 24px;
+      gap: 20px;
       position: relative;
       overflow: hidden;
     }
 
-    .brand-badge {
-      display: inline-flex;
+    .auth-logo-card {
+      background: #05060A;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius-lg);
+      padding: 18px 16px;
+      display: flex;
       align-items: center;
-      gap: 8px;
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
-      width: fit-content;
+      justify-content: center;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
     }
 
     .auth-brand h1 {
-      font-size: 28px;
+      font-size: 24px;
       font-weight: 800;
-      line-height: 1.2;
+      line-height: 1.25;
       margin-top: 14px;
       letter-spacing: -0.02em;
     }
 
     .auth-brand p {
-      font-size: 14px;
-      color: rgba(255, 255, 255, 0.88);
-      margin-top: 10px;
+      font-size: 13.5px;
+      color: rgba(255, 255, 255, 0.8);
+      margin-top: 8px;
     }
 
     .auth-features {
       display: grid;
-      gap: 10px;
-      margin-top: 18px;
+      gap: 9px;
+      margin-top: 16px;
     }
 
     .auth-feature-item {
       display: flex;
       align-items: center;
       gap: 10px;
-      font-size: 13px;
-      background: rgba(255, 255, 255, 0.1);
-      padding: 10px 12px;
+      font-size: 12.5px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 9px 12px;
       border-radius: var(--radius-sm);
-    }
-
-    .auth-mountain-svg {
-      width: 100%;
-      border-radius: var(--radius-md);
-      overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #F1F5F9;
     }
 
     .auth-panel {
@@ -422,7 +415,7 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(255, 255, 255, 0.94);
+      background: rgba(255, 255, 255, 0.95);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
     }
@@ -432,7 +425,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      min-height: 66px;
+      min-height: 68px;
       padding: 10px 0;
       flex-wrap: wrap;
     }
@@ -440,31 +433,42 @@
     .brand-logo {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 11px;
     }
 
-    .brand-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, var(--primary), var(--accent));
-      color: #FFFFFF;
+    .brand-icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
+      background: #07090E;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+      padding: 4px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.16);
     }
 
     .brand-title {
-      font-size: 17px;
+      font-size: 18px;
       font-weight: 800;
       color: var(--text-main);
       letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .brand-fai-grad {
+      background: linear-gradient(90deg, #0EA5E9, #2563EB, #9333EA);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
     .brand-sub {
       font-size: 11.5px;
       color: var(--text-light);
+      font-weight: 500;
     }
 
     .topbar-actions {
@@ -527,7 +531,7 @@
       color: #92400E;
     }
 
-    /* ==================== HERO & GUIDE ==================== */
+    /* ==================== HERO & CATALOG SHOWCASE SLIDER ==================== */
     .hero-section {
       padding: 22px 0 12px;
     }
@@ -539,42 +543,314 @@
       padding: 24px;
       box-shadow: var(--shadow-sm);
       display: grid;
-      grid-template-columns: 1.35fr 1fr;
-      gap: 20px;
+      grid-template-columns: 1.15fr 1.1fr;
+      gap: 24px;
       align-items: center;
     }
 
     .hero-eyebrow {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      background: var(--primary-soft);
+      gap: 7px;
+      background: linear-gradient(90deg, #EFF6FF, #F5F3FF);
       color: var(--primary);
-      padding: 5px 11px;
+      border: 1px solid #DBEAFE;
+      padding: 6px 12px;
       border-radius: 999px;
       font-size: 12px;
       font-weight: 700;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
     .hero-card h2 {
-      font-size: 24px;
+      font-size: 27px;
       font-weight: 800;
-      line-height: 1.25;
-      letter-spacing: -0.02em;
+      line-height: 1.22;
+      letter-spacing: -0.025em;
+      color: var(--text-main);
     }
 
-    .hero-card p {
+    .hero-promo-caption {
       color: var(--text-muted);
-      font-size: 14px;
-      margin-top: 8px;
+      font-size: 14.5px;
+      line-height: 1.65;
+      margin-top: 10px;
+    }
+
+    .hero-highlights {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .hero-highlight-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-main);
     }
 
     .hero-cta-row {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
-      margin-top: 16px;
+      margin-top: 18px;
+    }
+
+    /* Interactive Large Catalog Showcase Box */
+    .hero-showcase-box {
+      position: relative;
+      background: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      user-select: none;
+    }
+
+    .showcase-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 14px;
+      background: #07090E;
+      color: #FFFFFF;
+      font-size: 12px;
+    }
+
+    .showcase-brand-mini {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 700;
+    }
+
+    .showcase-counter {
+      background: rgba(255, 255, 255, 0.14);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #E2E8F0;
+    }
+
+    .showcase-viewport {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      touch-action: pan-y;
+      cursor: grab;
+    }
+
+    .showcase-viewport:active {
+      cursor: grabbing;
+    }
+
+    .showcase-track {
+      display: flex;
+      width: 100%;
+      transition: transform 0.45s var(--ease-out);
+      will-change: transform;
+    }
+
+    .showcase-track.dragging {
+      transition: none;
+    }
+
+    .showcase-slide {
+      flex: 0 0 100%;
+      width: 100%;
+      background: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .showcase-media {
+      position: relative;
+      height: 175px;
+      background: linear-gradient(135deg, #DBEAFE, #EDE9FE);
+      overflow: hidden;
+    }
+
+    .showcase-media img,
+    .showcase-media svg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+
+    .showcase-badge-left {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(7, 9, 14, 0.85);
+      color: #FFFFFF;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .showcase-badge-right {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(255, 255, 255, 0.95);
+      color: var(--primary);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      border: 1px solid #BFDBFE;
+    }
+
+    .showcase-content {
+      padding: 14px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .showcase-mtn-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .showcase-mtn-name {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.25;
+    }
+
+    .showcase-mtn-via {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .showcase-shuttle-pill {
+      background: var(--success-soft);
+      color: var(--success);
+      border: 1px solid #A7F3D0;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .showcase-prices {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .showcase-price-box {
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+
+    .showcase-price-lbl {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--primary);
+      text-transform: uppercase;
+    }
+
+    .showcase-price-lbl.camp {
+      color: var(--accent);
+    }
+
+    .showcase-price-val {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .showcase-nav-btn {
+      position: absolute;
+      top: 88px;
+      transform: translateY(-50%);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(7, 9, 14, 0.78);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 5;
+      transition: background-color 0.2s, transform 0.2s;
+    }
+
+    .showcase-nav-btn.prev {
+      left: 10px;
+    }
+
+    .showcase-nav-btn.next {
+      right: 10px;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .showcase-nav-btn:hover {
+        background: #2563EB;
+        transform: translateY(-50%) scale(1.06);
+      }
+    }
+
+    .showcase-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 14px 10px;
+      background: #F8FAFC;
+      border-top: 1px solid var(--border);
+    }
+
+    .showcase-dots {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .showcase-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #CBD5E1;
+      transition: all 0.25s var(--ease-out);
+    }
+
+    .showcase-dot.active {
+      width: 20px;
+      background: linear-gradient(90deg, #0EA5E9, #2563EB, #7C3AED);
+    }
+
+    .showcase-swipe-hint {
+      font-size: 11px;
+      color: var(--text-light);
+      font-weight: 600;
     }
 
     .guide-grid {
@@ -1152,6 +1428,30 @@
       word-break: break-all;
     }
 
+    /* Checklist box in hero edit modal */
+    .route-checklist-box {
+      max-height: 200px;
+      overflow-y: auto;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 8px;
+      background: var(--bg-page);
+      display: grid;
+      gap: 6px;
+    }
+
+    .route-check-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 8px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+
     /* ==================== MODALS & TOAST ==================== */
     .modal-backdrop {
       position: fixed;
@@ -1167,7 +1467,7 @@
 
     .modal-card {
       width: 100%;
-      max-width: 580px;
+      max-width: 600px;
       max-height: 90dvh;
       overflow-y: auto;
       background: #FFFFFF;
@@ -1235,6 +1535,13 @@
       }
     }
 
+    @media (max-width: 820px) {
+      .hero-card {
+        grid-template-columns: 1fr;
+        padding: 18px;
+      }
+    }
+
     @media (max-width: 768px) {
       .auth-shell {
         grid-template-columns: 1fr;
@@ -1244,10 +1551,6 @@
       }
       .auth-panel {
         padding: 22px 18px;
-      }
-      .hero-card {
-        grid-template-columns: 1fr;
-        padding: 18px;
       }
       .guide-grid {
         grid-template-columns: repeat(2, 1fr);
@@ -1264,7 +1567,7 @@
       .mountain-grid {
         grid-template-columns: 1fr;
       }
-      .grid-2, .radio-cards, .pkg-compare {
+      .grid-2, .radio-cards, .pkg-compare, .showcase-prices {
         grid-template-columns: 1fr;
       }
       .guide-grid {
@@ -1273,6 +1576,9 @@
       .topbar-actions {
         width: 100%;
         justify-content: space-between;
+      }
+      .hero-card h2 {
+        font-size: 22px;
       }
     }
 
@@ -1294,50 +1600,60 @@
     <div class="auth-shell">
       <div class="auth-brand">
         <div>
-          <span class="brand-badge">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-              <path d="M3 20l6.5-10.5 4 6L17 10l4 10H3z" />
+          <!-- LOGO KREATORFAI SAMA PERSIS DENGAN GAMBAR LOGO -->
+          <div class="auth-logo-card">
+            <svg viewBox="0 0 280 185" width="230" height="152" role="img" aria-label="Logo KreatorFai">
+              <defs>
+                <linearGradient id="kfGradAuth" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#0EA5E9" />
+                  <stop offset="50%" stop-color="#3B82F6" />
+                  <stop offset="100%" stop-color="#9333EA" />
+                </linearGradient>
+                <linearGradient id="kfWordAuth" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#0EA5E9" />
+                  <stop offset="55%" stop-color="#3B82F6" />
+                  <stop offset="100%" stop-color="#9333EA" />
+                </linearGradient>
+              </defs>
+              <!-- Sayap Atas Kanan -->
+              <path d="M114 38 L124 20 Q128 14 136 14 L168 14 L114 52 Z" fill="url(#kfGradAuth)" />
+              <!-- Kaki Bawah Kanan -->
+              <path d="M119 74 Q124 69 133 70 L173 108 L141 108 Q134 108 129 102 L117 86 Z" fill="url(#kfGradAuth)" />
+              <!-- Segitiga Play Kanan -->
+              <path d="M153 46 Q153 41 158 43.5 L187 60.5 Q192 63.5 187 66.5 L158 83.5 Q153 86 153 81 Z" fill="url(#kfGradAuth)" />
+              <!-- Huruf K Putih Utama -->
+              <path d="M91 25 Q91 18 98 18 L108 18 Q114 18 114 25 L114 58 L169 30 L114 76 L91 108 Z" fill="#FFFFFF" />
+              <!-- Wordmark KreatorFai -->
+              <text x="140" y="156" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="37" font-weight="800" letter-spacing="-0.8">
+                <tspan fill="#FFFFFF">Kreator</tspan><tspan fill="url(#kfWordAuth)">Fai</tspan>
+              </text>
             </svg>
-            KreatorFai Trip Official
-          </span>
+          </div>
+
           <h1>Open Trip &amp; Private Trip Gunung Jawa</h1>
-          <p>Platform pendaftaran pendakian, cek pricelist 39 jalur gunung, fasilitas Tektok &amp; Camp, serta jadwal antar jemput basecamp.</p>
+          <p>Paket pendakian paling hemat untuk 39 jalur gunung lengkap dengan layanan antar jemput langsung ke basecamp.</p>
           <div class="auth-features">
             <div class="auth-feature-item">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2.4">
                 <polyline points="20 6 9 17 4 12" />
               </svg>
-              <span>39 Jalur Gunung Lengkap (Tektok &amp; Camp)</span>
+              <span>Pricelist Termurah 39 Jalur (Tektok &amp; Camp)</span>
             </div>
             <div class="auth-feature-item">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2.4">
+                <path d="M5 17H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-1" />
+                <polygon points="12 15 17 21 7 21 12 15" />
+              </svg>
+              <span>Tersedia Layanan Antar Jemput Basecamp</span>
+            </div>
+            <div class="auth-feature-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2.4">
                 <rect x="3" y="11" width="18" height="11" rx="2" />
                 <path d="M7 11V7a5 5 0 0 1 10 0v4" />
               </svg>
               <span>Perlindungan Privasi Data Peserta</span>
             </div>
-            <div class="auth-feature-item">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                <rect x="2" y="5" width="20" height="14" rx="2" />
-                <line x1="2" y1="10" x2="22" y2="10" />
-              </svg>
-              <span>Transfer Resmi BANK BRI &amp; Konfirmasi Cepat</span>
-            </div>
           </div>
-        </div>
-        <div class="auth-mountain-svg" aria-hidden="true">
-          <svg viewBox="0 0 400 120" width="100%" height="110" preserveAspectRatio="none">
-            <defs>
-              <linearGradient id="skyAuth" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.35" />
-                <stop offset="100%" stop-color="#1E3A8A" stop-opacity="0.7" />
-              </linearGradient>
-            </defs>
-            <rect width="400" height="120" fill="url(#skyAuth)" />
-            <circle cx="320" cy="30" r="14" fill="#FDE68A" fill-opacity="0.85" />
-            <path d="M0 120 L75 48 L145 96 L220 32 L305 92 L355 55 L400 120 Z" fill="#93C5FD" fill-opacity="0.45" />
-            <path d="M0 120 L55 72 L130 120 L195 54 L285 120 L345 78 L400 120 Z" fill="#FFFFFF" fill-opacity="0.9" />
-          </svg>
         </div>
       </div>
 
@@ -1521,14 +1837,25 @@
     <header class="topbar">
       <div class="container topbar-inner">
         <div class="brand-logo">
-          <div class="brand-icon" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
-              <path d="M3 20l6.5-10.5 4 6L17 10l4 10H3z" />
+          <!-- IKON LOGO KREATORFAI DI NAVBAR -->
+          <div class="brand-icon-box" aria-hidden="true">
+            <svg viewBox="0 0 120 120" width="36" height="36">
+              <defs>
+                <linearGradient id="kfGradNav" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#0EA5E9" />
+                  <stop offset="50%" stop-color="#3B82F6" />
+                  <stop offset="100%" stop-color="#9333EA" />
+                </linearGradient>
+              </defs>
+              <path d="M44 36 L52 21 Q55 16 62 16 L88 16 L44 47 Z" fill="url(#kfGradNav)" />
+              <path d="M48 66 Q52 62 60 63 L93 94 L66 94 Q60 94 56 89 L46 76 Z" fill="url(#kfGradNav)" />
+              <path d="M75 43 Q75 39 79 41 L103 55 Q107 57.5 103 60 L79 74 Q75 76 75 72 Z" fill="url(#kfGradNav)" />
+              <path d="M25 25 Q25 19 31 19 L39 19 Q44 19 44 25 L44 52 L89 29 L44 67 L25 94 Z" fill="#FFFFFF" />
             </svg>
           </div>
           <div>
-            <div class="brand-title">KreatorFai Trip</div>
-            <div class="brand-sub">Manajemen Open Trip &amp; Private Gunung</div>
+            <div class="brand-title"><span>Kreator</span><span class="brand-fai-grad">Fai</span> <span>Trip</span></div>
+            <div class="brand-sub">Open Trip &amp; Private Gunung • Antar Jemput</div>
           </div>
         </div>
 
@@ -1541,6 +1868,7 @@
             <span id="hdr-user-name">Peserta</span>
             <span class="role-tag" id="hdr-role-badge">Tamu</span>
           </div>
+          <button type="button" class="btn btn-soft btn-sm admin-only hidden" data-action="open-modal" data-modal="modal-hero-edit">Edit Tampilan Awal</button>
           <button type="button" class="btn btn-soft btn-sm admin-only hidden" data-action="open-modal" data-modal="modal-firebase">Firebase Cloud</button>
           <button type="button" class="btn btn-outline btn-sm admin-only hidden" data-action="open-modal" data-modal="modal-admin-cred">Kredensial Admin</button>
           <button type="button" class="btn btn-outline btn-sm admin-only hidden" data-action="open-modal" data-modal="modal-sheet">Google Sheets</button>
@@ -1550,32 +1878,71 @@
     </header>
 
     <main class="container">
-      <!-- HERO & 4-COLUMN GUIDE -->
+      <!-- HERO: UCAPAN SELAMAT DATANG & KOTAK BESAR SLIDER KATALOG -->
       <section class="hero-section">
         <div class="hero-card">
+          <!-- KIRI: UCAPAN SELAMAT DATANG & CAPTION MENARIK -->
           <div>
-            <span class="hero-eyebrow">39 Jalur Pendakian Terdaftar</span>
-            <h2>Pilih Gunung, Cek Pricelist Tektok &amp; Camp, lalu Daftar Trip</h2>
-            <p>Semua rincian fasilitas Include &amp; Exclude terpisah untuk paket Tektok maupun Camp. Jadwal keberangkatan fleksibel sesuai tanggal pilihan Anda.</p>
+            <span class="hero-eyebrow" id="hero-eyebrow-text">Trip Pendakian Termurah + Antar Jemput Basecamp</span>
+            <h2 id="hero-welcome-title">Selamat Datang di KreatorFai Trip</h2>
+            <p class="hero-promo-caption" id="hero-welcome-caption">
+              Mau muncak tanpa ribet mikirin biaya mahal dan transportasi? Di KreatorFai Trip, Anda bisa nikmati paket Open Trip &amp; Private Trip paling murah untuk 39 jalur gunung populer di Pulau Jawa, lengkap dengan fasilitas antar jemput langsung ke basecamp! Cek tarif hemat Tektok maupun Camp di samping dan amankan kuota pendakian Anda sekarang.
+            </p>
+            <div class="hero-highlights">
+              <span class="hero-highlight-tag">Tarif Trip Paling Hemat</span>
+              <span class="hero-highlight-tag">Antar Jemput Basecamp</span>
+              <span class="hero-highlight-tag">Paket Tektok &amp; Camp Lengkap</span>
+            </div>
             <div class="hero-cta-row">
               <button type="button" class="btn btn-primary" data-action="switch-tab" data-tab="catalog">Lihat Katalog &amp; Pricelist</button>
               <button type="button" class="btn btn-outline" data-action="switch-tab" data-tab="register">Isi Form Pendaftaran</button>
+              <button type="button" class="btn btn-soft admin-only hidden" data-action="open-modal" data-modal="modal-hero-edit">Edit Sambutan &amp; Slide</button>
             </div>
           </div>
-          <div aria-hidden="true">
-            <svg viewBox="0 0 420 170" width="100%" height="160" style="border-radius:14px;border:1px solid #E2E8F0;background:#EFF6FF;">
-              <defs>
-                <linearGradient id="heroGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#DBEAFE" />
-                  <stop offset="100%" stop-color="#FFFFFF" />
-                </linearGradient>
-              </defs>
-              <rect width="420" height="170" fill="url(#heroGrad)" />
-              <circle cx="345" cy="42" r="18" fill="#FDE047" opacity="0.85" />
-              <path d="M0 170 L85 68 L155 125 L235 42 L325 120 L375 74 L420 170 Z" fill="#93C5FD" opacity="0.55" />
-              <path d="M0 170 L65 98 L142 170 L215 72 L305 170 L368 106 L420 170 Z" fill="#2563EB" opacity="0.85" />
-              <path d="M215 72 L195 98 L210 94 L220 102 L233 93 Z" fill="#FFFFFF" />
-            </svg>
+
+          <!-- KANAN: KOTAK BESAR KATALOG BERGERAK OTOMATIS & BISA DIGESER -->
+          <div class="hero-showcase-box" id="hero-showcase-box">
+            <div class="showcase-topbar">
+              <div class="showcase-brand-mini">
+                <svg viewBox="0 0 120 120" width="18" height="18" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="kfGradBox" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#0EA5E9" />
+                      <stop offset="50%" stop-color="#3B82F6" />
+                      <stop offset="100%" stop-color="#9333EA" />
+                    </linearGradient>
+                  </defs>
+                  <path d="M44 36 L52 21 Q55 16 62 16 L88 16 L44 47 Z" fill="url(#kfGradBox)" />
+                  <path d="M48 66 Q52 62 60 63 L93 94 L66 94 Q60 94 56 89 L46 76 Z" fill="url(#kfGradBox)" />
+                  <path d="M75 43 Q75 39 79 41 L103 55 Q107 57.5 103 60 L79 74 Q75 76 75 72 Z" fill="url(#kfGradBox)" />
+                  <path d="M25 25 Q25 19 31 19 L39 19 Q44 19 44 25 L44 52 L89 29 L44 67 L25 94 Z" fill="#FFFFFF" />
+                </svg>
+                <span>Katalog Unggulan KreatorFai</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:6px;">
+                <span class="showcase-counter" id="showcase-counter">1 / 39</span>
+                <button type="button" class="btn btn-soft btn-sm admin-only hidden" style="min-height:26px;padding:2px 8px;font-size:11px;" data-action="open-modal" data-modal="modal-hero-edit">Edit</button>
+              </div>
+            </div>
+
+            <div class="showcase-viewport" id="showcase-viewport">
+              <button type="button" class="showcase-nav-btn prev" id="showcase-prev" aria-label="Slide katalog sebelumnya">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <polyline points="15 18 9 12 15 6" />
+                </svg>
+              </button>
+              <button type="button" class="showcase-nav-btn next" id="showcase-next" aria-label="Slide katalog berikutnya">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <polyline points="9 18 15 12 9 6" />
+                </svg>
+              </button>
+              <div class="showcase-track" id="showcase-track"></div>
+            </div>
+
+            <div class="showcase-footer">
+              <div class="showcase-dots" id="showcase-dots"></div>
+              <span class="showcase-swipe-hint">Geser kartu &harr;</span>
+            </div>
           </div>
         </div>
 
@@ -1583,7 +1950,7 @@
           <div class="guide-card">
             <span class="guide-step">01</span>
             <h3>Cek Gunung &amp; Harga</h3>
-            <p>Bandingkan tarif, Include, dan Exclude paket Tektok maupun Camp di 39 jalur gunung.</p>
+            <p>Bandingkan tarif hemat, Include, dan Exclude paket Tektok maupun Camp di 39 jalur gunung.</p>
           </div>
           <div class="guide-card">
             <span class="guide-step">02</span>
@@ -1935,6 +2302,57 @@
     </main>
   </div>
 
+  <!-- ==================== MODAL: EDIT TAMPILAN AWAL & SLIDER KATALOG (ADMIN) ==================== -->
+  <div id="modal-hero-edit" class="modal-backdrop hidden" data-lenis-prevent>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title">Edit Ucapan Selamat Datang &amp; Slide Katalog Awal</h3>
+        <button type="button" class="btn btn-outline btn-sm" data-action="close-modal" data-modal="modal-hero-edit">Tutup</button>
+      </div>
+      <form id="form-hero-edit">
+        <div class="form-group">
+          <label class="form-label" for="edit-hero-eyebrow">Label Badge Atas</label>
+          <input type="text" id="edit-hero-eyebrow" class="form-control" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="edit-hero-title">Judul Ucapan Selamat Datang</label>
+          <input type="text" id="edit-hero-title" class="form-control" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="edit-hero-caption">Caption Promosi Menarik (Harga Murah &amp; Antar Jemput)</label>
+          <textarea id="edit-hero-caption" class="form-control" rows="4" required></textarea>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label" for="edit-hero-mode">Jalur yang Ditampilkan di Slide</label>
+            <select id="edit-hero-mode" class="form-control">
+              <option value="ALL">Semua Jalur Gunung (Otomatis)</option>
+              <option value="SELECTED">Hanya Jalur yang Dicentang di Bawah</option>
+              <option value="WITH_PHOTO">Hanya Jalur yang Memiliki Foto</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="edit-hero-interval">Kecepatan Geser Otomatis</label>
+            <select id="edit-hero-interval" class="form-control">
+              <option value="2500">Cepat (2,5 Detik)</option>
+              <option value="3500">Normal (3,5 Detik)</option>
+              <option value="5000">Santai (5 Detik)</option>
+              <option value="0">Manual Saja (Geser Sendiri)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Pilih Jalur Gunung untuk Slide (Jika Mode "Hanya Jalur yang Dicentang")</label>
+          <div class="route-checklist-box" id="hero-route-checklist"></div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">Simpan &amp; Terbitkan ke Semua Perangkat</button>
+      </form>
+    </div>
+  </div>
+
   <!-- ==================== MODAL: FIREBASE CLOUD CONFIG ==================== -->
   <div id="modal-firebase" class="modal-backdrop hidden" data-lenis-prevent>
     <div class="modal-card">
@@ -2115,12 +2533,7 @@
     (function () {
       "use strict";
 
-      /* ==================== KONFIGURASI FIREBASE REALTIME DATABASE ====================
-         WAJIB DIISI AGAR EDIT ADMIN OTOMATIS MUNCUL DI HP & LAPTOP PENGUNJUNG:
-         Tempelkan URL Firebase Realtime Database Anda di dalam tanda kutip di bawah ini,
-         lalu simpan ke repository GitHub Anda.
-         Contoh: "https://kreatorfai-trip-default-rtdb.asia-southeast1.firebasedatabase.app"
-      ================================================================================ */
+      /* ==================== KONFIGURASI FIREBASE REALTIME DATABASE ==================== */
       var DEFAULT_FIREBASE_URL = "https://kreatorfaitrip-f8cc4-default-rtdb.asia-southeast1.firebasedatabase.app/";
 
       /* ==================== SAFE DOM & STORAGE HELPERS ==================== */
@@ -2169,7 +2582,8 @@
         ADMIN_CRED: "kf_admin_cred_v6",
         SESSION: "kf_session_v6",
         SHEET_URL: "kf_sheet_url_v6",
-        FIREBASE_URL: "kf_firebase_url_v6"
+        FIREBASE_URL: "kf_firebase_url_v6",
+        HERO_CONFIG: "kf_hero_config_v6"
       };
 
       function readStorage(key, fallback) {
@@ -2189,6 +2603,22 @@
           showToast("Penyimpanan browser penuh. Gunakan Firebase Cloud atau hapus sebagian foto besar.", "error");
           return false;
         }
+      }
+
+      /* ==================== DEFAULT HERO & SLIDER CONFIG ==================== */
+      var DEFAULT_HERO_CONFIG = {
+        eyebrow: "Trip Pendakian Termurah + Antar Jemput Basecamp",
+        title: "Selamat Datang di KreatorFai Trip",
+        caption: "Mau muncak tanpa ribet mikirin biaya mahal dan transportasi? Di KreatorFai Trip, Anda bisa nikmati paket Open Trip & Private Trip paling murah untuk 39 jalur gunung populer di Pulau Jawa, lengkap dengan fasilitas antar jemput langsung ke basecamp! Cek tarif hemat Tektok maupun Camp di samping dan amankan kuota pendakian Anda sekarang.",
+        mode: "ALL",
+        selectedIds: [],
+        intervalMs: 3500
+      };
+
+      var heroConfig = readStorage(KEYS.HERO_CONFIG, null);
+      if (!heroConfig || typeof heroConfig !== "object") {
+        heroConfig = Object.assign({}, DEFAULT_HERO_CONFIG);
+        writeStorage(KEYS.HERO_CONFIG, heroConfig);
       }
 
       /* ==================== FIREBASE CLOUD SYNC ENGINE ==================== */
@@ -2267,12 +2697,14 @@
         return Promise.all([
           fbGet("routes").catch(function () { return "__ERR__"; }),
           fbGet("guestAccounts").catch(function () { return "__ERR__"; }),
-          fbGet("participants").catch(function () { return "__ERR__"; })
+          fbGet("participants").catch(function () { return "__ERR__"; }),
+          fbGet("heroConfig").catch(function () { return "__ERR__"; })
         ]).then(function (results) {
           isSyncing = false;
           var fbRoutesRaw = results[0];
           var fbGuestsRaw = results[1];
           var fbPartsRaw = results[2];
+          var fbHeroRaw = results[3];
 
           if (fbRoutesRaw === "__ERR__" && fbGuestsRaw === "__ERR__" && fbPartsRaw === "__ERR__") {
             updateCloudBadge(false, "Firebase Gagal Terhubung");
@@ -2282,7 +2714,7 @@
 
           var changed = false;
 
-          // 1. Sync Routes (always reflects latest Admin edits across all devices)
+          // 1. Sync Routes
           if (fbRoutesRaw && fbRoutesRaw !== "__ERR__") {
             var cloudRoutes = normalizeFirebaseCollection(fbRoutesRaw);
             if (cloudRoutes.length > 0) {
@@ -2331,6 +2763,17 @@
             }
           }
 
+          // 4. Sync Hero Config (Ucapan Selamat Datang & Pengaturan Slide)
+          if (fbHeroRaw && fbHeroRaw !== "__ERR__" && typeof fbHeroRaw === "object") {
+            var mergedHero = Object.assign({}, DEFAULT_HERO_CONFIG, fbHeroRaw);
+            if (!Array.isArray(mergedHero.selectedIds)) mergedHero.selectedIds = [];
+            if (JSON.stringify(mergedHero) !== JSON.stringify(heroConfig)) {
+              heroConfig = mergedHero;
+              writeStorage(KEYS.HERO_CONFIG, heroConfig);
+              changed = true;
+            }
+          }
+
           updateCloudBadge(true, "Firebase Online");
           if (changed || showNotif) {
             renderAll();
@@ -2364,11 +2807,12 @@
         Promise.all([
           fbPut("routes", routeMap),
           fbPut("guestAccounts", guestMap),
-          fbPut("participants", partMap)
+          fbPut("participants", partMap),
+          fbPut("heroConfig", heroConfig)
         ])
           .then(function () {
             updateCloudBadge(true, "Firebase Online");
-            showToast("Seluruh pricelist gunung, akun, dan peserta berhasil tersimpan online di Firebase!", "success");
+            showToast("Seluruh pricelist gunung, tampilan awal, akun, dan peserta berhasil tersimpan online di Firebase!", "success");
           })
           .catch(function () {
             updateCloudBadge(false, "Gagal Upload Firebase");
@@ -2481,6 +2925,230 @@
       var pendingProofName = "";
       var lenisInstance = null;
 
+      /* ==================== HERO CATALOG SLIDER ENGINE ==================== */
+      var showcaseIndex = 0;
+      var showcaseSlides = [];
+      var showcaseAutoTimer = null;
+      var isPointerDragging = false;
+      var dragStartX = 0;
+      var dragDeltaX = 0;
+      var didDragMove = false;
+
+      function getShowcaseRoutes() {
+        var mode = heroConfig.mode || "ALL";
+        var list = routes.slice();
+        if (mode === "SELECTED" && Array.isArray(heroConfig.selectedIds) && heroConfig.selectedIds.length > 0) {
+          var sel = routes.filter(function (r) {
+            return heroConfig.selectedIds.indexOf(r.id) !== -1;
+          });
+          if (sel.length > 0) list = sel;
+        } else if (mode === "WITH_PHOTO") {
+          var withPhoto = routes.filter(function (r) { return Boolean(r.photo); });
+          if (withPhoto.length > 0) list = withPhoto;
+        }
+        return list;
+      }
+
+      function renderHeroAndShowcase() {
+        // 1. Update Welcome Greeting & Promo Caption
+        if ($id("hero-eyebrow-text")) $id("hero-eyebrow-text").textContent = heroConfig.eyebrow || DEFAULT_HERO_CONFIG.eyebrow;
+        if ($id("hero-welcome-title")) $id("hero-welcome-title").textContent = heroConfig.title || DEFAULT_HERO_CONFIG.title;
+        if ($id("hero-welcome-caption")) $id("hero-welcome-caption").textContent = heroConfig.caption || DEFAULT_HERO_CONFIG.caption;
+
+        // 2. Render Slides inside Large Catalog Showcase Box
+        showcaseSlides = getShowcaseRoutes();
+        if (showcaseSlides.length === 0) return;
+        if (showcaseIndex >= showcaseSlides.length) showcaseIndex = 0;
+
+        var track = $id("showcase-track");
+        var dotsWrap = $id("showcase-dots");
+        if (!track || !dotsWrap) return;
+
+        track.innerHTML = showcaseSlides.map(function (r) {
+          var bookedCount = participants.filter(function (p) { return p.routeId === r.id; }).length;
+          var mediaHtml = r.photo
+            ? '<img src="' + escapeHtml(r.photo) + '" alt="' + escapeHtml(r.mountain + " " + r.via) + '" draggable="false" />'
+            : getMountainBannerSvg(r.mountain + " • " + r.via);
+
+          return (
+            '<div class="showcase-slide">' +
+              '<div class="showcase-media">' +
+                mediaHtml +
+                '<span class="showcase-badge-left">Paket Hemat</span>' +
+                '<span class="showcase-badge-right">' + bookedCount + ' Peserta Terdaftar</span>' +
+              "</div>" +
+              '<div class="showcase-content">' +
+                '<div class="showcase-mtn-row">' +
+                  "<div>" +
+                    '<div class="showcase-mtn-name">' + escapeHtml(r.mountain) + "</div>" +
+                    '<div class="showcase-mtn-via">' + escapeHtml(r.via) + "</div>" +
+                  "</div>" +
+                  '<span class="showcase-shuttle-pill">Antar Jemput Tersedia</span>' +
+                "</div>" +
+                '<div class="showcase-prices">' +
+                  '<div class="showcase-price-box">' +
+                    '<div class="showcase-price-lbl">Paket TEKTOK</div>' +
+                    '<div class="showcase-price-val">' + formatRupiah(r.priceTektok) + "</div>" +
+                  "</div>" +
+                  '<div class="showcase-price-box">' +
+                    '<div class="showcase-price-lbl camp">Paket CAMP</div>' +
+                    '<div class="showcase-price-val">' + formatRupiah(r.priceCamp) + "</div>" +
+                  "</div>" +
+                "</div>" +
+                '<button type="button" class="btn btn-primary btn-sm btn-block" data-action="select-route" data-id="' + escapeHtml(r.id) + '">Daftar Jalur Ini Sekarang</button>' +
+              "</div>" +
+            "</div>"
+          );
+        }).join("");
+
+        // Render up to 10 dots (windowed if >10 slides)
+        var maxDots = Math.min(showcaseSlides.length, 10);
+        var dotsHtml = "";
+        for (var i = 0; i < maxDots; i++) {
+          var targetIdx = showcaseSlides.length <= 10
+            ? i
+            : Math.floor((i / maxDots) * showcaseSlides.length);
+          dotsHtml += '<button type="button" class="showcase-dot" data-action="goto-slide" data-index="' + targetIdx + '" aria-label="Slide ' + (targetIdx + 1) + '"></button>';
+        }
+        dotsWrap.innerHTML = dotsHtml;
+
+        updateShowcasePosition(false);
+        startShowcaseAutoPlay();
+      }
+
+      function updateShowcasePosition(animate) {
+        var track = $id("showcase-track");
+        var counter = $id("showcase-counter");
+        if (!track || showcaseSlides.length === 0) return;
+
+        if (showcaseIndex < 0) showcaseIndex = showcaseSlides.length - 1;
+        if (showcaseIndex >= showcaseSlides.length) showcaseIndex = 0;
+
+        track.classList.toggle("dragging", !animate);
+        track.style.transform = "translate3d(-" + (showcaseIndex * 100) + "%, 0, 0)";
+
+        if (counter) {
+          counter.textContent = (showcaseIndex + 1) + " / " + showcaseSlides.length;
+        }
+
+        var dots = document.querySelectorAll("#showcase-dots .showcase-dot");
+        if (dots.length > 0) {
+          var activeDotIdx = showcaseSlides.length <= 10
+            ? showcaseIndex
+            : Math.min(dots.length - 1, Math.floor((showcaseIndex / showcaseSlides.length) * dots.length));
+          dots.forEach(function (dot, idx) {
+            dot.classList.toggle("active", idx === activeDotIdx);
+          });
+        }
+      }
+
+      function startShowcaseAutoPlay() {
+        stopShowcaseAutoPlay();
+        var ms = Number(heroConfig.intervalMs);
+        if (!ms || ms < 1000 || showcaseSlides.length <= 1) return;
+        showcaseAutoTimer = setInterval(function () {
+          if (!document.hidden && !isPointerDragging) {
+            showcaseIndex = (showcaseIndex + 1) % showcaseSlides.length;
+            updateShowcasePosition(true);
+          }
+        }, ms);
+      }
+
+      function stopShowcaseAutoPlay() {
+        if (showcaseAutoTimer) {
+          clearInterval(showcaseAutoTimer);
+          showcaseAutoTimer = null;
+        }
+      }
+
+      /* Swipe & Mouse Drag Support on Showcase Viewport */
+      (function initShowcaseSwipe() {
+        var viewport = $id("showcase-viewport");
+        var track = $id("showcase-track");
+        if (!viewport || !track) return;
+
+        function onDragStart(clientX) {
+          if (showcaseSlides.length <= 1) return;
+          isPointerDragging = true;
+          didDragMove = false;
+          dragStartX = clientX;
+          dragDeltaX = 0;
+          stopShowcaseAutoPlay();
+          track.classList.add("dragging");
+        }
+
+        function onDragMove(clientX) {
+          if (!isPointerDragging) return;
+          dragDeltaX = clientX - dragStartX;
+          if (Math.abs(dragDeltaX) > 6) didDragMove = true;
+          var width = viewport.offsetWidth || 1;
+          var pctOffset = (dragDeltaX / width) * 100;
+          var basePct = -(showcaseIndex * 100);
+          track.style.transform = "translate3d(" + (basePct + pctOffset) + "%, 0, 0)";
+        }
+
+        function onDragEnd() {
+          if (!isPointerDragging) return;
+          isPointerDragging = false;
+          track.classList.remove("dragging");
+          var width = viewport.offsetWidth || 300;
+          var threshold = Math.min(60, width * 0.18);
+          if (dragDeltaX <= -threshold) {
+            showcaseIndex = (showcaseIndex + 1) % showcaseSlides.length;
+          } else if (dragDeltaX >= threshold) {
+            showcaseIndex = (showcaseIndex - 1 + showcaseSlides.length) % showcaseSlides.length;
+          }
+          dragDeltaX = 0;
+          updateShowcasePosition(true);
+          startShowcaseAutoPlay();
+        }
+
+        // Touch events (HP / Tablet)
+        viewport.addEventListener("touchstart", function (e) {
+          if (e.target.closest("button")) return;
+          if (e.touches && e.touches.length === 1) {
+            onDragStart(e.touches[0].clientX);
+          }
+        }, { passive: true });
+
+        viewport.addEventListener("touchmove", function (e) {
+          if (isPointerDragging && e.touches && e.touches.length === 1) {
+            onDragMove(e.touches[0].clientX);
+          }
+        }, { passive: true });
+
+        viewport.addEventListener("touchend", onDragEnd);
+        viewport.addEventListener("touchcancel", onDragEnd);
+
+        // Mouse drag events (Laptop / Desktop)
+        viewport.addEventListener("mousedown", function (e) {
+          if (e.button !== 0 || e.target.closest("button")) return;
+          onDragStart(e.clientX);
+        });
+
+        window.addEventListener("mousemove", function (e) {
+          if (isPointerDragging) onDragMove(e.clientX);
+        });
+
+        window.addEventListener("mouseup", function () {
+          if (isPointerDragging) onDragEnd();
+        });
+
+        viewport.addEventListener("mouseenter", stopShowcaseAutoPlay);
+        viewport.addEventListener("mouseleave", function () {
+          if (!isPointerDragging) startShowcaseAutoPlay();
+        });
+
+        // Prevent accidental click when finishing a swipe
+        viewport.addEventListener("click", function (e) {
+          if (didDragMove) {
+            e.preventDefault();
+            e.stopPropagation();
+            didDragMove = false;
+          }
+        }, true);
+      })();
+
       /* ==================== TOAST NOTIFICATION ==================== */
       var toastTimer = null;
       function showToast(msg, type) {
@@ -2564,6 +3232,7 @@
 
       function logoutApp() {
         currentSession = null;
+        stopShowcaseAutoPlay();
         try { localStorage.removeItem(KEYS.SESSION); } catch (e) {}
         $id("main-app").classList.add("hidden");
         $id("auth-screen").classList.remove("hidden");
@@ -2733,6 +3402,66 @@
         showToast("Kredensial Admin berhasil diperbarui.", "success");
       });
 
+      /* Admin Hero & Showcase Editor */
+      function openHeroEditModal() {
+        $id("edit-hero-eyebrow").value = heroConfig.eyebrow || DEFAULT_HERO_CONFIG.eyebrow;
+        $id("edit-hero-title").value = heroConfig.title || DEFAULT_HERO_CONFIG.title;
+        $id("edit-hero-caption").value = heroConfig.caption || DEFAULT_HERO_CONFIG.caption;
+        $id("edit-hero-mode").value = heroConfig.mode || "ALL";
+        $id("edit-hero-interval").value = String(heroConfig.intervalMs != null ? heroConfig.intervalMs : 3500);
+
+        var selectedSet = {};
+        (heroConfig.selectedIds || []).forEach(function (id) { selectedSet[id] = true; });
+
+        var checklist = $id("hero-route-checklist");
+        if (checklist) {
+          checklist.innerHTML = routes.map(function (r) {
+            var checked = selectedSet[r.id] ? " checked" : "";
+            return (
+              '<label class="route-check-item">' +
+                '<input type="checkbox" name="hero-route-chk" value="' + escapeHtml(r.id) + '"' + checked + " />" +
+                "<span><strong>" + escapeHtml(r.mountain) + "</strong> — " + escapeHtml(r.via) + " (" + formatRupiah(r.priceTektok) + ")</span>" +
+              "</label>"
+            );
+          }).join("");
+        }
+
+        openModal("modal-hero-edit");
+      }
+
+      $id("form-hero-edit").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var checkedBoxes = document.querySelectorAll('input[name="hero-route-chk"]:checked');
+        var pickedIds = [];
+        checkedBoxes.forEach(function (cb) { pickedIds.push(cb.value); });
+
+        heroConfig = {
+          eyebrow: $id("edit-hero-eyebrow").value.trim(),
+          title: $id("edit-hero-title").value.trim(),
+          caption: $id("edit-hero-caption").value.trim(),
+          mode: $id("edit-hero-mode").value,
+          selectedIds: pickedIds,
+          intervalMs: Number($id("edit-hero-interval").value)
+        };
+
+        writeStorage(KEYS.HERO_CONFIG, heroConfig);
+        showcaseIndex = 0;
+        renderHeroAndShowcase();
+        closeModal("modal-hero-edit");
+
+        if (getFirebaseBaseUrl()) {
+          fbPut("heroConfig", heroConfig)
+            .then(function () {
+              showToast("Tampilan awal & slide katalog tersimpan ke Firebase Cloud!", "success");
+            })
+            .catch(function () {
+              showToast("Tersimpan lokal, namun gagal sinkron ke Firebase.", "error");
+            });
+        } else {
+          showToast("Tampilan awal & slide katalog diperbarui.", "success");
+        }
+      });
+
       /* Firebase URL Form & Snippet Preview */
       function updateFirebaseSnippetPreview(urlVal) {
         var box = $id("fb-snippet-preview");
@@ -2781,13 +3510,13 @@
         return (
           '<svg class="mtn-media-inner" viewBox="0 0 360 156" preserveAspectRatio="none" aria-hidden="true">' +
             '<defs><linearGradient id="gCard" x1="0" y1="0" x2="0" y2="1">' +
-              '<stop offset="0%" stop-color="#DBEAFE"/><stop offset="100%" stop-color="#EFF6FF"/>' +
+              '<stop offset="0%" stop-color="#DBEAFE"/><stop offset="100%" stop-color="#EEF2FF"/>' +
             '</linearGradient></defs>' +
             '<rect width="360" height="156" fill="url(#gCard)"/>' +
             '<circle cx="295" cy="36" r="15" fill="#FDE047" opacity="0.85"/>' +
             '<path d="M0 156 L72 64 L138 118 L205 42 L285 114 L325 74 L360 156 Z" fill="#93C5FD" opacity="0.55"/>' +
-            '<path d="M0 156 L55 92 L125 156 L195 66 L278 156 L325 98 L360 156 Z" fill="#2563EB" opacity="0.85"/>' +
-            '<text x="16" y="142" fill="#FFFFFF" font-size="12" font-weight="700" opacity="0.9">' + escapeHtml(title) + '</text>' +
+            '<path d="M0 156 L55 92 L125 156 L195 66 L278 156 L325 98 L360 156 Z" fill="#2563EB" opacity="0.88"/>' +
+            '<text x="16" y="142" fill="#FFFFFF" font-size="12" font-weight="700" opacity="0.95">' + escapeHtml(title) + '</text>' +
           '</svg>'
         );
       }
@@ -3120,6 +3849,7 @@
       }
 
       function renderAll() {
+        renderHeroAndShowcase();
         renderStats();
         renderMountainChips();
         renderCatalog();
@@ -3313,6 +4043,10 @@
           logoutApp();
         } else if (action === "switch-tab") {
           switchTab(target.getAttribute("data-tab"));
+        } else if (action === "goto-slide") {
+          showcaseIndex = Number(target.getAttribute("data-index")) || 0;
+          updateShowcasePosition(true);
+          startShowcaseAutoPlay();
         } else if (action === "filter-chip") {
           selectedMountainChip = target.getAttribute("data-mountain") || "ALL";
           renderMountainChips();
@@ -3372,7 +4106,10 @@
           pushAllToFirebase();
         } else if (action === "open-modal") {
           var mId = target.getAttribute("data-modal");
-          if (mId === "modal-admin-cred") {
+          if (mId === "modal-hero-edit") {
+            openHeroEditModal();
+            return;
+          } else if (mId === "modal-admin-cred") {
             $id("cred-user").value = adminCred.username;
             $id("cred-pass").value = "";
             $id("cred-pin").value = "";
@@ -3388,6 +4125,22 @@
           closeModal(target.getAttribute("data-modal"));
         }
       });
+
+      /* Showcase Prev / Next Buttons */
+      if ($id("showcase-prev")) {
+        $id("showcase-prev").addEventListener("click", function () {
+          showcaseIndex = (showcaseIndex - 1 + showcaseSlides.length) % showcaseSlides.length;
+          updateShowcasePosition(true);
+          startShowcaseAutoPlay();
+        });
+      }
+      if ($id("showcase-next")) {
+        $id("showcase-next").addEventListener("click", function () {
+          showcaseIndex = (showcaseIndex + 1) % showcaseSlides.length;
+          updateShowcasePosition(true);
+          startShowcaseAutoPlay();
+        });
+      }
 
       /* Live Filter & Form Listeners */
       $id("catalog-search").addEventListener("input", renderCatalog);
