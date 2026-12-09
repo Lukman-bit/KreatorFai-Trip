@@ -1,0 +1,3122 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="theme-color" content="#FFFFFF" />
+  <meta name="description" content="KreatorFai Trip - Sistem Pendaftaran Open Trip, Private Trip, Pricelist Gunung & Manajemen Pendakian" />
+  <title>KreatorFai Trip - Sistem Pendaftaran & Manajemen Pendakian</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563EB'/%3E%3Cpath d='M6 23l7-11 4.5 6.5L21 13l5 10H6z' fill='%23FFFFFF'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg-page: #F8FAFC;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F1F5F9;
+      --text-main: #0F172A;
+      --text-muted: #475569;
+      --text-light: #64748B;
+      --border: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --primary: #2563EB;
+      --primary-dark: #1D4ED8;
+      --primary-soft: #EFF6FF;
+      --accent: #4F46E5;
+      --success: #059669;
+      --success-soft: #ECFDF5;
+      --danger: #DC2626;
+      --danger-soft: #FEF2F2;
+      --warning: #D97706;
+      --warning-soft: #FFFBEB;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-xl: 20px;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 12px 28px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 20px 40px rgba(37, 99, 235, 0.12);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: auto;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: clip;
+    }
+
+    img, svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Scroll Progress Bar */
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 0%;
+      height: 3px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      z-index: 9999;
+      pointer-events: none;
+      transition: width 0.08s linear;
+    }
+
+    /* Container */
+    .container {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 14px;
+      text-decoration: none;
+      transition: transform 0.25s var(--ease-out), background-color 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out), border-color 0.25s var(--ease-out);
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #FFFFFF;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.25);
+    }
+
+    .btn-outline {
+      background: #FFFFFF;
+      color: var(--text-main);
+      border: 1px solid var(--border-strong);
+    }
+
+    .btn-soft {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid #DBEAFE;
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #FFFFFF;
+    }
+
+    .btn-danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid #FECACA;
+    }
+
+    .btn-sm {
+      min-height: 36px;
+      padding: 6px 12px;
+      font-size: 12.5px;
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 22px rgba(37, 99, 235, 0.35);
+      }
+      .btn-outline:hover {
+        background: var(--bg-subtle);
+        border-color: var(--primary);
+        color: var(--primary);
+        transform: translateY(-1px);
+      }
+      .btn-soft:hover {
+        background: #DBEAFE;
+        transform: translateY(-1px);
+      }
+      .btn-success:hover {
+        background: #047857;
+        transform: translateY(-1px);
+      }
+      .btn-danger:hover {
+        background: #FEE2E2;
+        transform: translateY(-1px);
+      }
+    }
+
+    /* Form Controls */
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .form-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .form-hint {
+      font-size: 12px;
+      color: var(--text-light);
+    }
+
+    .form-control {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 14px;
+      background: #FFFFFF;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      font-size: 15px;
+      color: var(--text-main);
+      transition: border-color 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out);
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+    }
+
+    textarea.form-control {
+      min-height: 84px;
+      resize: vertical;
+    }
+
+    .password-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .password-wrap .form-control {
+      padding-right: 44px;
+    }
+
+    .password-toggle {
+      position: absolute;
+      right: 10px;
+      width: 32px;
+      height: 32px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-light);
+      border-radius: 6px;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .password-toggle:hover {
+        background: var(--bg-subtle);
+        color: var(--text-main);
+      }
+    }
+
+    /* ==================== AUTH SCREEN ==================== */
+    #auth-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      background: radial-gradient(circle at top right, #EFF6FF 0%, #F8FAFC 55%, #FFFFFF 100%);
+    }
+
+    .auth-shell {
+      width: 100%;
+      max-width: 960px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+    }
+
+    .auth-brand {
+      background: linear-gradient(155deg, #1E3A8A 0%, #2563EB 52%, #4F46E5 100%);
+      color: #FFFFFF;
+      padding: 36px 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      width: fit-content;
+    }
+
+    .auth-brand h1 {
+      font-size: 28px;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-top: 14px;
+      letter-spacing: -0.02em;
+    }
+
+    .auth-brand p {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.88);
+      margin-top: 10px;
+    }
+
+    .auth-features {
+      display: grid;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .auth-feature-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+    }
+
+    .auth-mountain-svg {
+      width: 100%;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .auth-panel {
+      padding: 32px 30px;
+      background: #FFFFFF;
+    }
+
+    .role-switcher {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: var(--bg-subtle);
+      padding: 5px;
+      border-radius: var(--radius-md);
+      margin-bottom: 20px;
+    }
+
+    .role-btn {
+      min-height: 40px;
+      border-radius: var(--radius-sm);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.22s var(--ease-out);
+    }
+
+    .role-btn.active {
+      background: #FFFFFF;
+      color: var(--primary);
+      box-shadow: var(--shadow-xs);
+    }
+
+    .guest-subtabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+
+    .subtab-btn {
+      padding: 8px 6px;
+      border-radius: var(--radius-sm);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--bg-subtle);
+      transition: all 0.2s var(--ease-out);
+    }
+
+    .subtab-btn.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid #BFDBFE;
+    }
+
+    .auth-links {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+      font-size: 13px;
+    }
+
+    .link-btn {
+      color: var(--primary);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* ==================== TOP NAVBAR ==================== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 66px;
+      padding: 10px 0;
+      flex-wrap: wrap;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: -0.02em;
+    }
+
+    .brand-sub {
+      font-size: 11.5px;
+      color: var(--text-light);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .user-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .role-tag {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .role-tag.admin {
+      background: #FEF3C7;
+      color: #92400E;
+    }
+
+    /* ==================== HERO & GUIDE ==================== */
+    .hero-section {
+      padding: 22px 0 12px;
+    }
+
+    .hero-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .hero-card h2 {
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-card p {
+      color: var(--text-muted);
+      font-size: 14px;
+      margin-top: 8px;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .guide-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      transition: transform 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out), border-color 0.25s var(--ease-out);
+    }
+
+    .guide-step {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .guide-card h3 {
+      font-size: 13.5px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .guide-card p {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .guide-card:hover {
+        transform: translateY(-3px);
+        border-color: #BFDBFE;
+        box-shadow: var(--shadow-sm);
+      }
+    }
+
+    /* ==================== STATS BAR ==================== */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 12px;
+      margin: 14px 0 18px;
+    }
+
+    .stat-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      transition: transform 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out), border-color 0.25s var(--ease-out);
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--text-light);
+      font-weight: 600;
+    }
+
+    .stat-value {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-top: 4px;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .stat-card:hover {
+        transform: translateY(-3px);
+        border-color: #BFDBFE;
+        box-shadow: var(--shadow-sm);
+      }
+    }
+
+    /* ==================== TABS NAVIGATION ==================== */
+    .tabs-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 4px 0 12px;
+      scrollbar-width: thin;
+    }
+
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      min-height: 42px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      transition: all 0.22s var(--ease-out);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .tab-btn:not(.active):hover {
+        border-color: var(--primary);
+        color: var(--primary);
+        background: var(--primary-soft);
+      }
+    }
+
+    /* ==================== FILTER & CATALOG ==================== */
+    .section-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-xs);
+      margin-bottom: 24px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .section-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .filter-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .search-box {
+      flex: 1 1 260px;
+      position: relative;
+    }
+
+    .search-box input {
+      padding-left: 38px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-light);
+      pointer-events: none;
+    }
+
+    .chips-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 14px;
+    }
+
+    .chip-btn {
+      white-space: nowrap;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: all 0.2s var(--ease-out);
+    }
+
+    .chip-btn.active {
+      background: var(--text-main);
+      color: #FFFFFF;
+      border-color: var(--text-main);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .chip-btn:not(.active):hover {
+        background: var(--primary-soft);
+        border-color: #BFDBFE;
+        color: var(--primary);
+      }
+    }
+
+    .mountain-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .mtn-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.28s var(--ease-out), box-shadow 0.28s var(--ease-out), border-color 0.28s var(--ease-out);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .mtn-card:hover {
+        transform: translateY(-5px);
+        border-color: #93C5FD;
+        box-shadow: var(--shadow-lg);
+      }
+      .mtn-card:hover .mtn-media-inner {
+        transform: scale(1.045);
+      }
+    }
+
+    .mtn-media {
+      position: relative;
+      height: 156px;
+      background: linear-gradient(135deg, #DBEAFE, #E0E7FF);
+      overflow: hidden;
+    }
+
+    .mtn-media-inner {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s var(--ease-out);
+    }
+
+    .mtn-mdpl-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(15, 23, 42, 0.78);
+      color: #FFFFFF;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      backdrop-filter: blur(4px);
+    }
+
+    .mtn-booked-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--primary);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      border: 1px solid #BFDBFE;
+    }
+
+    .mtn-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .mtn-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .mtn-via {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .pkg-compare {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .pkg-box {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px;
+      background: var(--bg-page);
+      transition: border-color 0.2s var(--ease-out), background-color 0.2s var(--ease-out);
+    }
+
+    .pkg-tag {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--primary);
+    }
+
+    .pkg-tag.camp {
+      color: var(--accent);
+    }
+
+    .pkg-price {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-top: 2px;
+    }
+
+    .inc-exc-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .inc-exc-block {
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      font-size: 11.5px;
+      line-height: 1.45;
+    }
+
+    .inc-block {
+      background: var(--success-soft);
+      border: 1px solid #A7F3D0;
+      color: #065F46;
+    }
+
+    .exc-block {
+      background: var(--danger-soft);
+      border: 1px solid #FECACA;
+      color: #991B1B;
+    }
+
+    .inc-exc-title {
+      font-weight: 800;
+      margin-bottom: 3px;
+      display: block;
+    }
+
+    .mtn-participants-mini {
+      background: var(--bg-subtle);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .mtn-actions {
+      margin-top: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .admin-card-tools {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    /* ==================== REGISTRATION 2-COLUMN ==================== */
+    .reg-layout {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .form-block {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .form-block-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .radio-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .radio-card {
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      transition: all 0.2s var(--ease-out);
+    }
+
+    .radio-card.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .bank-box {
+      background: linear-gradient(135deg, #EFF6FF, #EEF2FF);
+      border: 1px solid #BFDBFE;
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .bank-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+
+    .rek-number {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      letter-spacing: 0.04em;
+    }
+
+    .summary-sticky {
+      position: sticky;
+      top: 82px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .summary-price-box {
+      background: var(--primary-soft);
+      border: 1px solid #BFDBFE;
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin: 12px 0;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13.5px;
+      padding: 6px 0;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .summary-row:last-child {
+      border-bottom: none;
+    }
+
+    /* ==================== TABLES & BADGES ==================== */
+    .privacy-banner {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--primary-soft);
+      border: 1px solid #BFDBFE;
+      color: #1E40AF;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 760px;
+      background: #FFFFFF;
+    }
+
+    th, td {
+      padding: 11px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+      vertical-align: middle;
+    }
+
+    th {
+      background: var(--bg-subtle);
+      font-weight: 700;
+      color: var(--text-main);
+      white-space: nowrap;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      tbody tr:hover {
+        background: #F8FAFC;
+      }
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .badge-tektok {
+      background: #DBEAFE;
+      color: #1E40AF;
+    }
+
+    .badge-camp {
+      background: #E0E7FF;
+      color: #3730A3;
+    }
+
+    .badge-lunas {
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    .badge-dp {
+      background: var(--warning-soft);
+      color: var(--warning);
+    }
+
+    .badge-pending {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    /* ==================== MODALS & TOAST ==================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(3px);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 580px;
+      max-height: 90dvh;
+      overflow-y: auto;
+      background: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-title {
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .toast-box {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      left: 20px;
+      max-width: 420px;
+      margin-left: auto;
+      background: #0F172A;
+      color: #FFFFFF;
+      padding: 13px 16px;
+      border-radius: var(--radius-md);
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .toast-box.error {
+      background: #991B1B;
+    }
+
+    .toast-box.success {
+      background: #065F46;
+    }
+
+    /* ==================== RESPONSIVE BREAKPOINTS ==================== */
+    @media (max-width: 1024px) {
+      .stats-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .mountain-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .reg-layout {
+        grid-template-columns: 1fr;
+      }
+      .summary-sticky {
+        position: static;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .auth-shell {
+        grid-template-columns: 1fr;
+      }
+      .auth-brand {
+        padding: 24px 20px;
+      }
+      .auth-panel {
+        padding: 22px 18px;
+      }
+      .hero-card {
+        grid-template-columns: 1fr;
+        padding: 18px;
+      }
+      .guide-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .form-control {
+        font-size: 16px;
+      }
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .mountain-grid {
+        grid-template-columns: 1fr;
+      }
+      .grid-2, .radio-cards, .pkg-compare {
+        grid-template-columns: 1fr;
+      }
+      .guide-grid {
+        grid-template-columns: 1fr;
+      }
+      .topbar-actions {
+        width: 100%;
+        justify-content: space-between;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+      .guest-subtabs {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- ==================== AUTHENTICATION SCREEN ==================== -->
+  <section id="auth-screen">
+    <div class="auth-shell">
+      <div class="auth-brand">
+        <div>
+          <span class="brand-badge">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M3 20l6.5-10.5 4 6L17 10l4 10H3z" />
+            </svg>
+            KreatorFai Trip Official
+          </span>
+          <h1>Open Trip &amp; Private Trip Gunung Jawa</h1>
+          <p>Platform pendaftaran pendakian, cek pricelist 39 jalur gunung, fasilitas Tektok &amp; Camp, serta jadwal antar jemput basecamp.</p>
+          <div class="auth-features">
+            <div class="auth-feature-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span>39 Jalur Gunung Lengkap (Tektok &amp; Camp)</span>
+            </div>
+            <div class="auth-feature-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <rect x="3" y="11" width="18" height="11" rx="2" />
+                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+              </svg>
+              <span>Perlindungan Privasi Data Peserta</span>
+            </div>
+            <div class="auth-feature-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <rect x="2" y="5" width="20" height="14" rx="2" />
+                <line x1="2" y1="10" x2="22" y2="10" />
+              </svg>
+              <span>Transfer Resmi BANK BRI &amp; Konfirmasi Cepat</span>
+            </div>
+          </div>
+        </div>
+        <div class="auth-mountain-svg" aria-hidden="true">
+          <svg viewBox="0 0 400 120" width="100%" height="110" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="skyAuth" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.35" />
+                <stop offset="100%" stop-color="#1E3A8A" stop-opacity="0.7" />
+              </linearGradient>
+            </defs>
+            <rect width="400" height="120" fill="url(#skyAuth)" />
+            <circle cx="320" cy="30" r="14" fill="#FDE68A" fill-opacity="0.85" />
+            <path d="M0 120 L75 48 L145 96 L220 32 L305 92 L355 55 L400 120 Z" fill="#93C5FD" fill-opacity="0.45" />
+            <path d="M0 120 L55 72 L130 120 L195 54 L285 120 L345 78 L400 120 Z" fill="#FFFFFF" fill-opacity="0.9" />
+          </svg>
+        </div>
+      </div>
+
+      <div class="auth-panel">
+        <div class="role-switcher" role="tablist">
+          <button type="button" class="role-btn active" id="role-tab-guest" data-action="switch-auth-role" data-role="guest">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+              <circle cx="12" cy="7" r="4" />
+            </svg>
+            Peserta / Tamu
+          </button>
+          <button type="button" class="role-btn" id="role-tab-admin" data-action="switch-auth-role" data-role="admin">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            </svg>
+            Admin Pengelola
+          </button>
+        </div>
+
+        <!-- GUEST AUTH FORMS -->
+        <div id="guest-auth-box">
+          <div class="guest-subtabs">
+            <button type="button" class="subtab-btn active" id="subtab-login" data-action="switch-guest-mode" data-mode="login">Masuk Akun</button>
+            <button type="button" class="subtab-btn" id="subtab-register" data-action="switch-guest-mode" data-mode="register">Daftar Baru</button>
+            <button type="button" class="subtab-btn" id="subtab-forgot" data-action="switch-guest-mode" data-mode="forgot">Lupa Password</button>
+          </div>
+
+          <!-- 1. LOGIN PESERTA -->
+          <form id="form-guest-login" autocomplete="on">
+            <div class="form-group">
+              <label class="form-label" for="gl-name">Nama Lengkap</label>
+              <input type="text" id="gl-name" class="form-control" placeholder="Masukkan nama lengkap sesuai akun" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="gl-email">Alamat Gmail</label>
+              <input type="email" id="gl-email" class="form-control" placeholder="contoh@gmail.com" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="gl-wa">Nomor WhatsApp Aktif</label>
+              <input type="tel" id="gl-wa" class="form-control" placeholder="08xxxxxxxxxx" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="gl-pass">Password</label>
+              <div class="password-wrap">
+                <input type="password" id="gl-pass" class="form-control" placeholder="Masukkan password akun" required />
+                <button type="button" class="password-toggle" data-action="toggle-pass" data-target="gl-pass" aria-label="Lihat atau sembunyikan password">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                    <circle cx="12" cy="12" r="3" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Masuk ke Website KreatorFai Trip</button>
+            <div class="auth-links">
+              <button type="button" class="link-btn" data-action="switch-guest-mode" data-mode="register">Belum punya akun? Daftar Baru</button>
+              <button type="button" class="link-btn" data-action="switch-guest-mode" data-mode="forgot">Lupa Password?</button>
+            </div>
+          </form>
+
+          <!-- 2. DAFTAR AKUN BARU -->
+          <form id="form-guest-register" class="hidden" autocomplete="on">
+            <div class="form-group">
+              <label class="form-label" for="gr-name">Nama Lengkap</label>
+              <input type="text" id="gr-name" class="form-control" placeholder="Nama lengkap sesuai identitas" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="gr-email">Alamat Gmail</label>
+              <input type="email" id="gr-email" class="form-control" placeholder="namaanda@gmail.com" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="gr-wa">Nomor WhatsApp Aktif</label>
+              <input type="tel" id="gr-wa" class="form-control" placeholder="08xxxxxxxxxx" required />
+            </div>
+            <div class="grid-2">
+              <div class="form-group">
+                <label class="form-label" for="gr-pass">Buat Password</label>
+                <div class="password-wrap">
+                  <input type="password" id="gr-pass" class="form-control" placeholder="Minimal 6 karakter" minlength="6" required />
+                  <button type="button" class="password-toggle" data-action="toggle-pass" data-target="gr-pass" aria-label="Lihat password">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                      <circle cx="12" cy="12" r="3" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="gr-pass2">Ulangi Password</label>
+                <div class="password-wrap">
+                  <input type="password" id="gr-pass2" class="form-control" placeholder="Ketik ulang password" minlength="6" required />
+                  <button type="button" class="password-toggle" data-action="toggle-pass" data-target="gr-pass2" aria-label="Lihat password">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                      <circle cx="12" cy="12" r="3" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Daftar Akun &amp; Langsung Masuk</button>
+            <div class="auth-links">
+              <button type="button" class="link-btn" data-action="switch-guest-mode" data-mode="login">Sudah punya akun? Masuk di sini</button>
+            </div>
+          </form>
+
+          <!-- 3. LUPA PASSWORD -->
+          <form id="form-guest-forgot" class="hidden" autocomplete="off">
+            <div class="form-group">
+              <label class="form-label" for="gf-name">Nama Lengkap Terdaftar</label>
+              <input type="text" id="gf-name" class="form-control" placeholder="Nama lengkap saat mendaftar" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="gf-email">Alamat Gmail Terdaftar</label>
+              <input type="email" id="gf-email" class="form-control" placeholder="contoh@gmail.com" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="gf-wa">Nomor WhatsApp Terdaftar</label>
+              <input type="tel" id="gf-wa" class="form-control" placeholder="08xxxxxxxxxx" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="gf-newpass">Password Baru</label>
+              <div class="password-wrap">
+                <input type="password" id="gf-newpass" class="form-control" placeholder="Masukkan password baru (min. 6 karakter)" minlength="6" required />
+                <button type="button" class="password-toggle" data-action="toggle-pass" data-target="gf-newpass" aria-label="Lihat password">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                    <circle cx="12" cy="12" r="3" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Simpan Password Baru</button>
+            <div class="auth-links">
+              <button type="button" class="link-btn" data-action="switch-guest-mode" data-mode="login">Kembali ke Halaman Masuk</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- ADMIN AUTH FORM (TANPA PETUNJUK KREDENSIAL DI UI) -->
+        <div id="admin-auth-box" class="hidden">
+          <form id="form-admin-login" autocomplete="off">
+            <div class="form-group">
+              <label class="form-label" for="adm-user">Username Admin</label>
+              <input type="text" id="adm-user" class="form-control" placeholder="Masukkan username admin" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="adm-pass">Password Admin</label>
+              <div class="password-wrap">
+                <input type="password" id="adm-pass" class="form-control" placeholder="Masukkan password admin" required />
+                <button type="button" class="password-toggle" data-action="toggle-pass" data-target="adm-pass" aria-label="Lihat password admin">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                    <circle cx="12" cy="12" r="3" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="adm-pin">Kode Sandi Keamanan</label>
+              <div class="password-wrap">
+                <input type="password" id="adm-pin" class="form-control" inputmode="numeric" placeholder="Masukkan kode sandi keamanan" required />
+                <button type="button" class="password-toggle" data-action="toggle-pass" data-target="adm-pin" aria-label="Lihat kode sandi keamanan">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                    <circle cx="12" cy="12" r="3" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Masuk Dashboard Admin</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MAIN APPLICATION ==================== -->
+  <div id="main-app" class="hidden">
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <div class="brand-logo">
+          <div class="brand-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+              <path d="M3 20l6.5-10.5 4 6L17 10l4 10H3z" />
+            </svg>
+          </div>
+          <div>
+            <div class="brand-title">KreatorFai Trip</div>
+            <div class="brand-sub">Manajemen Open Trip &amp; Private Gunung</div>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <div class="user-pill">
+            <span id="hdr-user-name">Peserta</span>
+            <span class="role-tag" id="hdr-role-badge">Tamu</span>
+          </div>
+          <button type="button" class="btn btn-soft btn-sm admin-only hidden" data-action="open-modal" data-modal="modal-admin-cred">Kredensial Admin</button>
+          <button type="button" class="btn btn-outline btn-sm admin-only hidden" data-action="open-modal" data-modal="modal-sheet">Google Sheets</button>
+          <button type="button" class="btn btn-danger btn-sm" data-action="logout">Keluar</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- HERO & 4-COLUMN GUIDE -->
+      <section class="hero-section">
+        <div class="hero-card">
+          <div>
+            <span class="hero-eyebrow">39 Jalur Pendakian Terdaftar</span>
+            <h2>Pilih Gunung, Cek Pricelist Tektok &amp; Camp, lalu Daftar Trip</h2>
+            <p>Semua rincian fasilitas Include &amp; Exclude terpisah untuk paket Tektok maupun Camp. Jadwal keberangkatan fleksibel sesuai tanggal pilihan Anda.</p>
+            <div class="hero-cta-row">
+              <button type="button" class="btn btn-primary" data-action="switch-tab" data-tab="catalog">Lihat Katalog &amp; Pricelist</button>
+              <button type="button" class="btn btn-outline" data-action="switch-tab" data-tab="register">Isi Form Pendaftaran</button>
+            </div>
+          </div>
+          <div aria-hidden="true">
+            <svg viewBox="0 0 420 170" width="100%" height="160" style="border-radius:14px;border:1px solid #E2E8F0;background:#EFF6FF;">
+              <defs>
+                <linearGradient id="heroGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#DBEAFE" />
+                  <stop offset="100%" stop-color="#FFFFFF" />
+                </linearGradient>
+              </defs>
+              <rect width="420" height="170" fill="url(#heroGrad)" />
+              <circle cx="345" cy="42" r="18" fill="#FDE047" opacity="0.85" />
+              <path d="M0 170 L85 68 L155 125 L235 42 L325 120 L375 74 L420 170 Z" fill="#93C5FD" opacity="0.55" />
+              <path d="M0 170 L65 98 L142 170 L215 72 L305 170 L368 106 L420 170 Z" fill="#2563EB" opacity="0.85" />
+              <path d="M215 72 L195 98 L210 94 L220 102 L233 93 Z" fill="#FFFFFF" />
+            </svg>
+          </div>
+        </div>
+
+        <div class="guide-grid">
+          <div class="guide-card">
+            <span class="guide-step">01</span>
+            <h3>Cek Gunung &amp; Harga</h3>
+            <p>Bandingkan tarif, Include, dan Exclude paket Tektok maupun Camp di 39 jalur gunung.</p>
+          </div>
+          <div class="guide-card">
+            <span class="guide-step">02</span>
+            <h3>Isi Biodata &amp; Darurat</h3>
+            <p>Lengkapi data SIMAKSI, kontak darurat keluarga, tanggal pendakian, dan opsi antar jemput.</p>
+          </div>
+          <div class="guide-card">
+            <span class="guide-step">03</span>
+            <h3>Transfer BANK BRI</h3>
+            <p>Lakukan pembayaran DP/Lunas ke rekening BRI resmi dan unggah bukti transfer Anda.</p>
+          </div>
+          <div class="guide-card">
+            <span class="guide-step">04</span>
+            <h3>Pantau Kuota &amp; Jadwal</h3>
+            <p>Cek status pendaftaran peserta (dengan privasi sensor nama tamu) serta jadwal penjemputan.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- STATISTICS -->
+      <section class="stats-grid" aria-label="Ringkasan Statistik">
+        <div class="stat-card">
+          <div class="stat-label">Total Jalur Gunung</div>
+          <div class="stat-value" id="stat-routes">39</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Total Peserta</div>
+          <div class="stat-value" id="stat-total">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Paket Tektok</div>
+          <div class="stat-value" id="stat-tektok">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Paket Camp</div>
+          <div class="stat-value" id="stat-camp">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Fix / Lunas</div>
+          <div class="stat-value" id="stat-lunas">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Antar Jemput</div>
+          <div class="stat-value" id="stat-shuttle">0</div>
+        </div>
+      </section>
+
+      <!-- TABS NAVIGATION -->
+      <nav class="tabs-bar" role="tablist">
+        <button type="button" class="tab-btn active" id="tab-btn-catalog" data-action="switch-tab" data-tab="catalog">Katalog Gunung &amp; Pricelist (39 Jalur)</button>
+        <button type="button" class="tab-btn" id="tab-btn-register" data-action="switch-tab" data-tab="register">Form Pendaftaran Trip</button>
+        <button type="button" class="tab-btn" id="tab-btn-participants" data-action="switch-tab" data-tab="participants">Data Peserta Terdaftar</button>
+        <button type="button" class="tab-btn" id="tab-btn-shuttle" data-action="switch-tab" data-tab="shuttle">Jadwal Antar Jemput</button>
+      </nav>
+
+      <!-- ==================== TAB 1: CATALOG & PRICELIST ==================== -->
+      <section id="panel-catalog" class="section-card">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Katalog Gunung &amp; Pricelist Paket</h2>
+            <p class="section-sub">Rincian harga, Include, dan Exclude terpisah untuk paket Tektok dan Camp di setiap jalur.</p>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm admin-only hidden" data-action="open-add-mountain">+ Tambah Gunung &amp; Jalur</button>
+        </div>
+
+        <div class="filter-toolbar">
+          <div class="search-box">
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+            <input type="search" id="catalog-search" class="form-control" placeholder="Cari nama gunung, jalur via, atau fasilitas..." />
+          </div>
+          <select id="catalog-pkg-view" class="form-control" style="max-width:230px;">
+            <option value="BOTH">Tampilkan Detail: Tektok &amp; Camp</option>
+            <option value="TEKTOK">Fokus Rincian: Paket TEKTOK</option>
+            <option value="CAMP">Fokus Rincian: Paket CAMP</option>
+          </select>
+        </div>
+
+        <div class="chips-scroll" id="mountain-chips" data-lenis-prevent></div>
+
+        <div class="mountain-grid" id="mountain-grid"></div>
+      </section>
+
+      <!-- ==================== TAB 2: REGISTRATION FORM ==================== -->
+      <section id="panel-register" class="section-card hidden">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Formulir Pendaftaran Pendakian</h2>
+            <p class="section-sub">Lengkapi data SIMAKSI, kontak darurat, jalur gunung, dan konfirmasi transfer BANK BRI.</p>
+          </div>
+        </div>
+
+        <form id="trip-reg-form" class="reg-layout">
+          <div>
+            <!-- BLOK 1: BIODATA -->
+            <div class="form-block">
+              <div class="form-block-title">1. Biodata Peserta (Data SIMAKSI)</div>
+              <div class="grid-2">
+                <div class="form-group">
+                  <label class="form-label" for="reg-name">Nama Lengkap Sesuai KTP</label>
+                  <input type="text" id="reg-name" class="form-control" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="reg-nik">NIK KTP / Nomor Identitas</label>
+                  <input type="text" id="reg-nik" class="form-control" inputmode="numeric" placeholder="16 digit NIK" required />
+                </div>
+              </div>
+              <div class="grid-2">
+                <div class="form-group">
+                  <label class="form-label" for="reg-wa">Nomor WhatsApp Peserta</label>
+                  <input type="tel" id="reg-wa" class="form-control" placeholder="08xxxxxxxxxx" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="reg-gender">Jenis Kelamin</label>
+                  <select id="reg-gender" class="form-control" required>
+                    <option value="Laki-laki">Laki-laki</option>
+                    <option value="Perempuan">Perempuan</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label class="form-label" for="reg-address">Alamat Domisili Lengkap</label>
+                <input type="text" id="reg-address" class="form-control" placeholder="Kota / Kabupaten, Provinsi" required />
+              </div>
+            </div>
+
+            <!-- BLOK 2: KONTAK DARURAT -->
+            <div class="form-block">
+              <div class="form-block-title">2. Kontak Darurat Keluarga</div>
+              <div class="grid-2">
+                <div class="form-group" style="margin-bottom:0;">
+                  <label class="form-label" for="reg-em-name">Nama Kontak Darurat</label>
+                  <input type="text" id="reg-em-name" class="form-control" placeholder="Nama orang tua / kerabat" required />
+                </div>
+                <div class="form-group" style="margin-bottom:0;">
+                  <label class="form-label" for="reg-em-phone">Nomor HP/WA Darurat</label>
+                  <input type="tel" id="reg-em-phone" class="form-control" placeholder="08xxxxxxxxxx" required />
+                </div>
+              </div>
+            </div>
+
+            <!-- BLOK 3: GUNUNG, TANGGAL & PAKET -->
+            <div class="form-block">
+              <div class="form-block-title">3. Pilihan Gunung, Tanggal &amp; Paket</div>
+              <div class="grid-2">
+                <div class="form-group">
+                  <label class="form-label" for="reg-route">Pilih Gunung &amp; Jalur Via</label>
+                  <select id="reg-route" class="form-control" required></select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="reg-date">Tanggal Keberangkatan</label>
+                  <input type="date" id="reg-date" class="form-control" required />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Pilih Tipe Paket Pendakian</label>
+                <div class="radio-cards">
+                  <label class="radio-card selected" id="pkg-card-tektok">
+                    <input type="radio" name="reg-pkg" value="TEKTOK" checked />
+                    <div>
+                      <div style="font-weight:800;font-size:14px;">Paket TEKTOK</div>
+                      <div class="form-hint">Pendakian tek-tok tanpa menginap tenda</div>
+                    </div>
+                  </label>
+                  <label class="radio-card" id="pkg-card-camp">
+                    <input type="radio" name="reg-pkg" value="CAMP" />
+                    <div>
+                      <div style="font-weight:800;font-size:14px;">Paket CAMP</div>
+                      <div class="form-hint">Bermalam di area camp gunung</div>
+                    </div>
+                  </label>
+                </div>
+              </div>
+
+              <div class="grid-2">
+                <div class="form-group" style="margin-bottom:0;">
+                  <label class="form-label" for="reg-shuttle">Layanan Antar Jemput</label>
+                  <select id="reg-shuttle" class="form-control">
+                    <option value="Tidak (Mandiri ke Basecamp)">Tidak (Mandiri ke Basecamp)</option>
+                    <option value="Ya - Stasiun / Terminal Solo">Ya - Stasiun / Terminal Solo</option>
+                    <option value="Ya - Bandara Adi Soemarmo">Ya - Bandara Adi Soemarmo</option>
+                    <option value="Ya - Area Boyolali / Salatiga">Ya - Area Boyolali / Salatiga</option>
+                    <option value="Ya - Titik Jemput Custom (Tulis di Catatan)">Ya - Titik Jemput Custom</option>
+                  </select>
+                </div>
+                <div class="form-group" style="margin-bottom:0;">
+                  <label class="form-label" for="reg-note">Catatan Tambahan / Titik Jemput</label>
+                  <input type="text" id="reg-note" class="form-control" placeholder="Opsional" />
+                </div>
+              </div>
+            </div>
+
+            <!-- BLOK 4: PEMBAYARAN -->
+            <div class="form-block">
+              <div class="form-block-title">4. Pembayaran Transfer BANK BRI</div>
+              <div class="bank-box">
+                <div style="font-size:12px;font-weight:700;color:#1E40AF;">REKENING RESMI PEMBAYARAN TRIP</div>
+                <div class="bank-row">
+                  <div>
+                    <div style="font-weight:800;font-size:14px;">BANK BRI</div>
+                    <div class="rek-number" id="bri-rek-text">679401036317537</div>
+                    <div style="font-size:13px;font-weight:700;color:#0F172A;">a.n. AHMAD NADHIF ARFAI</div>
+                  </div>
+                  <button type="button" class="btn btn-outline btn-sm" data-action="copy-rek">Salin No. Rekening</button>
+                </div>
+              </div>
+
+              <div class="grid-2">
+                <div class="form-group">
+                  <label class="form-label" for="reg-pay-status">Status Pembayaran Awal</label>
+                  <select id="reg-pay-status" class="form-control">
+                    <option value="DP Terverifikasi">Transfer DP (Minimal 50%)</option>
+                    <option value="Fix / Lunas">Transfer Lunas 100%</option>
+                    <option value="Belum DP / Pending">Booking Dulu (Belum Transfer)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="reg-dp-amount">Nominal Transfer (Rp)</label>
+                  <input type="number" id="reg-dp-amount" class="form-control" min="0" step="5000" value="0" />
+                </div>
+              </div>
+
+              <div class="form-group" style="margin-bottom:0;">
+                <label class="form-label" for="reg-proof">Upload File Bukti Transfer</label>
+                <input type="file" id="reg-proof" class="form-control" accept="image/*,.pdf" />
+                <span class="form-hint" id="reg-proof-label">Pilih gambar struk atau screenshot bukti transfer BRI.</span>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">Kirim Pendaftaran Pendakian</button>
+          </div>
+
+          <!-- SUMMARY COLUMN -->
+          <aside class="summary-sticky">
+            <h3 style="font-size:16px;font-weight:800;">Ringkasan Paket &amp; Estimasi Biaya</h3>
+            <p class="form-hint" id="sum-route-title">Pilih gunung &amp; jalur di sebelah kiri</p>
+
+            <div class="summary-price-box">
+              <div class="summary-row">
+                <span>Paket Dipilih</span>
+                <strong id="sum-pkg-type">TEKTOK</strong>
+              </div>
+              <div class="summary-row">
+                <span>Tarif Paket</span>
+                <strong id="sum-pkg-price" style="font-size:17px;color:var(--primary);">Rp 0</strong>
+              </div>
+              <div class="summary-row">
+                <span>Saran DP 50%</span>
+                <strong id="sum-dp-suggest">Rp 0</strong>
+              </div>
+            </div>
+
+            <div class="inc-exc-block inc-block" style="margin-bottom:10px;">
+              <span class="inc-exc-title">Fasilitas INCLUDE (<span id="sum-inc-pkg">TEKTOK</span>):</span>
+              <div id="sum-include-text">-</div>
+            </div>
+
+            <div class="inc-exc-block exc-block">
+              <span class="inc-exc-title">Tidak Termasuk / EXCLUDE (<span id="sum-exc-pkg">TEKTOK</span>):</span>
+              <div id="sum-exclude-text">-</div>
+            </div>
+          </aside>
+        </form>
+      </section>
+
+      <!-- ==================== TAB 3: PARTICIPANTS TABLE ==================== -->
+      <section id="panel-participants" class="section-card hidden">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Data Peserta Terdaftar</h2>
+            <p class="section-sub">Rekap peserta trip berdasarkan gunung, tanggal keberangkatan, dan status pembayaran.</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-success btn-sm admin-only hidden" data-action="export-csv">Export CSV / Excel</button>
+          </div>
+        </div>
+
+        <div class="privacy-banner" id="guest-privacy-note">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="flex-shrink:0;">
+            <rect x="3" y="11" width="18" height="11" rx="2" />
+            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+          </svg>
+          <span>Perlindungan Privasi Aktif: Nama peserta lain disensor (hanya ditampilkan inisial 1 huruf depan) serta nomor WhatsApp dan NIK disembunyikan pada mode Tamu.</span>
+        </div>
+
+        <div class="filter-toolbar">
+          <select id="part-filter-route" class="form-control" style="max-width:300px;">
+            <option value="ALL">Semua Gunung &amp; Jalur</option>
+          </select>
+          <select id="part-filter-status" class="form-control" style="max-width:220px;">
+            <option value="ALL">Semua Status Pembayaran</option>
+            <option value="Fix / Lunas">Fix / Lunas</option>
+            <option value="DP Terverifikasi">DP Terverifikasi</option>
+            <option value="Belum DP / Pending">Belum DP / Pending</option>
+          </select>
+        </div>
+
+        <div class="table-wrap" data-lenis-prevent>
+          <table>
+            <thead>
+              <tr>
+                <th>No</th>
+                <th>Nama Peserta</th>
+                <th>Gunung &amp; Jalur</th>
+                <th>Tanggal</th>
+                <th>Paket</th>
+                <th>Antar Jemput</th>
+                <th>Status</th>
+                <th class="admin-only hidden">Nominal / Bukti</th>
+                <th class="admin-only hidden">Aksi Admin</th>
+              </tr>
+            </thead>
+            <tbody id="participants-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 4: SHUTTLE SCHEDULE ==================== -->
+      <section id="panel-shuttle" class="section-card hidden">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Jadwal Layanan Antar Jemput</h2>
+            <p class="section-sub">Daftar peserta yang menggunakan fasilitas penjemputan menuju basecamp (<span id="shuttle-count-lbl">0</span> peserta).</p>
+          </div>
+        </div>
+
+        <div class="table-wrap" data-lenis-prevent>
+          <table>
+            <thead>
+              <tr>
+                <th>No</th>
+                <th>Nama Peserta</th>
+                <th>Tanggal Trip</th>
+                <th>Gunung &amp; Jalur</th>
+                <th>Titik Penjemputan</th>
+                <th>Catatan</th>
+              </tr>
+            </thead>
+            <tbody id="shuttle-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ==================== MODAL: EDIT / ADD MOUNTAIN PRICELIST ==================== -->
+  <div id="modal-mountain" class="modal-backdrop hidden" data-lenis-prevent>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modal-mtn-title">Edit Pricelist Gunung &amp; Jalur</h3>
+        <button type="button" class="btn btn-outline btn-sm" data-action="close-modal" data-modal="modal-mountain">Tutup</button>
+      </div>
+      <form id="form-edit-mountain">
+        <input type="hidden" id="edit-mtn-id" />
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label" for="edit-mtn-name">Nama Gunung</label>
+            <input type="text" id="edit-mtn-name" class="form-control" placeholder="Contoh: Gunung Bismo" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="edit-mtn-via">Jalur Via &amp; Mdpl</label>
+            <input type="text" id="edit-mtn-via" class="form-control" placeholder="Contoh: Via Sikunang 2365 Mdpl" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="edit-mtn-photo">Upload Foto Gunung (Opsional)</label>
+          <input type="file" id="edit-mtn-photo" class="form-control" accept="image/*" />
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;">
+            <span class="form-hint" id="edit-mtn-photo-status">Foto otomatis dikompresi agar ringan.</span>
+            <button type="button" class="btn btn-danger btn-sm" data-action="clear-mtn-photo">Hapus Foto</button>
+          </div>
+        </div>
+
+        <div class="form-block">
+          <div class="form-block-title">Pengaturan Paket TEKTOK</div>
+          <div class="form-group">
+            <label class="form-label" for="edit-price-tektok">Harga Paket TEKTOK (Rp)</label>
+            <input type="number" id="edit-price-tektok" class="form-control" min="0" step="5000" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="edit-inc-tektok">Fasilitas INCLUDE TEKTOK</label>
+            <textarea id="edit-inc-tektok" class="form-control" required></textarea>
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label" for="edit-exc-tektok">EXCLUDE TEKTOK</label>
+            <textarea id="edit-exc-tektok" class="form-control" required></textarea>
+          </div>
+        </div>
+
+        <div class="form-block">
+          <div class="form-block-title">Pengaturan Paket CAMP</div>
+          <div class="form-group">
+            <label class="form-label" for="edit-price-camp">Harga Paket CAMP (Rp)</label>
+            <input type="number" id="edit-price-camp" class="form-control" min="0" step="5000" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="edit-inc-camp">Fasilitas INCLUDE CAMP</label>
+            <textarea id="edit-inc-camp" class="form-control" required></textarea>
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label" for="edit-exc-camp">EXCLUDE CAMP</label>
+            <textarea id="edit-exc-camp" class="form-control" required></textarea>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">Simpan Perubahan Pricelist</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: ADMIN EDIT PARTICIPANT ==================== -->
+  <div id="modal-participant" class="modal-backdrop hidden" data-lenis-prevent>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title">Detail &amp; Verifikasi Peserta</h3>
+        <button type="button" class="btn btn-outline btn-sm" data-action="close-modal" data-modal="modal-participant">Tutup</button>
+      </div>
+      <div id="modal-part-detail" style="font-size:13.5px;line-height:1.65;margin-bottom:14px;"></div>
+      <form id="form-edit-participant">
+        <input type="hidden" id="edit-part-id" />
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label" for="edit-part-status">Status Pembayaran</label>
+            <select id="edit-part-status" class="form-control">
+              <option value="Fix / Lunas">Fix / Lunas</option>
+              <option value="DP Terverifikasi">DP Terverifikasi</option>
+              <option value="Belum DP / Pending">Belum DP / Pending</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="edit-part-dp">Nominal Terbayar (Rp)</label>
+            <input type="number" id="edit-part-dp" class="form-control" min="0" step="5000" />
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Simpan Status Peserta</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: ADMIN CREDENTIALS ==================== -->
+  <div id="modal-admin-cred" class="modal-backdrop hidden" data-lenis-prevent>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title">Ubah Kredensial Login Admin</h3>
+        <button type="button" class="btn btn-outline btn-sm" data-action="close-modal" data-modal="modal-admin-cred">Tutup</button>
+      </div>
+      <form id="form-admin-cred">
+        <div class="form-group">
+          <label class="form-label" for="cred-user">Username Admin Baru</label>
+          <input type="text" id="cred-user" class="form-control" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="cred-pass">Password Admin Baru</label>
+          <input type="password" id="cred-pass" class="form-control" minlength="6" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="cred-pin">Kode Sandi Keamanan Baru</label>
+          <input type="password" id="cred-pin" class="form-control" inputmode="numeric" minlength="4" required />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Perbarui Kredensial Admin</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: GOOGLE SHEETS SYNC ==================== -->
+  <div id="modal-sheet" class="modal-backdrop hidden" data-lenis-prevent>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title">Integrasi Google Spreadsheets</h3>
+        <button type="button" class="btn btn-outline btn-sm" data-action="close-modal" data-modal="modal-sheet">Tutup</button>
+      </div>
+      <form id="form-sheet-url">
+        <div class="form-group">
+          <label class="form-label" for="sheet-webhook-url">URL Web App Google Apps Script</label>
+          <input type="url" id="sheet-webhook-url" class="form-control" placeholder="https://script.google.com/macros/s/.../exec" />
+          <span class="form-hint">Setiap pendaftaran baru akan otomatis dikirim ke Google Spreadsheets jika URL terisi.</span>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Simpan URL Integrasi</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast-box hidden" role="status" aria-live="polite">
+    <span id="toast-msg"></span>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ==================== SAFE DOM & STORAGE HELPERS ==================== */
+      function $id(id) {
+        return document.getElementById(id);
+      }
+
+      function escapeHtml(str) {
+        return String(str == null ? "" : str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function formatRupiah(num) {
+        var val = Number(num) || 0;
+        return "Rp " + val.toLocaleString("id-ID");
+      }
+
+      function normalizePhone(wa) {
+        var digits = String(wa || "").replace(/\D/g, "");
+        if (digits.startsWith("62")) digits = "0" + digits.slice(2);
+        return digits;
+      }
+
+      function sensorNamaTamu(nama) {
+        var clean = String(nama || "").trim();
+        if (!clean) return "P*******";
+        var firstChar = clean.charAt(0).toUpperCase();
+        return firstChar + "*******";
+      }
+
+      var KEYS = {
+        ROUTES: "kf_routes_v4",
+        PARTICIPANTS: "kf_participants_v4",
+        GUEST_ACCOUNTS: "kf_guest_accounts_v4",
+        ADMIN_CRED: "kf_admin_cred_v4",
+        SESSION: "kf_session_v4",
+        SHEET_URL: "kf_sheet_url_v4"
+      };
+
+      function readStorage(key, fallback) {
+        try {
+          var raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (e) {
+          return fallback;
+        }
+      }
+
+      function writeStorage(key, val) {
+        try {
+          localStorage.setItem(key, JSON.stringify(val));
+          return true;
+        } catch (e) {
+          showToast("Penyimpanan browser penuh. Coba hapus sebagian foto ukuran besar.", "error");
+          return false;
+        }
+      }
+
+      /* ==================== DEFAULT 39 MOUNTAIN ROUTES ==================== */
+      var DEFAULT_INC_TEKTOK = "Simaksi resmi, Guide pendamping, P3K standar, Dokumentasi foto/video, Air mineral 600ml";
+      var DEFAULT_EXC_TEKTOK = "Transportasi ke basecamp, Logistik/makan pribadi, Headlamp & tracking pole, Porter pribadi";
+      var DEFAULT_INC_CAMP = "Simaksi resmi, Guide & Porter tim, Tenda kapasitas 3-4 orang, Alat masak & makan 2x, P3K tim, Dokumentasi";
+      var DEFAULT_EXC_CAMP = "Transportasi ke basecamp, Sleeping bag & matras pribadi, Camilan pribadi, Porter barang pribadi";
+
+      var RAW_ROUTES = [
+        ["r-01", "Gunung Merbabu", "Via Selo 3142 Mdpl", 220000, 480000],
+        ["r-02", "Gunung Merbabu", "Via Gancik 3142 Mdpl", 220000, 480000],
+        ["r-03", "Gunung Merbabu", "Via Thekelan 3142 Mdpl", 210000, 470000],
+        ["r-04", "Gunung Merbabu", "Via Cunthel 3142 Mdpl", 210000, 470000],
+        ["r-05", "Gunung Merbabu", "Via Wekas 3142 Mdpl", 210000, 470000],
+        ["r-06", "Gunung Slamet", "Via Dipajaya 3428 Mdpl", 260000, 560000],
+        ["r-07", "Gunung Slamet", "Via Permadi Guci 3428 Mdpl", 270000, 580000],
+        ["r-08", "Gunung Sumbing", "Via Banaran 3371 Mdpl", 250000, 540000],
+        ["r-09", "Gunung Sumbing", "Via Gajah Mungkur 3371 Mdpl", 250000, 540000],
+        ["r-10", "Gunung Sumbing", "Via Batursari 3371 Mdpl", 240000, 530000],
+        ["r-11", "Gunung Sumbing", "Via Dukuh Seman 3371 Mdpl", 240000, 530000],
+        ["r-12", "Gunung Sindoro", "Via Alang-alang Sewu 3153 Mdpl", 230000, 510000],
+        ["r-13", "Gunung Sindoro", "Via Watu Lunyu 3153 Mdpl", 230000, 510000],
+        ["r-14", "Gunung Sindoro", "Via Ndoro Arum 3153 Mdpl", 230000, 510000],
+        ["r-15", "Gunung Sindoro", "Via Sigedang 3153 Mdpl", 230000, 510000],
+        ["r-16", "Gunung Lawu", "Via Cetho 3265 Mdpl", 220000, 490000],
+        ["r-17", "Gunung Lawu", "Via Cemoro Sewu 3265 Mdpl", 210000, 470000],
+        ["r-18", "Gunung Lawu", "Via Cemoro Kandang 3265 Mdpl", 210000, 470000],
+        ["r-19", "Gunung Lawu", "Via Tambak 3265 Mdpl", 220000, 490000],
+        ["r-20", "Gunung Prau", "Via Dieng 2590 Mdpl", 160000, 360000],
+        ["r-21", "Gunung Prau", "Via Dwarawati 2590 Mdpl", 160000, 360000],
+        ["r-22", "Gunung Prau", "Via Kalilembu 2590 Mdpl", 160000, 360000],
+        ["r-23", "Gunung Prau", "Via Wates 2590 Mdpl", 165000, 370000],
+        ["r-24", "Gunung Prau", "Via Igirmranak 2590 Mdpl", 165000, 370000],
+        ["r-25", "Gunung Kembang", "Via Lengkong 2340 Mdpl", 175000, 390000],
+        ["r-26", "Gunung Kembang", "Via Blembem 2340 Mdpl", 175000, 390000],
+        ["r-27", "Gunung Ungaran", "Via Prantunan 2050 Mdpl", 150000, 340000],
+        ["r-28", "Gunung Ungaran", "Via Mawar 2050 Mdpl", 150000, 340000],
+        ["r-29", "Gunung Andong", "Via Pendem 1726 Mdpl", 130000, 290000],
+        ["r-30", "Gunung Andong", "Via Sawit 1726 Mdpl", 130000, 290000],
+        ["r-31", "Gunung Andong", "Via Temu Kidul 1726 Mdpl", 130000, 290000],
+        ["r-32", "Gunung Merapi", "Via Selo 2930 Mdpl", 210000, 450000],
+        ["r-33", "Gunung Buthak", "Via Panderman 2868 Mdpl", 240000, 520000],
+        ["r-34", "Gunung Arjuno", "Via Tretes 3339 Mdpl", 260000, 560000],
+        ["r-35", "Gunung Welirang", "Via Pacet 3156 Mdpl", 250000, 540000],
+        ["r-36", "Gunung Argopuro", "Via Bremi 3088 Mdpl", 350000, 750000],
+        ["r-37", "Gunung Bismo", "Via Sikunang 2365 Mdpl", 165000, 370000],
+        ["r-38", "Gunung Bismo", "Via Silandak 2365 Mdpl", 165000, 370000],
+        ["r-39", "Gunung Bismo", "Via Maron/Dworowati 2365 Mdpl", 165000, 370000]
+      ];
+
+      function buildDefaultRoutes() {
+        return RAW_ROUTES.map(function (item) {
+          return {
+            id: item[0],
+            mountain: item[1],
+            via: item[2],
+            priceTektok: item[3],
+            priceCamp: item[4],
+            includeTektok: DEFAULT_INC_TEKTOK,
+            excludeTektok: DEFAULT_EXC_TEKTOK,
+            includeCamp: DEFAULT_INC_CAMP,
+            excludeCamp: DEFAULT_EXC_CAMP,
+            photo: ""
+          };
+        });
+      }
+
+      /* ==================== STATE INITIALIZATION & MIGRATION ==================== */
+      var routes = readStorage(KEYS.ROUTES, null);
+      if (!Array.isArray(routes) || routes.length === 0) {
+        routes = buildDefaultRoutes();
+        writeStorage(KEYS.ROUTES, routes);
+      } else {
+        // Ensure all 39 default routes (including Bismo) exist without overwriting custom prices/photos
+        var defaults = buildDefaultRoutes();
+        var existingIds = {};
+        routes.forEach(function (r) { existingIds[r.id] = true; });
+        var added = false;
+        defaults.forEach(function (def) {
+          if (!existingIds[def.id]) {
+            routes.push(def);
+            added = true;
+          }
+        });
+        if (added) writeStorage(KEYS.ROUTES, routes);
+      }
+
+      var participants = readStorage(KEYS.PARTICIPANTS, []);
+      if (!Array.isArray(participants)) participants = [];
+
+      var guestAccounts = readStorage(KEYS.GUEST_ACCOUNTS, []);
+      if (!Array.isArray(guestAccounts)) guestAccounts = [];
+
+      var adminCred = readStorage(KEYS.ADMIN_CRED, null);
+      if (!adminCred || !adminCred.username) {
+        adminCred = { username: "admin", password: "kreatorfai2026", pin: "261126" };
+        writeStorage(KEYS.ADMIN_CRED, adminCred);
+      } else if (adminCred.pin === "1234") {
+        adminCred.pin = "261126";
+        writeStorage(KEYS.ADMIN_CRED, adminCred);
+      }
+
+      var currentSession = readStorage(KEYS.SESSION, null);
+      var selectedMountainChip = "ALL";
+      var pendingModalPhoto = "";
+      var pendingProofName = "";
+      var lenisInstance = null;
+
+      /* ==================== TOAST NOTIFICATION ==================== */
+      var toastTimer = null;
+      function showToast(msg, type) {
+        var box = $id("toast");
+        var lbl = $id("toast-msg");
+        if (!box || !lbl) return;
+        lbl.textContent = msg;
+        box.className = "toast-box" + (type ? " " + type : "");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          box.classList.add("hidden");
+        }, 3600);
+      }
+
+      /* ==================== MODAL CONTROL ==================== */
+      function openModal(modalId) {
+        var el = $id(modalId);
+        if (!el) return;
+        el.classList.remove("hidden");
+        if (lenisInstance && typeof lenisInstance.stop === "function") {
+          try { lenisInstance.stop(); } catch (e) {}
+        }
+      }
+
+      function closeModal(modalId) {
+        var el = $id(modalId);
+        if (!el) return;
+        el.classList.add("hidden");
+        if (lenisInstance && typeof lenisInstance.start === "function") {
+          try { lenisInstance.start(); } catch (e) {}
+        }
+      }
+
+      /* ==================== AUTHENTICATION LOGIC ==================== */
+      function switchAuthRole(role) {
+        var isAdmin = role === "admin";
+        $id("role-tab-guest").classList.toggle("active", !isAdmin);
+        $id("role-tab-admin").classList.toggle("active", isAdmin);
+        $id("guest-auth-box").classList.toggle("hidden", isAdmin);
+        $id("admin-auth-box").classList.toggle("hidden", !isAdmin);
+      }
+
+      function switchGuestMode(mode) {
+        $id("subtab-login").classList.toggle("active", mode === "login");
+        $id("subtab-register").classList.toggle("active", mode === "register");
+        $id("subtab-forgot").classList.toggle("active", mode === "forgot");
+
+        $id("form-guest-login").classList.toggle("hidden", mode !== "login");
+        $id("form-guest-register").classList.toggle("hidden", mode !== "register");
+        $id("form-guest-forgot").classList.toggle("hidden", mode !== "forgot");
+      }
+
+      function enterApp(sessionObj) {
+        currentSession = sessionObj;
+        writeStorage(KEYS.SESSION, sessionObj);
+
+        $id("auth-screen").classList.add("hidden");
+        $id("main-app").classList.remove("hidden");
+
+        var isAdmin = sessionObj.role === "admin";
+        $id("hdr-user-name").textContent = isAdmin ? "Admin (@" + sessionObj.name + ")" : sessionObj.name;
+        var badge = $id("hdr-role-badge");
+        badge.textContent = isAdmin ? "Admin" : "Peserta";
+        badge.className = "role-tag" + (isAdmin ? " admin" : "");
+
+        document.querySelectorAll(".admin-only").forEach(function (el) {
+          el.classList.toggle("hidden", !isAdmin);
+        });
+
+        var privacyBanner = $id("guest-privacy-note");
+        if (privacyBanner) privacyBanner.classList.toggle("hidden", isAdmin);
+
+        if (!isAdmin) {
+          if ($id("reg-name")) $id("reg-name").value = sessionObj.name || "";
+          if ($id("reg-wa")) $id("reg-wa").value = sessionObj.wa || "";
+        }
+
+        renderAll();
+        refreshScrollAnimations();
+      }
+
+      function logoutApp() {
+        currentSession = null;
+        try { localStorage.removeItem(KEYS.SESSION); } catch (e) {}
+        $id("main-app").classList.add("hidden");
+        $id("auth-screen").classList.remove("hidden");
+        showToast("Berhasil keluar dari akun.", "success");
+      }
+
+      /* Guest Login Submit */
+      $id("form-guest-login").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var name = $id("gl-name").value.trim().toLowerCase();
+        var email = $id("gl-email").value.trim().toLowerCase();
+        var wa = normalizePhone($id("gl-wa").value);
+        var pass = $id("gl-pass").value;
+
+        var found = guestAccounts.find(function (acc) {
+          return (
+            acc.name.trim().toLowerCase() === name &&
+            acc.email.trim().toLowerCase() === email &&
+            normalizePhone(acc.wa) === wa &&
+            acc.password === pass
+          );
+        });
+
+        if (!found) {
+          showToast("Akun tidak cocok atau belum terdaftar. Silakan cek data atau pilih Daftar Baru.", "error");
+          return;
+        }
+
+        showToast("Selamat datang kembali, " + found.name + "!", "success");
+        enterApp({ role: "guest", name: found.name, email: found.email, wa: found.wa });
+      });
+
+      /* Guest Register Submit */
+      $id("form-guest-register").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var name = $id("gr-name").value.trim();
+        var email = $id("gr-email").value.trim().toLowerCase();
+        var wa = normalizePhone($id("gr-wa").value);
+        var pass = $id("gr-pass").value;
+        var pass2 = $id("gr-pass2").value;
+
+        if (!email.endsWith("@gmail.com")) {
+          showToast("Gunakan alamat Gmail yang valid (@gmail.com).", "error");
+          return;
+        }
+        if (wa.length < 9) {
+          showToast("Masukkan nomor WhatsApp aktif yang valid.", "error");
+          return;
+        }
+        if (pass !== pass2) {
+          showToast("Konfirmasi password tidak cocok.", "error");
+          return;
+        }
+
+        var exists = guestAccounts.some(function (acc) {
+          return acc.email.toLowerCase() === email || normalizePhone(acc.wa) === wa;
+        });
+
+        if (exists) {
+          showToast("Gmail atau Nomor WhatsApp sudah terdaftar. Silakan Masuk Akun atau gunakan Lupa Password.", "error");
+          return;
+        }
+
+        var newAcc = { name: name, email: email, wa: wa, password: pass, createdAt: new Date().toISOString() };
+        guestAccounts.push(newAcc);
+        writeStorage(KEYS.GUEST_ACCOUNTS, guestAccounts);
+
+        showToast("Pendaftaran akun berhasil! Anda otomatis masuk.", "success");
+        enterApp({ role: "guest", name: newAcc.name, email: newAcc.email, wa: newAcc.wa });
+      });
+
+      /* Guest Forgot Password Submit */
+      $id("form-guest-forgot").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var name = $id("gf-name").value.trim().toLowerCase();
+        var email = $id("gf-email").value.trim().toLowerCase();
+        var wa = normalizePhone($id("gf-wa").value);
+        var newPass = $id("gf-newpass").value;
+
+        var idx = guestAccounts.findIndex(function (acc) {
+          return (
+            acc.name.trim().toLowerCase() === name &&
+            acc.email.trim().toLowerCase() === email &&
+            normalizePhone(acc.wa) === wa
+          );
+        });
+
+        if (idx === -1) {
+          showToast("Kombinasi Nama, Gmail, dan Nomor WhatsApp tidak ditemukan.", "error");
+          return;
+        }
+
+        guestAccounts[idx].password = newPass;
+        writeStorage(KEYS.GUEST_ACCOUNTS, guestAccounts);
+        $id("form-guest-forgot").reset();
+        switchGuestMode("login");
+        showToast("Password berhasil diperbarui! Silakan masuk dengan password baru.", "success");
+      });
+
+      /* Admin Login Submit */
+      $id("form-admin-login").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var user = $id("adm-user").value.trim();
+        var pass = $id("adm-pass").value;
+        var pin = $id("adm-pin").value.trim();
+
+        if (user === adminCred.username && pass === adminCred.password && pin === adminCred.pin) {
+          $id("form-admin-login").reset();
+          showToast("Login Admin berhasil.", "success");
+          enterApp({ role: "admin", name: adminCred.username });
+        } else {
+          showToast("Username, Password, atau Kode Sandi Keamanan Admin salah.", "error");
+        }
+      });
+
+      /* Admin Update Credentials */
+      $id("form-admin-cred").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var u = $id("cred-user").value.trim();
+        var p = $id("cred-pass").value;
+        var pin = $id("cred-pin").value.trim();
+        if (!u || p.length < 6 || pin.length < 4) {
+          showToast("Lengkapi username, password (min 6), dan sandi (min 4).", "error");
+          return;
+        }
+        adminCred = { username: u, password: p, pin: pin };
+        writeStorage(KEYS.ADMIN_CRED, adminCred);
+        closeModal("modal-admin-cred");
+        showToast("Kredensial Admin berhasil diperbarui.", "success");
+      });
+
+      /* ==================== TAB NAVIGATION ==================== */
+      function switchTab(tabName) {
+        var tabs = ["catalog", "register", "participants", "shuttle"];
+        tabs.forEach(function (t) {
+          var btn = $id("tab-btn-" + t);
+          var panel = $id("panel-" + t);
+          if (btn) btn.classList.toggle("active", t === tabName);
+          if (panel) panel.classList.toggle("hidden", t !== tabName);
+        });
+        refreshScrollAnimations();
+      }
+
+      /* ==================== RENDER CATALOG & PRICELIST ==================== */
+      function getMountainBannerSvg(title) {
+        return (
+          '<svg class="mtn-media-inner" viewBox="0 0 360 156" preserveAspectRatio="none" aria-hidden="true">' +
+            '<defs><linearGradient id="gCard" x1="0" y1="0" x2="0" y2="1">' +
+              '<stop offset="0%" stop-color="#DBEAFE"/><stop offset="100%" stop-color="#EFF6FF"/>' +
+            '</linearGradient></defs>' +
+            '<rect width="360" height="156" fill="url(#gCard)"/>' +
+            '<circle cx="295" cy="36" r="15" fill="#FDE047" opacity="0.85"/>' +
+            '<path d="M0 156 L72 64 L138 118 L205 42 L285 114 L325 74 L360 156 Z" fill="#93C5FD" opacity="0.55"/>' +
+            '<path d="M0 156 L55 92 L125 156 L195 66 L278 156 L325 98 L360 156 Z" fill="#2563EB" opacity="0.85"/>' +
+            '<text x="16" y="142" fill="#FFFFFF" font-size="12" font-weight="700" opacity="0.9">' + escapeHtml(title) + '</text>' +
+          '</svg>'
+        );
+      }
+
+      function renderMountainChips() {
+        var wrap = $id("mountain-chips");
+        if (!wrap) return;
+        var names = ["ALL"];
+        routes.forEach(function (r) {
+          if (names.indexOf(r.mountain) === -1) names.push(r.mountain);
+        });
+
+        wrap.innerHTML = names.map(function (m) {
+          var label = m === "ALL" ? "Semua Gunung (" + routes.length + ")" : m;
+          var activeCls = selectedMountainChip === m ? " active" : "";
+          return '<button type="button" class="chip-btn' + activeCls + '" data-action="filter-chip" data-mountain="' + escapeHtml(m) + '">' + escapeHtml(label) + "</button>";
+        }).join("");
+      }
+
+      function renderCatalog() {
+        var grid = $id("mountain-grid");
+        if (!grid) return;
+
+        var keyword = ($id("catalog-search").value || "").trim().toLowerCase();
+        var viewMode = $id("catalog-pkg-view").value || "BOTH";
+        var isAdmin = currentSession && currentSession.role === "admin";
+
+        var filtered = routes.filter(function (r) {
+          var matchChip = selectedMountainChip === "ALL" || r.mountain === selectedMountainChip;
+          if (!matchChip) return false;
+          if (!keyword) return true;
+          var hay = (r.mountain + " " + r.via + " " + r.includeTektok + " " + r.includeCamp).toLowerCase();
+          return hay.indexOf(keyword) !== -1;
+        });
+
+        if (filtered.length === 0) {
+          grid.innerHTML = '<div style="grid-column:1/-1;padding:28px;text-align:center;color:var(--text-muted);">Tidak ada gunung atau jalur yang sesuai dengan pencarian Anda.</div>';
+          return;
+        }
+
+        grid.innerHTML = filtered.map(function (r) {
+          var routeParticipants = participants.filter(function (p) { return p.routeId === r.id; });
+          var bookedNames = routeParticipants.map(function (p) {
+            return isAdmin ? p.name : sensorNamaTamu(p.name);
+          });
+
+          var mediaHtml = r.photo
+            ? '<img src="' + escapeHtml(r.photo) + '" alt="' + escapeHtml(r.mountain + " " + r.via) + '" class="mtn-media-inner" loading="lazy" />'
+            : getMountainBannerSvg(r.mountain);
+
+          var tektokDetails =
+            '<div class="inc-exc-block inc-block"><span class="inc-exc-title">Include TEKTOK:</span>' + escapeHtml(r.includeTektok) + "</div>" +
+            '<div class="inc-exc-block exc-block"><span class="inc-exc-title">Exclude TEKTOK:</span>' + escapeHtml(r.excludeTektok) + "</div>";
+
+          var campDetails =
+            '<div class="inc-exc-block inc-block"><span class="inc-exc-title">Include CAMP:</span>' + escapeHtml(r.includeCamp) + "</div>" +
+            '<div class="inc-exc-block exc-block"><span class="inc-exc-title">Exclude CAMP:</span>' + escapeHtml(r.excludeCamp) + "</div>";
+
+          var detailHtml = "";
+          if (viewMode === "TEKTOK") {
+            detailHtml = tektokDetails;
+          } else if (viewMode === "CAMP") {
+            detailHtml = campDetails;
+          } else {
+            detailHtml =
+              '<div class="inc-exc-block inc-block"><span class="inc-exc-title">Include TEKTOK / CAMP:</span><strong>Tektok:</strong> ' +
+              escapeHtml(r.includeTektok) + "<br/><strong>Camp:</strong> " + escapeHtml(r.includeCamp) + "</div>" +
+              '<div class="inc-exc-block exc-block"><span class="inc-exc-title">Exclude TEKTOK / CAMP:</span><strong>Tektok:</strong> ' +
+              escapeHtml(r.excludeTektok) + "<br/><strong>Camp:</strong> " + escapeHtml(r.excludeCamp) + "</div>";
+          }
+
+          var adminTools = isAdmin
+            ? '<div class="admin-card-tools">' +
+                '<button type="button" class="btn btn-outline btn-sm" data-action="edit-mountain" data-id="' + escapeHtml(r.id) + '">Edit Harga &amp; Foto</button>' +
+                '<button type="button" class="btn btn-danger btn-sm" data-action="delete-mountain" data-id="' + escapeHtml(r.id) + '">Hapus Jalur</button>' +
+              "</div>"
+            : "";
+
+          return (
+            '<article class="mtn-card">' +
+              '<div class="mtn-media">' +
+                mediaHtml +
+                '<span class="mtn-booked-badge">' + routeParticipants.length + " Peserta</span>" +
+              "</div>" +
+              '<div class="mtn-body">' +
+                "<div>" +
+                  '<h3 class="mtn-title">' + escapeHtml(r.mountain) + "</h3>" +
+                  '<div class="mtn-via">' + escapeHtml(r.via) + "</div>" +
+                "</div>" +
+                '<div class="pkg-compare">' +
+                  '<div class="pkg-box">' +
+                    '<div class="pkg-tag">Paket TEKTOK</div>' +
+                    '<div class="pkg-price">' + formatRupiah(r.priceTektok) + "</div>" +
+                  "</div>" +
+                  '<div class="pkg-box">' +
+                    '<div class="pkg-tag camp">Paket CAMP</div>' +
+                    '<div class="pkg-price">' + formatRupiah(r.priceCamp) + "</div>" +
+                  "</div>" +
+                "</div>" +
+                detailHtml +
+                '<div class="mtn-participants-mini"><strong>Peserta Terdaftar:</strong> ' +
+                  (bookedNames.length ? escapeHtml(bookedNames.join(", ")) : "Belum ada peserta") +
+                "</div>" +
+                '<div class="mtn-actions">' +
+                  '<button type="button" class="btn btn-primary btn-sm btn-block" data-action="select-route" data-id="' + escapeHtml(r.id) + '">Pilih &amp; Daftar Jalur Ini</button>' +
+                  adminTools +
+                "</div>" +
+              "</div>" +
+            "</article>"
+          );
+        }).join("");
+      }
+
+      /* ==================== RENDER REGISTRATION OPTIONS & SUMMARY ==================== */
+      function populateRouteSelects() {
+        var regSel = $id("reg-route");
+        var partSel = $id("part-filter-route");
+        if (!regSel || !partSel) return;
+
+        var currentRegVal = regSel.value;
+        var currentPartVal = partSel.value;
+
+        regSel.innerHTML = routes.map(function (r) {
+          return '<option value="' + escapeHtml(r.id) + '">' + escapeHtml(r.mountain + " - " + r.via) + "</option>";
+        }).join("");
+
+        partSel.innerHTML =
+          '<option value="ALL">Semua Gunung &amp; Jalur (' + routes.length + ")</option>" +
+          routes.map(function (r) {
+            return '<option value="' + escapeHtml(r.id) + '">' + escapeHtml(r.mountain + " - " + r.via) + "</option>";
+          }).join("");
+
+        if (currentRegVal && routes.some(function (r) { return r.id === currentRegVal; })) {
+          regSel.value = currentRegVal;
+        }
+        if (currentPartVal) {
+          partSel.value = currentPartVal;
+        }
+        updateRegistrationSummary();
+      }
+
+      function updateRegistrationSummary() {
+        var routeId = $id("reg-route").value;
+        var route = routes.find(function (r) { return r.id === routeId; }) || routes[0];
+        if (!route) return;
+
+        var pkgRadio = document.querySelector('input[name="reg-pkg"]:checked');
+        var pkgType = pkgRadio ? pkgRadio.value : "TEKTOK";
+
+        $id("pkg-card-tektok").classList.toggle("selected", pkgType === "TEKTOK");
+        $id("pkg-card-camp").classList.toggle("selected", pkgType === "CAMP");
+
+        var price = pkgType === "CAMP" ? Number(route.priceCamp) : Number(route.priceTektok);
+        var inc = pkgType === "CAMP" ? route.includeCamp : route.includeTektok;
+        var exc = pkgType === "CAMP" ? route.excludeCamp : route.excludeTektok;
+
+        $id("sum-route-title").textContent = route.mountain + " — " + route.via;
+        $id("sum-pkg-type").textContent = pkgType;
+        $id("sum-pkg-price").textContent = formatRupiah(price);
+        $id("sum-dp-suggest").textContent = formatRupiah(Math.round(price * 0.5));
+        $id("sum-inc-pkg").textContent = pkgType;
+        $id("sum-exc-pkg").textContent = pkgType;
+        $id("sum-include-text").textContent = inc;
+        $id("sum-exclude-text").textContent = exc;
+
+        var payStatus = $id("reg-pay-status").value;
+        if (payStatus === "Fix / Lunas") {
+          $id("reg-dp-amount").value = price;
+        } else if (payStatus === "DP Terverifikasi") {
+          $id("reg-dp-amount").value = Math.round(price * 0.5);
+        } else {
+          $id("reg-dp-amount").value = 0;
+        }
+      }
+
+      /* ==================== REGISTRATION SUBMIT ==================== */
+      $id("reg-proof").addEventListener("change", function (e) {
+        var file = e.target.files && e.target.files[0];
+        pendingProofName = file ? file.name : "";
+        $id("reg-proof-label").textContent = file
+          ? "File dipilih: " + file.name
+          : "Pilih gambar struk atau screenshot bukti transfer BRI.";
+      });
+
+      $id("trip-reg-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var routeId = $id("reg-route").value;
+        var route = routes.find(function (r) { return r.id === routeId; });
+        if (!route) return;
+
+        var pkgRadio = document.querySelector('input[name="reg-pkg"]:checked');
+        var pkgType = pkgRadio ? pkgRadio.value : "TEKTOK";
+        var totalPrice = pkgType === "CAMP" ? Number(route.priceCamp) : Number(route.priceTektok);
+
+        var newEntry = {
+          id: "p-" + Date.now(),
+          name: $id("reg-name").value.trim(),
+          nik: $id("reg-nik").value.trim(),
+          wa: $id("reg-wa").value.trim(),
+          gender: $id("reg-gender").value,
+          address: $id("reg-address").value.trim(),
+          emName: $id("reg-em-name").value.trim(),
+          emPhone: $id("reg-em-phone").value.trim(),
+          routeId: route.id,
+          routeLabel: route.mountain + " - " + route.via,
+          date: $id("reg-date").value,
+          pkgType: pkgType,
+          shuttle: $id("reg-shuttle").value,
+          note: $id("reg-note").value.trim(),
+          status: $id("reg-pay-status").value,
+          totalPrice: totalPrice,
+          paidAmount: Number($id("reg-dp-amount").value) || 0,
+          proofName: pendingProofName || "Belum dilampirkan",
+          createdAt: new Date().toISOString()
+        };
+
+        participants.unshift(newEntry);
+        writeStorage(KEYS.PARTICIPANTS, participants);
+        syncToGoogleSheet(newEntry);
+
+        pendingProofName = "";
+        $id("reg-proof").value = "";
+        $id("reg-proof-label").textContent = "Pilih gambar struk atau screenshot bukti transfer BRI.";
+        $id("reg-note").value = "";
+
+        renderAll();
+        switchTab("participants");
+        showToast("Pendaftaran berhasil dikirim untuk " + newEntry.routeLabel + "!", "success");
+      });
+
+      function syncToGoogleSheet(entry) {
+        var webhook = readStorage(KEYS.SHEET_URL, "");
+        if (!webhook) return;
+        try {
+          fetch(webhook, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(entry)
+          }).catch(function () {});
+        } catch (e) {}
+      }
+
+      /* ==================== RENDER PARTICIPANTS & SHUTTLE ==================== */
+      function renderParticipantsAndShuttle() {
+        var tbody = $id("participants-tbody");
+        var shuttleBody = $id("shuttle-tbody");
+        if (!tbody || !shuttleBody) return;
+
+        var isAdmin = currentSession && currentSession.role === "admin";
+        var filterRoute = $id("part-filter-route").value || "ALL";
+        var filterStatus = $id("part-filter-status").value || "ALL";
+
+        var list = participants.filter(function (p) {
+          var okRoute = filterRoute === "ALL" || p.routeId === filterRoute;
+          var okStatus = filterStatus === "ALL" || p.status === filterStatus;
+          return okRoute && okStatus;
+        });
+
+        if (list.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="9" style="text-align:center;padding:24px;color:var(--text-muted);">Belum ada data peserta untuk filter ini.</td></tr>';
+        } else {
+          tbody.innerHTML = list.map(function (p, i) {
+            var displayName = isAdmin ? p.name : sensorNamaTamu(p.name);
+            var pkgBadge = p.pkgType === "CAMP" ? "badge-camp" : "badge-tektok";
+            var stBadge = p.status === "Fix / Lunas" ? "badge-lunas" : (p.status === "DP Terverifikasi" ? "badge-dp" : "badge-pending");
+
+            var adminCols = isAdmin
+              ? "<td>" + formatRupiah(p.paidAmount) + "<br/><span class='form-hint'>" + escapeHtml(p.proofName) + "</span></td>" +
+                '<td><div style="display:flex;gap:6px;">' +
+                  '<button type="button" class="btn btn-soft btn-sm" data-action="edit-participant" data-id="' + escapeHtml(p.id) + '">Detail/Edit</button>' +
+                  '<button type="button" class="btn btn-danger btn-sm" data-action="delete-participant" data-id="' + escapeHtml(p.id) + '">Hapus</button>' +
+                "</div></td>"
+              : "";
+
+            return (
+              "<tr>" +
+                "<td>" + (i + 1) + "</td>" +
+                "<td><strong>" + escapeHtml(displayName) + "</strong>" + (isAdmin ? "<br/><span class='form-hint'>WA: " + escapeHtml(p.wa) + "</span>" : "") + "</td>" +
+                "<td>" + escapeHtml(p.routeLabel) + "</td>" +
+                "<td>" + escapeHtml(p.date || "-") + "</td>" +
+                '<td><span class="badge ' + pkgBadge + '">' + escapeHtml(p.pkgType) + "</span></td>" +
+                "<td>" + escapeHtml(p.shuttle) + "</td>" +
+                '<td><span class="badge ' + stBadge + '">' + escapeHtml(p.status) + "</span></td>" +
+                adminCols +
+              "</tr>"
+            );
+          }).join("");
+        }
+
+        // Shuttle Table
+        var shuttleList = participants.filter(function (p) {
+          return p.shuttle && p.shuttle.indexOf("Ya") === 0;
+        });
+        $id("shuttle-count-lbl").textContent = shuttleList.length;
+
+        if (shuttleList.length === 0) {
+          shuttleBody.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:24px;color:var(--text-muted);">Belum ada peserta yang memilih layanan antar jemput.</td></tr>';
+        } else {
+          shuttleBody.innerHTML = shuttleList.map(function (p, idx) {
+            var displayName = isAdmin ? p.name : sensorNamaTamu(p.name);
+            return (
+              "<tr>" +
+                "<td>" + (idx + 1) + "</td>" +
+                "<td><strong>" + escapeHtml(displayName) + "</strong></td>" +
+                "<td>" + escapeHtml(p.date || "-") + "</td>" +
+                "<td>" + escapeHtml(p.routeLabel) + "</td>" +
+                "<td>" + escapeHtml(p.shuttle) + "</td>" +
+                "<td>" + escapeHtml(p.note || "-") + "</td>" +
+              "</tr>"
+            );
+          }).join("");
+        }
+      }
+
+      /* ==================== RENDER STATS ==================== */
+      function renderStats() {
+        var totalTektok = participants.filter(function (p) { return p.pkgType === "TEKTOK"; }).length;
+        var totalCamp = participants.filter(function (p) { return p.pkgType === "CAMP"; }).length;
+        var totalLunas = participants.filter(function (p) { return p.status === "Fix / Lunas"; }).length;
+        var totalShuttle = participants.filter(function (p) { return p.shuttle && p.shuttle.indexOf("Ya") === 0; }).length;
+
+        $id("stat-routes").textContent = routes.length;
+        $id("stat-total").textContent = participants.length;
+        $id("stat-tektok").textContent = totalTektok;
+        $id("stat-camp").textContent = totalCamp;
+        $id("stat-lunas").textContent = totalLunas;
+        $id("stat-shuttle").textContent = totalShuttle;
+      }
+
+      function renderAll() {
+        renderStats();
+        renderMountainChips();
+        renderCatalog();
+        populateRouteSelects();
+        renderParticipantsAndShuttle();
+      }
+
+      /* ==================== ADMIN MOUNTAIN & PARTICIPANT MODALS ==================== */
+      function compressImageFile(file, callback) {
+        var reader = new FileReader();
+        reader.onload = function (ev) {
+          var img = new Image();
+          img.onload = function () {
+            var canvas = document.createElement("canvas");
+            var maxW = 720;
+            var scale = img.width > maxW ? maxW / img.width : 1;
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            var ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            callback(canvas.toDataURL("image/jpeg", 0.72));
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      $id("edit-mtn-photo").addEventListener("change", function (e) {
+        var file = e.target.files && e.target.files[0];
+        if (!file) return;
+        compressImageFile(file, function (dataUrl) {
+          pendingModalPhoto = dataUrl;
+          $id("edit-mtn-photo-status").textContent = "Foto baru siap disimpan.";
+        });
+      });
+
+      function openEditMountainModal(routeId) {
+        var r = routes.find(function (item) { return item.id === routeId; });
+        if (!r) return;
+        $id("modal-mtn-title").textContent = "Edit Pricelist & Foto Gunung";
+        $id("edit-mtn-id").value = r.id;
+        $id("edit-mtn-name").value = r.mountain;
+        $id("edit-mtn-via").value = r.via;
+        $id("edit-price-tektok").value = r.priceTektok;
+        $id("edit-inc-tektok").value = r.includeTektok;
+        $id("edit-exc-tektok").value = r.excludeTektok;
+        $id("edit-price-camp").value = r.priceCamp;
+        $id("edit-inc-camp").value = r.includeCamp;
+        $id("edit-exc-camp").value = r.excludeCamp;
+        pendingModalPhoto = r.photo || "";
+        $id("edit-mtn-photo").value = "";
+        $id("edit-mtn-photo-status").textContent = r.photo ? "Foto gunung terpasang." : "Belum ada foto khusus (menggunakan ilustrasi).";
+        openModal("modal-mountain");
+      }
+
+      function openAddMountainModal() {
+        $id("modal-mtn-title").textContent = "Tambah Gunung & Jalur Baru";
+        $id("form-edit-mountain").reset();
+        $id("edit-mtn-id").value = "";
+        $id("edit-inc-tektok").value = DEFAULT_INC_TEKTOK;
+        $id("edit-exc-tektok").value = DEFAULT_EXC_TEKTOK;
+        $id("edit-inc-camp").value = DEFAULT_INC_CAMP;
+        $id("edit-exc-camp").value = DEFAULT_EXC_CAMP;
+        pendingModalPhoto = "";
+        $id("edit-mtn-photo-status").textContent = "Foto otomatis dikompresi agar ringan.";
+        openModal("modal-mountain");
+      }
+
+      $id("form-edit-mountain").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var id = $id("edit-mtn-id").value;
+        var payload = {
+          id: id || "r-" + Date.now(),
+          mountain: $id("edit-mtn-name").value.trim(),
+          via: $id("edit-mtn-via").value.trim(),
+          priceTektok: Number($id("edit-price-tektok").value) || 0,
+          includeTektok: $id("edit-inc-tektok").value.trim(),
+          excludeTektok: $id("edit-exc-tektok").value.trim(),
+          priceCamp: Number($id("edit-price-camp").value) || 0,
+          includeCamp: $id("edit-inc-camp").value.trim(),
+          excludeCamp: $id("edit-exc-camp").value.trim(),
+          photo: pendingModalPhoto
+        };
+
+        if (id) {
+          var idx = routes.findIndex(function (r) { return r.id === id; });
+          if (idx !== -1) routes[idx] = payload;
+        } else {
+          routes.push(payload);
+        }
+
+        if (writeStorage(KEYS.ROUTES, routes)) {
+          closeModal("modal-mountain");
+          renderAll();
+          showToast("Pricelist gunung berhasil disimpan.", "success");
+        }
+      });
+
+      function openEditParticipantModal(partId) {
+        var p = participants.find(function (item) { return item.id === partId; });
+        if (!p) return;
+        $id("edit-part-id").value = p.id;
+        $id("edit-part-status").value = p.status;
+        $id("edit-part-dp").value = p.paidAmount;
+        $id("modal-part-detail").innerHTML =
+          "<strong>Nama Lengkap:</strong> " + escapeHtml(p.name) + "<br/>" +
+          "<strong>NIK SIMAKSI:</strong> " + escapeHtml(p.nik) + "<br/>" +
+          "<strong>WhatsApp:</strong> " + escapeHtml(p.wa) + " (" + escapeHtml(p.gender) + ")<br/>" +
+          "<strong>Alamat:</strong> " + escapeHtml(p.address) + "<br/>" +
+          "<strong>Kontak Darurat:</strong> " + escapeHtml(p.emName + " - " + p.emPhone) + "<br/>" +
+          "<strong>Jalur &amp; Tanggal:</strong> " + escapeHtml(p.routeLabel + " (" + p.date + ")") + "<br/>" +
+          "<strong>Paket &amp; Tarif:</strong> " + escapeHtml(p.pkgType) + " — " + formatRupiah(p.totalPrice) + "<br/>" +
+          "<strong>Bukti Transfer:</strong> " + escapeHtml(p.proofName);
+        openModal("modal-participant");
+      }
+
+      $id("form-edit-participant").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var id = $id("edit-part-id").value;
+        var idx = participants.findIndex(function (p) { return p.id === id; });
+        if (idx !== -1) {
+          participants[idx].status = $id("edit-part-status").value;
+          participants[idx].paidAmount = Number($id("edit-part-dp").value) || 0;
+          writeStorage(KEYS.PARTICIPANTS, participants);
+          closeModal("modal-participant");
+          renderAll();
+          showToast("Status pembayaran peserta diperbarui.", "success");
+        }
+      });
+
+      /* ==================== CSV EXPORT & GOOGLE SHEETS ==================== */
+      function exportParticipantsCsv() {
+        if (participants.length === 0) {
+          showToast("Belum ada data peserta untuk diekspor.", "error");
+          return;
+        }
+        var headers = ["No", "Nama", "NIK", "WhatsApp", "Gender", "Alamat", "Darurat_Nama", "Darurat_HP", "Gunung_Jalur", "Tanggal", "Paket", "Antar_Jemput", "Status", "Tarif", "Terbayar", "Bukti"];
+        var rows = participants.map(function (p, i) {
+          return [i + 1, p.name, p.nik, p.wa, p.gender, p.address, p.emName, p.emPhone, p.routeLabel, p.date, p.pkgType, p.shuttle, p.status, p.totalPrice, p.paidAmount, p.proofName]
+            .map(function (cell) { return '"' + String(cell == null ? "" : cell).replace(/"/g, '""') + '"'; })
+            .join(",");
+        });
+        var csv = "\uFEFF" + headers.join(",") + "\n" + rows.join("\n");
+        var blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = "Peserta_KreatorFai_Trip_" + new Date().toISOString().slice(0, 10) + ".csv";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast("File CSV berhasil diunduh.", "success");
+      }
+
+      $id("form-sheet-url").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var url = $id("sheet-webhook-url").value.trim();
+        writeStorage(KEYS.SHEET_URL, url);
+        closeModal("modal-sheet");
+        showToast("URL Google Spreadsheets disimpan.", "success");
+      });
+
+      /* ==================== EVENT DELEGATION ==================== */
+      document.addEventListener("click", function (e) {
+        var target = e.target.closest("[data-action]");
+        if (!target) return;
+
+        var action = target.getAttribute("data-action");
+        var id = target.getAttribute("data-id");
+
+        if (action === "switch-auth-role") {
+          switchAuthRole(target.getAttribute("data-role"));
+        } else if (action === "switch-guest-mode") {
+          switchGuestMode(target.getAttribute("data-mode"));
+        } else if (action === "toggle-pass") {
+          var inp = $id(target.getAttribute("data-target"));
+          if (inp) inp.type = inp.type === "password" ? "text" : "password";
+        } else if (action === "logout") {
+          logoutApp();
+        } else if (action === "switch-tab") {
+          switchTab(target.getAttribute("data-tab"));
+        } else if (action === "filter-chip") {
+          selectedMountainChip = target.getAttribute("data-mountain") || "ALL";
+          renderMountainChips();
+          renderCatalog();
+        } else if (action === "select-route") {
+          if ($id("reg-route")) $id("reg-route").value = id;
+          updateRegistrationSummary();
+          switchTab("register");
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        } else if (action === "open-add-mountain") {
+          openAddMountainModal();
+        } else if (action === "edit-mountain") {
+          openEditMountainModal(id);
+        } else if (action === "delete-mountain") {
+          if (confirm("Hapus jalur gunung ini dari daftar pricelist?")) {
+            routes = routes.filter(function (r) { return r.id !== id; });
+            writeStorage(KEYS.ROUTES, routes);
+            renderAll();
+            showToast("Jalur gunung dihapus.", "success");
+          }
+        } else if (action === "clear-mtn-photo") {
+          pendingModalPhoto = "";
+          $id("edit-mtn-photo").value = "";
+          $id("edit-mtn-photo-status").textContent = "Foto dihapus (akan menggunakan ilustrasi bawaan).";
+        } else if (action === "edit-participant") {
+          openEditParticipantModal(id);
+        } else if (action === "delete-participant") {
+          if (confirm("Hapus data peserta ini?")) {
+            participants = participants.filter(function (p) { return p.id !== id; });
+            writeStorage(KEYS.PARTICIPANTS, participants);
+            renderAll();
+            showToast("Data peserta dihapus.", "success");
+          }
+        } else if (action === "copy-rek") {
+          var rek = "679401036317537";
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(rek).then(function () {
+              showToast("Nomor rekening BRI 679401036317537 berhasil disalin!", "success");
+            });
+          } else {
+            showToast("No. Rekening BRI: " + rek, "success");
+          }
+        } else if (action === "export-csv") {
+          exportParticipantsCsv();
+        } else if (action === "open-modal") {
+          var mId = target.getAttribute("data-modal");
+          if (mId === "modal-admin-cred") {
+            $id("cred-user").value = adminCred.username;
+            $id("cred-pass").value = "";
+            $id("cred-pin").value = "";
+          } else if (mId === "modal-sheet") {
+            $id("sheet-webhook-url").value = readStorage(KEYS.SHEET_URL, "");
+          }
+          openModal(mId);
+        } else if (action === "close-modal") {
+          closeModal(target.getAttribute("data-modal"));
+        }
+      });
+
+      /* Live Filter & Form Listeners */
+      $id("catalog-search").addEventListener("input", renderCatalog);
+      $id("catalog-pkg-view").addEventListener("change", renderCatalog);
+      $id("reg-route").addEventListener("change", updateRegistrationSummary);
+      $id("reg-pay-status").addEventListener("change", updateRegistrationSummary);
+      document.querySelectorAll('input[name="reg-pkg"]').forEach(function (radio) {
+        radio.addEventListener("change", updateRegistrationSummary);
+      });
+      $id("part-filter-route").addEventListener("change", renderParticipantsAndShuttle);
+      $id("part-filter-status").addEventListener("change", renderParticipantsAndShuttle);
+
+      /* Set default date to tomorrow */
+      var tomorrow = new Date(Date.now() + 86400000).toISOString().slice(0, 10);
+      if ($id("reg-date")) $id("reg-date").value = tomorrow;
+
+      /* Restore session if logged in */
+      if (currentSession && currentSession.role) {
+        enterApp(currentSession);
+      }
+
+      /* ==================== SCROLL PROGRESS + NON-BLOCKING LENIS & GSAP ==================== */
+      window.addEventListener("scroll", function () {
+        var bar = $id("scroll-progress");
+        if (!bar) return;
+        var docH = document.documentElement.scrollHeight - window.innerHeight;
+        var pct = docH > 0 ? (window.scrollY / docH) * 100 : 0;
+        bar.style.width = Math.min(100, Math.max(0, pct)) + "%";
+      }, { passive: true });
+
+      function refreshScrollAnimations() {
+        try {
+          if (window.ScrollTrigger && typeof window.ScrollTrigger.refresh === "function") {
+            window.ScrollTrigger.refresh();
+          }
+        } catch (e) {}
+      }
+
+      function loadScriptAsync(src, onload) {
+        try {
+          var s = document.createElement("script");
+          s.src = src;
+          s.async = true;
+          s.onload = onload;
+          s.onerror = function () {};
+          document.body.appendChild(s);
+        } catch (e) {}
+      }
+
+      window.addEventListener("load", function () {
+        loadScriptAsync("https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js", function () {
+          loadScriptAsync("https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js", function () {
+            try {
+              if (window.gsap && window.ScrollTrigger) {
+                window.gsap.registerPlugin(window.ScrollTrigger);
+              }
+            } catch (e) {}
+            loadScriptAsync("https://unpkg.com/lenis@1.1.18/dist/lenis.min.js", function () {
+              try {
+                if (window.Lenis) {
+                  lenisInstance = new window.Lenis({
+                    duration: 1.05,
+                    smoothWheel: true,
+                    syncTouch: false
+                  });
+                  if (window.ScrollTrigger) {
+                    lenisInstance.on("scroll", window.ScrollTrigger.update);
+                  }
+                  if (window.gsap) {
+                    window.gsap.ticker.add(function (time) {
+                      lenisInstance.raf(time * 1000);
+                    });
+                    window.gsap.ticker.lagSmoothing(0);
+                  } else {
+                    var raf = function (time) {
+                      lenisInstance.raf(time);
+                      requestAnimationFrame(raf);
+                    };
+                    requestAnimationFrame(raf);
+                  }
+                }
+              } catch (e) {}
+            });
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
