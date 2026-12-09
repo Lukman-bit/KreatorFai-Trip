@@ -2776,6 +2776,7 @@
 
       /* ==================== KONFIGURASI FIREBASE REALTIME DATABASE ==================== */
       var DEFAULT_FIREBASE_URL = "https://kreatorfaitrip-f8cc4-default-rtdb.asia-southeast1.firebasedatabase.app/";
+      var DEFAULT_SHEET_URL = "https://script.google.com/macros/s/AKfycbwcQmScP22Lh3Mn99kbmWn_BFyIEn3nVmKLoLlI9PK5o-KmNjGjFVDgE4tpV4zHF0uy/exec";
 
       /* ==================== SAFE DOM & STORAGE HELPERS ==================== */
       function $id(id) {
@@ -4046,18 +4047,21 @@
         showToast("Pendaftaran berhasil dikirim untuk " + newEntry.routeLabel + "!", "success");
       });
 
-      function syncToGoogleSheet(entry) {
-        var webhook = readStorage(KEYS.SHEET_URL, "");
-        if (!webhook) return;
-        try {
-          fetch(webhook, {
-            method: "POST",
-            mode: "no-cors",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(entry)
-          }).catch(function () {});
-        } catch (e) {}
-      }
+     function syncToGoogleSheet(entry) {
+  var webhook = String(DEFAULT_SHEET_URL || readStorage(KEYS.SHEET_URL, "")).trim();
+  if (!webhook || webhook.indexOf("https://") !== 0) return;
+  var payload = Object.assign({}, entry, {
+    apiKey: "KREATORFAITRIP_2026"
+  });
+  try {
+    fetch(webhook, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload)
+    }).catch(function () {});
+  } catch (e) {}
+}
 
       /* ==================== RENDER PARTICIPANTS & SHUTTLE ==================== */
       function renderParticipantsAndShuttle() {
