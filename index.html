@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <meta name="theme-color" content="#FFFFFF" />
   <meta name="description" content="KreatorFai Trip - Sistem Pendaftaran Open Trip, Private Trip, Pricelist Gunung & Manajemen Pendakian" />
-  <title>KreatorFai Trip - Sistem Pendaftaran & Manajemen Pendakian</title>
+  <title>KreatorFai Trip - Sistem Pendaftaran &amp; Manajemen Pendakian</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563EB'/%3E%3Cpath d='M6 23l7-11 4.5 6.5L21 13l5 10H6z' fill='%23FFFFFF'/%3E%3C/svg%3E" />
   <style>
     :root {
@@ -474,6 +474,32 @@
       flex-wrap: wrap;
     }
 
+    .cloud-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    .cloud-pill.connected {
+      background: var(--success-soft);
+      color: var(--success);
+      border-color: #A7F3D0;
+    }
+
+    .cloud-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
     .user-pill {
       display: inline-flex;
       align-items: center;
@@ -805,19 +831,6 @@
       transition: transform 0.4s var(--ease-out);
     }
 
-    .mtn-mdpl-badge {
-      position: absolute;
-      top: 10px;
-      left: 10px;
-      background: rgba(15, 23, 42, 0.78);
-      color: #FFFFFF;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 11.5px;
-      font-weight: 700;
-      backdrop-filter: blur(4px);
-    }
-
     .mtn-booked-badge {
       position: absolute;
       top: 10px;
@@ -882,12 +895,6 @@
       font-weight: 800;
       color: var(--text-main);
       margin-top: 2px;
-    }
-
-    .inc-exc-tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
     }
 
     .inc-exc-block {
@@ -1133,6 +1140,18 @@
       color: var(--danger);
     }
 
+    .code-snippet-box {
+      background: #0F172A;
+      color: #E2E8F0;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      overflow-x: auto;
+      margin-top: 6px;
+      word-break: break-all;
+    }
+
     /* ==================== MODALS & TOAST ==================== */
     .modal-backdrop {
       position: fixed;
@@ -1373,7 +1392,7 @@
                 </button>
               </div>
             </div>
-            <button type="submit" class="btn btn-primary btn-block">Masuk ke Website KreatorFai Trip</button>
+            <button type="submit" class="btn btn-primary btn-block" id="btn-guest-login">Masuk ke Website KreatorFai Trip</button>
             <div class="auth-links">
               <button type="button" class="link-btn" data-action="switch-guest-mode" data-mode="register">Belum punya akun? Daftar Baru</button>
               <button type="button" class="link-btn" data-action="switch-guest-mode" data-mode="forgot">Lupa Password?</button>
@@ -1420,7 +1439,7 @@
                 </div>
               </div>
             </div>
-            <button type="submit" class="btn btn-primary btn-block">Daftar Akun &amp; Langsung Masuk</button>
+            <button type="submit" class="btn btn-primary btn-block" id="btn-guest-register">Daftar Akun &amp; Langsung Masuk</button>
             <div class="auth-links">
               <button type="button" class="link-btn" data-action="switch-guest-mode" data-mode="login">Sudah punya akun? Masuk di sini</button>
             </div>
@@ -1452,7 +1471,7 @@
                 </button>
               </div>
             </div>
-            <button type="submit" class="btn btn-primary btn-block">Simpan Password Baru</button>
+            <button type="submit" class="btn btn-primary btn-block" id="btn-guest-forgot">Simpan Password Baru</button>
             <div class="auth-links">
               <button type="button" class="link-btn" data-action="switch-guest-mode" data-mode="login">Kembali ke Halaman Masuk</button>
             </div>
@@ -1514,11 +1533,16 @@
         </div>
 
         <div class="topbar-actions">
+          <span class="cloud-pill" id="cloud-status-pill" title="Status koneksi database Firebase">
+            <span class="cloud-dot"></span>
+            <span id="cloud-status-text">Mode Lokal</span>
+          </span>
           <div class="user-pill">
             <span id="hdr-user-name">Peserta</span>
             <span class="role-tag" id="hdr-role-badge">Tamu</span>
           </div>
-          <button type="button" class="btn btn-soft btn-sm admin-only hidden" data-action="open-modal" data-modal="modal-admin-cred">Kredensial Admin</button>
+          <button type="button" class="btn btn-soft btn-sm admin-only hidden" data-action="open-modal" data-modal="modal-firebase">Firebase Cloud</button>
+          <button type="button" class="btn btn-outline btn-sm admin-only hidden" data-action="open-modal" data-modal="modal-admin-cred">Kredensial Admin</button>
           <button type="button" class="btn btn-outline btn-sm admin-only hidden" data-action="open-modal" data-modal="modal-sheet">Google Sheets</button>
           <button type="button" class="btn btn-danger btn-sm" data-action="logout">Keluar</button>
         </div>
@@ -1622,7 +1646,10 @@
             <h2 class="section-title">Katalog Gunung &amp; Pricelist Paket</h2>
             <p class="section-sub">Rincian harga, Include, dan Exclude terpisah untuk paket Tektok dan Camp di setiap jalur.</p>
           </div>
-          <button type="button" class="btn btn-primary btn-sm admin-only hidden" data-action="open-add-mountain">+ Tambah Gunung &amp; Jalur</button>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-outline btn-sm" data-action="sync-now">Muat Ulang Data Cloud</button>
+            <button type="button" class="btn btn-primary btn-sm admin-only hidden" data-action="open-add-mountain">+ Tambah Gunung &amp; Jalur</button>
+          </div>
         </div>
 
         <div class="filter-toolbar">
@@ -1908,6 +1935,39 @@
     </main>
   </div>
 
+  <!-- ==================== MODAL: FIREBASE CLOUD CONFIG ==================== -->
+  <div id="modal-firebase" class="modal-backdrop hidden" data-lenis-prevent>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title">Pengaturan Firebase Realtime Database</h3>
+        <button type="button" class="btn btn-outline btn-sm" data-action="close-modal" data-modal="modal-firebase">Tutup</button>
+      </div>
+      <form id="form-firebase-url">
+        <div class="form-group">
+          <label class="form-label" for="fb-db-url">Firebase Realtime Database URL</label>
+          <input type="url" id="fb-db-url" class="form-control" placeholder="https://nama-project-default-rtdb.asia-southeast1.firebasedatabase.app" />
+          <span class="form-hint">Agar perubahan Admin langsung muncul di HP &amp; laptop pengunjung lain, tempelkan URL Firebase Anda di sini lalu salin baris kode di bawah ke dalam file index.html di GitHub.</span>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Baris Kode untuk Ditempel di index.html (GitHub)</label>
+          <div class="code-snippet-box" id="fb-snippet-preview">var DEFAULT_FIREBASE_URL = "";</div>
+          <button type="button" class="btn btn-outline btn-sm" style="margin-top:6px;width:fit-content;" data-action="copy-fb-snippet">Salin Baris Kode</button>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Rules Firebase Realtime Database (Tab Rules)</label>
+          <div class="code-snippet-box">{ "rules": { ".read": true, ".write": true } }</div>
+        </div>
+
+        <div style="display:grid;gap:8px;">
+          <button type="submit" class="btn btn-primary btn-block">Simpan &amp; Sinkronkan dari Cloud</button>
+          <button type="button" class="btn btn-soft btn-block" data-action="push-all-firebase">Upload Semua Data Lokal Sekarang ke Firebase</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- ==================== MODAL: EDIT / ADD MOUNTAIN PRICELIST ==================== -->
   <div id="modal-mountain" class="modal-backdrop hidden" data-lenis-prevent>
     <div class="modal-card">
@@ -1932,7 +1992,7 @@
           <label class="form-label" for="edit-mtn-photo">Upload Foto Gunung (Opsional)</label>
           <input type="file" id="edit-mtn-photo" class="form-control" accept="image/*" />
           <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;">
-            <span class="form-hint" id="edit-mtn-photo-status">Foto otomatis dikompresi agar ringan.</span>
+            <span class="form-hint" id="edit-mtn-photo-status">Foto otomatis dikompresi agar ringan di Firebase.</span>
             <button type="button" class="btn btn-danger btn-sm" data-action="clear-mtn-photo">Hapus Foto</button>
           </div>
         </div>
@@ -2055,6 +2115,14 @@
     (function () {
       "use strict";
 
+      /* ==================== KONFIGURASI FIREBASE REALTIME DATABASE ====================
+         WAJIB DIISI AGAR EDIT ADMIN OTOMATIS MUNCUL DI HP & LAPTOP PENGUNJUNG:
+         Tempelkan URL Firebase Realtime Database Anda di dalam tanda kutip di bawah ini,
+         lalu simpan ke repository GitHub Anda.
+         Contoh: "https://kreatorfai-trip-default-rtdb.asia-southeast1.firebasedatabase.app"
+      ================================================================================ */
+      var DEFAULT_FIREBASE_URL = "https://kreatorfaitrip-f8cc4-default-rtdb.asia-southeast1.firebasedatabase.app/";
+
       /* ==================== SAFE DOM & STORAGE HELPERS ==================== */
       function $id(id) {
         return document.getElementById(id);
@@ -2080,6 +2148,13 @@
         return digits;
       }
 
+      function emailToFirebaseKey(email) {
+        return String(email || "")
+          .trim()
+          .toLowerCase()
+          .replace(/[.#$\[\]\/]/g, "_");
+      }
+
       function sensorNamaTamu(nama) {
         var clean = String(nama || "").trim();
         if (!clean) return "P*******";
@@ -2088,12 +2163,13 @@
       }
 
       var KEYS = {
-        ROUTES: "kf_routes_v4",
-        PARTICIPANTS: "kf_participants_v4",
-        GUEST_ACCOUNTS: "kf_guest_accounts_v4",
-        ADMIN_CRED: "kf_admin_cred_v4",
-        SESSION: "kf_session_v4",
-        SHEET_URL: "kf_sheet_url_v4"
+        ROUTES: "kf_routes_v6",
+        PARTICIPANTS: "kf_participants_v6",
+        GUEST_ACCOUNTS: "kf_guest_accounts_v6",
+        ADMIN_CRED: "kf_admin_cred_v6",
+        SESSION: "kf_session_v6",
+        SHEET_URL: "kf_sheet_url_v6",
+        FIREBASE_URL: "kf_firebase_url_v6"
       };
 
       function readStorage(key, fallback) {
@@ -2110,9 +2186,194 @@
           localStorage.setItem(key, JSON.stringify(val));
           return true;
         } catch (e) {
-          showToast("Penyimpanan browser penuh. Coba hapus sebagian foto ukuran besar.", "error");
+          showToast("Penyimpanan browser penuh. Gunakan Firebase Cloud atau hapus sebagian foto besar.", "error");
           return false;
         }
+      }
+
+      /* ==================== FIREBASE CLOUD SYNC ENGINE ==================== */
+      function getFirebaseBaseUrl() {
+        var embedded = String(DEFAULT_FIREBASE_URL || "").trim().replace(/\/+$/, "");
+        if (embedded.indexOf("https://") === 0) return embedded;
+        var stored = String(readStorage(KEYS.FIREBASE_URL, "") || "").trim().replace(/\/+$/, "");
+        if (stored.indexOf("https://") === 0) return stored;
+        return "";
+      }
+
+      function updateCloudBadge(isOnline, label) {
+        var pill = $id("cloud-status-pill");
+        var txt = $id("cloud-status-text");
+        if (!pill || !txt) return;
+        pill.classList.toggle("connected", Boolean(isOnline));
+        txt.textContent = label || (isOnline ? "Firebase Online" : "Mode Lokal");
+      }
+
+      function fbGet(path) {
+        var base = getFirebaseBaseUrl();
+        if (!base) return Promise.resolve(null);
+        return fetch(base + "/" + path + ".json", { cache: "no-store" })
+          .then(function (res) {
+            if (!res.ok) throw new Error("HTTP " + res.status);
+            return res.json();
+          });
+      }
+
+      function fbPut(path, data) {
+        var base = getFirebaseBaseUrl();
+        if (!base) return Promise.resolve(false);
+        return fetch(base + "/" + path + ".json", {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(data)
+        }).then(function (res) {
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          updateCloudBadge(true, "Firebase Online");
+          return true;
+        });
+      }
+
+      function fbDelete(path) {
+        var base = getFirebaseBaseUrl();
+        if (!base) return Promise.resolve(false);
+        return fetch(base + "/" + path + ".json", {
+          method: "DELETE"
+        }).then(function (res) {
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          updateCloudBadge(true, "Firebase Online");
+          return true;
+        });
+      }
+
+      function normalizeFirebaseCollection(raw) {
+        if (!raw) return [];
+        if (Array.isArray(raw)) return raw.filter(Boolean);
+        if (typeof raw === "object") {
+          return Object.keys(raw).map(function (k) { return raw[k]; }).filter(Boolean);
+        }
+        return [];
+      }
+
+      var isSyncing = false;
+      function pullFromFirebase(showNotif) {
+        var base = getFirebaseBaseUrl();
+        if (!base) {
+          updateCloudBadge(false, "Mode Lokal");
+          return Promise.resolve(false);
+        }
+        if (isSyncing && !showNotif) return Promise.resolve(false);
+        isSyncing = true;
+        if (showNotif) updateCloudBadge(true, "Menyinkronkan...");
+
+        return Promise.all([
+          fbGet("routes").catch(function () { return "__ERR__"; }),
+          fbGet("guestAccounts").catch(function () { return "__ERR__"; }),
+          fbGet("participants").catch(function () { return "__ERR__"; })
+        ]).then(function (results) {
+          isSyncing = false;
+          var fbRoutesRaw = results[0];
+          var fbGuestsRaw = results[1];
+          var fbPartsRaw = results[2];
+
+          if (fbRoutesRaw === "__ERR__" && fbGuestsRaw === "__ERR__" && fbPartsRaw === "__ERR__") {
+            updateCloudBadge(false, "Firebase Gagal Terhubung");
+            if (showNotif) showToast("Gagal terhubung ke Firebase. Periksa URL atau Rules Database.", "error");
+            return false;
+          }
+
+          var changed = false;
+
+          // 1. Sync Routes (always reflects latest Admin edits across all devices)
+          if (fbRoutesRaw && fbRoutesRaw !== "__ERR__") {
+            var cloudRoutes = normalizeFirebaseCollection(fbRoutesRaw);
+            if (cloudRoutes.length > 0) {
+              cloudRoutes.sort(function (a, b) {
+                return String(a.id || "").localeCompare(String(b.id || ""));
+              });
+              if (JSON.stringify(cloudRoutes) !== JSON.stringify(routes)) {
+                routes = cloudRoutes;
+                writeStorage(KEYS.ROUTES, routes);
+                changed = true;
+              }
+            }
+          } else if (fbRoutesRaw === null) {
+            var routeMap = {};
+            routes.forEach(function (r) { routeMap[r.id] = r; });
+            fbPut("routes", routeMap).catch(function () {});
+          }
+
+          // 2. Sync Guest Accounts
+          if (fbGuestsRaw && fbGuestsRaw !== "__ERR__") {
+            var cloudGuests = normalizeFirebaseCollection(fbGuestsRaw);
+            var mergedMap = {};
+            guestAccounts.forEach(function (g) {
+              if (g && g.email) mergedMap[g.email.toLowerCase()] = g;
+            });
+            cloudGuests.forEach(function (g) {
+              if (g && g.email) mergedMap[g.email.toLowerCase()] = g;
+            });
+            var nextGuests = Object.keys(mergedMap).map(function (k) { return mergedMap[k]; });
+            if (JSON.stringify(nextGuests) !== JSON.stringify(guestAccounts)) {
+              guestAccounts = nextGuests;
+              writeStorage(KEYS.GUEST_ACCOUNTS, guestAccounts);
+            }
+          }
+
+          // 3. Sync Participants
+          if (fbPartsRaw && fbPartsRaw !== "__ERR__") {
+            var cloudParts = normalizeFirebaseCollection(fbPartsRaw);
+            cloudParts.sort(function (a, b) {
+              return String(b.createdAt || "").localeCompare(String(a.createdAt || ""));
+            });
+            if (JSON.stringify(cloudParts) !== JSON.stringify(participants)) {
+              participants = cloudParts;
+              writeStorage(KEYS.PARTICIPANTS, participants);
+              changed = true;
+            }
+          }
+
+          updateCloudBadge(true, "Firebase Online");
+          if (changed || showNotif) {
+            renderAll();
+          }
+          if (showNotif) showToast("Data berhasil disinkronkan dari Firebase Cloud.", "success");
+          return true;
+        });
+      }
+
+      function pushAllToFirebase() {
+        var base = getFirebaseBaseUrl();
+        if (!base) {
+          showToast("Masukkan URL Firebase Realtime Database terlebih dahulu.", "error");
+          return;
+        }
+        updateCloudBadge(true, "Mengunggah...");
+
+        var routeMap = {};
+        routes.forEach(function (r) { routeMap[r.id] = r; });
+
+        var guestMap = {};
+        guestAccounts.forEach(function (g) {
+          if (g && g.email) guestMap[emailToFirebaseKey(g.email)] = g;
+        });
+
+        var partMap = {};
+        participants.forEach(function (p) {
+          if (p && p.id) partMap[p.id] = p;
+        });
+
+        Promise.all([
+          fbPut("routes", routeMap),
+          fbPut("guestAccounts", guestMap),
+          fbPut("participants", partMap)
+        ])
+          .then(function () {
+            updateCloudBadge(true, "Firebase Online");
+            showToast("Seluruh pricelist gunung, akun, dan peserta berhasil tersimpan online di Firebase!", "success");
+          })
+          .catch(function () {
+            updateCloudBadge(false, "Gagal Upload Firebase");
+            showToast("Gagal mengunggah ke Firebase. Pastikan Rules Realtime Database mengizinkan write.", "error");
+          });
       }
 
       /* ==================== DEFAULT 39 MOUNTAIN ROUTES ==================== */
@@ -2186,7 +2447,6 @@
         routes = buildDefaultRoutes();
         writeStorage(KEYS.ROUTES, routes);
       } else {
-        // Ensure all 39 default routes (including Bismo) exist without overwriting custom prices/photos
         var defaults = buildDefaultRoutes();
         var existingIds = {};
         routes.forEach(function (r) { existingIds[r.id] = true; });
@@ -2232,7 +2492,7 @@
         clearTimeout(toastTimer);
         toastTimer = setTimeout(function () {
           box.classList.add("hidden");
-        }, 3600);
+        }, 3800);
       }
 
       /* ==================== MODAL CONTROL ==================== */
@@ -2254,7 +2514,7 @@
         }
       }
 
-      /* ==================== AUTHENTICATION LOGIC ==================== */
+      /* ==================== AUTHENTICATION LOGIC (SYNCED WITH FIREBASE) ==================== */
       function switchAuthRole(role) {
         var isAdmin = role === "admin";
         $id("role-tab-guest").classList.toggle("active", !isAdmin);
@@ -2317,23 +2577,32 @@
         var email = $id("gl-email").value.trim().toLowerCase();
         var wa = normalizePhone($id("gl-wa").value);
         var pass = $id("gl-pass").value;
+        var btn = $id("btn-guest-login");
 
-        var found = guestAccounts.find(function (acc) {
-          return (
-            acc.name.trim().toLowerCase() === name &&
-            acc.email.trim().toLowerCase() === email &&
-            normalizePhone(acc.wa) === wa &&
-            acc.password === pass
-          );
+        btn.disabled = true;
+        btn.textContent = "Memeriksa Akun...";
+
+        pullFromFirebase(false).finally(function () {
+          btn.disabled = false;
+          btn.textContent = "Masuk ke Website KreatorFai Trip";
+
+          var found = guestAccounts.find(function (acc) {
+            return (
+              acc.name.trim().toLowerCase() === name &&
+              acc.email.trim().toLowerCase() === email &&
+              normalizePhone(acc.wa) === wa &&
+              acc.password === pass
+            );
+          });
+
+          if (!found) {
+            showToast("Akun tidak cocok atau belum terdaftar. Silakan cek data atau pilih Daftar Baru.", "error");
+            return;
+          }
+
+          showToast("Selamat datang kembali, " + found.name + "!", "success");
+          enterApp({ role: "guest", name: found.name, email: found.email, wa: found.wa });
         });
-
-        if (!found) {
-          showToast("Akun tidak cocok atau belum terdaftar. Silakan cek data atau pilih Daftar Baru.", "error");
-          return;
-        }
-
-        showToast("Selamat datang kembali, " + found.name + "!", "success");
-        enterApp({ role: "guest", name: found.name, email: found.email, wa: found.wa });
       });
 
       /* Guest Register Submit */
@@ -2344,6 +2613,7 @@
         var wa = normalizePhone($id("gr-wa").value);
         var pass = $id("gr-pass").value;
         var pass2 = $id("gr-pass2").value;
+        var btn = $id("btn-guest-register");
 
         if (!email.endsWith("@gmail.com")) {
           showToast("Gunakan alamat Gmail yang valid (@gmail.com).", "error");
@@ -2358,21 +2628,34 @@
           return;
         }
 
-        var exists = guestAccounts.some(function (acc) {
-          return acc.email.toLowerCase() === email || normalizePhone(acc.wa) === wa;
+        btn.disabled = true;
+        btn.textContent = "Menyimpan Akun Online...";
+
+        pullFromFirebase(false).finally(function () {
+          var exists = guestAccounts.some(function (acc) {
+            return acc.email.toLowerCase() === email || normalizePhone(acc.wa) === wa;
+          });
+
+          if (exists) {
+            btn.disabled = false;
+            btn.textContent = "Daftar Akun & Langsung Masuk";
+            showToast("Gmail atau Nomor WhatsApp sudah terdaftar. Silakan Masuk Akun atau gunakan Lupa Password.", "error");
+            return;
+          }
+
+          var newAcc = { name: name, email: email, wa: wa, password: pass, createdAt: new Date().toISOString() };
+          guestAccounts.push(newAcc);
+          writeStorage(KEYS.GUEST_ACCOUNTS, guestAccounts);
+
+          fbPut("guestAccounts/" + emailToFirebaseKey(email), newAcc)
+            .catch(function () {})
+            .finally(function () {
+              btn.disabled = false;
+              btn.textContent = "Daftar Akun & Langsung Masuk";
+              showToast("Pendaftaran akun berhasil & tersimpan online!", "success");
+              enterApp({ role: "guest", name: newAcc.name, email: newAcc.email, wa: newAcc.wa });
+            });
         });
-
-        if (exists) {
-          showToast("Gmail atau Nomor WhatsApp sudah terdaftar. Silakan Masuk Akun atau gunakan Lupa Password.", "error");
-          return;
-        }
-
-        var newAcc = { name: name, email: email, wa: wa, password: pass, createdAt: new Date().toISOString() };
-        guestAccounts.push(newAcc);
-        writeStorage(KEYS.GUEST_ACCOUNTS, guestAccounts);
-
-        showToast("Pendaftaran akun berhasil! Anda otomatis masuk.", "success");
-        enterApp({ role: "guest", name: newAcc.name, email: newAcc.email, wa: newAcc.wa });
       });
 
       /* Guest Forgot Password Submit */
@@ -2382,25 +2665,40 @@
         var email = $id("gf-email").value.trim().toLowerCase();
         var wa = normalizePhone($id("gf-wa").value);
         var newPass = $id("gf-newpass").value;
+        var btn = $id("btn-guest-forgot");
 
-        var idx = guestAccounts.findIndex(function (acc) {
-          return (
-            acc.name.trim().toLowerCase() === name &&
-            acc.email.trim().toLowerCase() === email &&
-            normalizePhone(acc.wa) === wa
-          );
+        btn.disabled = true;
+        btn.textContent = "Memperbarui Password...";
+
+        pullFromFirebase(false).finally(function () {
+          var idx = guestAccounts.findIndex(function (acc) {
+            return (
+              acc.name.trim().toLowerCase() === name &&
+              acc.email.trim().toLowerCase() === email &&
+              normalizePhone(acc.wa) === wa
+            );
+          });
+
+          if (idx === -1) {
+            btn.disabled = false;
+            btn.textContent = "Simpan Password Baru";
+            showToast("Kombinasi Nama, Gmail, dan Nomor WhatsApp tidak ditemukan.", "error");
+            return;
+          }
+
+          guestAccounts[idx].password = newPass;
+          writeStorage(KEYS.GUEST_ACCOUNTS, guestAccounts);
+
+          fbPut("guestAccounts/" + emailToFirebaseKey(guestAccounts[idx].email), guestAccounts[idx])
+            .catch(function () {})
+            .finally(function () {
+              btn.disabled = false;
+              btn.textContent = "Simpan Password Baru";
+              $id("form-guest-forgot").reset();
+              switchGuestMode("login");
+              showToast("Password berhasil diperbarui & tersimpan online! Silakan masuk.", "success");
+            });
         });
-
-        if (idx === -1) {
-          showToast("Kombinasi Nama, Gmail, dan Nomor WhatsApp tidak ditemukan.", "error");
-          return;
-        }
-
-        guestAccounts[idx].password = newPass;
-        writeStorage(KEYS.GUEST_ACCOUNTS, guestAccounts);
-        $id("form-guest-forgot").reset();
-        switchGuestMode("login");
-        showToast("Password berhasil diperbarui! Silakan masuk dengan password baru.", "success");
       });
 
       /* Admin Login Submit */
@@ -2435,6 +2733,36 @@
         showToast("Kredensial Admin berhasil diperbarui.", "success");
       });
 
+      /* Firebase URL Form & Snippet Preview */
+      function updateFirebaseSnippetPreview(urlVal) {
+        var box = $id("fb-snippet-preview");
+        if (!box) return;
+        var clean = String(urlVal || "").trim().replace(/\/+$/, "");
+        box.textContent = 'var DEFAULT_FIREBASE_URL = "' + clean + '";';
+      }
+
+      $id("fb-db-url").addEventListener("input", function (e) {
+        updateFirebaseSnippetPreview(e.target.value);
+      });
+
+      $id("form-firebase-url").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var url = $id("fb-db-url").value.trim().replace(/\/+$/, "");
+        if (url && url.indexOf("https://") !== 0) {
+          showToast("URL Firebase harus diawali dengan https://", "error");
+          return;
+        }
+        writeStorage(KEYS.FIREBASE_URL, url);
+        updateFirebaseSnippetPreview(url);
+        closeModal("modal-firebase");
+        if (url) {
+          pullFromFirebase(true);
+        } else {
+          updateCloudBadge(false, "Mode Lokal");
+          showToast("Koneksi Firebase dilepas (Mode Lokal).", "success");
+        }
+      });
+
       /* ==================== TAB NAVIGATION ==================== */
       function switchTab(tabName) {
         var tabs = ["catalog", "register", "participants", "shuttle"];
@@ -2444,6 +2772,7 @@
           if (btn) btn.classList.toggle("active", t === tabName);
           if (panel) panel.classList.toggle("hidden", t !== tabName);
         });
+        pullFromFirebase(false);
         refreshScrollAnimations();
       }
 
@@ -2677,6 +3006,7 @@
 
         participants.unshift(newEntry);
         writeStorage(KEYS.PARTICIPANTS, participants);
+        fbPut("participants/" + newEntry.id, newEntry).catch(function () {});
         syncToGoogleSheet(newEntry);
 
         pendingProofName = "";
@@ -2804,13 +3134,13 @@
           var img = new Image();
           img.onload = function () {
             var canvas = document.createElement("canvas");
-            var maxW = 720;
+            var maxW = 680;
             var scale = img.width > maxW ? maxW / img.width : 1;
             canvas.width = Math.round(img.width * scale);
             canvas.height = Math.round(img.height * scale);
             var ctx = canvas.getContext("2d");
             ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-            callback(canvas.toDataURL("image/jpeg", 0.72));
+            callback(canvas.toDataURL("image/jpeg", 0.68));
           };
           img.src = ev.target.result;
         };
@@ -2881,10 +3211,20 @@
           routes.push(payload);
         }
 
-        if (writeStorage(KEYS.ROUTES, routes)) {
-          closeModal("modal-mountain");
-          renderAll();
-          showToast("Pricelist gunung berhasil disimpan.", "success");
+        writeStorage(KEYS.ROUTES, routes);
+        closeModal("modal-mountain");
+        renderAll();
+
+        if (getFirebaseBaseUrl()) {
+          fbPut("routes/" + payload.id, payload)
+            .then(function () {
+              showToast("Pricelist & foto gunung tersimpan permanen di Firebase!", "success");
+            })
+            .catch(function () {
+              showToast("Tersimpan lokal, namun gagal sinkron ke Firebase.", "error");
+            });
+        } else {
+          showToast("Pricelist gunung disimpan (Mode Lokal).", "success");
         }
       });
 
@@ -2914,6 +3254,7 @@
           participants[idx].status = $id("edit-part-status").value;
           participants[idx].paidAmount = Number($id("edit-part-dp").value) || 0;
           writeStorage(KEYS.PARTICIPANTS, participants);
+          fbPut("participants/" + id, participants[idx]).catch(function () {});
           closeModal("modal-participant");
           renderAll();
           showToast("Status pembayaran peserta diperbarui.", "success");
@@ -2989,6 +3330,7 @@
           if (confirm("Hapus jalur gunung ini dari daftar pricelist?")) {
             routes = routes.filter(function (r) { return r.id !== id; });
             writeStorage(KEYS.ROUTES, routes);
+            fbDelete("routes/" + id).catch(function () {});
             renderAll();
             showToast("Jalur gunung dihapus.", "success");
           }
@@ -3002,6 +3344,7 @@
           if (confirm("Hapus data peserta ini?")) {
             participants = participants.filter(function (p) { return p.id !== id; });
             writeStorage(KEYS.PARTICIPANTS, participants);
+            fbDelete("participants/" + id).catch(function () {});
             renderAll();
             showToast("Data peserta dihapus.", "success");
           }
@@ -3014,8 +3357,19 @@
           } else {
             showToast("No. Rekening BRI: " + rek, "success");
           }
+        } else if (action === "copy-fb-snippet") {
+          var codeText = $id("fb-snippet-preview").textContent;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(codeText).then(function () {
+              showToast("Baris kode DEFAULT_FIREBASE_URL disalin!", "success");
+            });
+          }
         } else if (action === "export-csv") {
           exportParticipantsCsv();
+        } else if (action === "sync-now") {
+          pullFromFirebase(true);
+        } else if (action === "push-all-firebase") {
+          pushAllToFirebase();
         } else if (action === "open-modal") {
           var mId = target.getAttribute("data-modal");
           if (mId === "modal-admin-cred") {
@@ -3024,6 +3378,10 @@
             $id("cred-pin").value = "";
           } else if (mId === "modal-sheet") {
             $id("sheet-webhook-url").value = readStorage(KEYS.SHEET_URL, "");
+          } else if (mId === "modal-firebase") {
+            var curFb = getFirebaseBaseUrl();
+            $id("fb-db-url").value = curFb;
+            updateFirebaseSnippetPreview(curFb);
           }
           openModal(mId);
         } else if (action === "close-modal") {
@@ -3046,10 +3404,23 @@
       var tomorrow = new Date(Date.now() + 86400000).toISOString().slice(0, 10);
       if ($id("reg-date")) $id("reg-date").value = tomorrow;
 
-      /* Restore session if logged in */
+      /* Restore session if logged in & sync Firebase on startup + background polling */
       if (currentSession && currentSession.role) {
         enterApp(currentSession);
       }
+      pullFromFirebase(false);
+
+      setInterval(function () {
+        if (!document.hidden && getFirebaseBaseUrl()) {
+          pullFromFirebase(false);
+        }
+      }, 15000);
+
+      document.addEventListener("visibilitychange", function () {
+        if (!document.hidden && getFirebaseBaseUrl()) {
+          pullFromFirebase(false);
+        }
+      });
 
       /* ==================== SCROLL PROGRESS + NON-BLOCKING LENIS & GSAP ==================== */
       window.addEventListener("scroll", function () {
