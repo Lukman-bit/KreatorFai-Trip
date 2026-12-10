@@ -719,6 +719,7 @@
             <p class="section-sub">Admin dapat mengedit biodata, jalur, paket, metode pembayaran, bukti bayar, maupun status pembayaran peserta.</p>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-soft btn-sm admin-only hidden" data-action="sync-sheets-all">Kirim ke Google Sheets</button>
             <input type="search" id="part-search" class="form-control" style="max-width:220px;min-height:36px;" placeholder="Cari nama / gunung..." />
             <select id="part-filter-status" class="form-control" style="max-width:160px;min-height:36px;">
               <option value="ALL">Semua Status</option>
@@ -990,8 +991,15 @@
     <div class="modal-card">
       <div class="modal-header"><h3 class="modal-title">Webhook Google Apps Script</h3><button type="button" class="btn btn-outline btn-sm" data-action="close-modal">Tutup</button></div>
       <form id="form-sheet">
-        <div class="form-group"><label class="form-label">URL Web App Google Apps Script</label><input type="url" id="sh-url" class="form-control" placeholder="https://script.google.com/macros/s/.../exec" /></div>
-        <button type="submit" class="btn btn-primary btn-block">Simpan URL Google Sheets</button>
+        <div class="form-group">
+          <label class="form-label">URL Web App Google Apps Script</label>
+          <input type="url" id="sh-url" class="form-control" placeholder="https://script.google.com/macros/s/.../exec" />
+          <span class="form-hint">Pastikan Apps Script sudah di-Deploy sebagai Web App dengan akses "Anyone / Siapa saja".</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <button type="submit" class="btn btn-primary btn-block">Simpan URL Google Sheets</button>
+          <button type="button" class="btn btn-soft btn-block" data-action="sync-sheets-all">Kirim Semua Peserta Terdaftar ke Google Sheets</button>
+        </div>
       </form>
     </div>
   </div>
@@ -1235,7 +1243,7 @@
         reader.readAsDataURL(file);
       }
 
-      /* ==================== CLOUD SYNC (FIREBASE & SHEETS) ==================== */
+      /* ==================== CLOUD SYNC (FIREBASE & GOOGLE SHEETS) ==================== */
       function updateCloudBadge() {
         var pill = document.getElementById('cloud-status-pill');
         var txt = document.getElementById('cloud-status-text');
@@ -1314,14 +1322,65 @@
           });
       }
 
+      function sanitizeParticipantForSheet(p) {
+        return {
+          id: p.id || '',
+          createdAt: p.createdAt || new Date().toISOString(),
+          name: p.name || '',
+          nik: p.nik || '',
+          wa: p.wa || '',
+          gender: p.gender || '',
+          address: p.address || '',
+          emName: p.emName || '',
+          emPhone: p.emPhone || '',
+          mountain: p.mountain || '',
+          via: p.via || '',
+          date: p.date || '',
+          pkg: p.pkg || '',
+          shuttle: p.shuttle || 'Tidak',
+          pickup: p.pickup || '-',
+          payMethod: p.payMethod || 'Transfer Bank BRI',
+          status: p.status || 'Pending',
+          totalPrice: Number(p.totalPrice) || 0,
+          paidAmount: Number(p.paidAmount) || 0,
+          proofStatus: p.proofUrl ? 'Terlampir di Website' : 'Tidak Ada'
+        };
+      }
+
       function sendToSheetWebhook(participant, actionType) {
         if (!state.sheetUrl) return;
+        var cleanItem = sanitizeParticipantForSheet(participant);
         fetch(state.sheetUrl, {
           method: 'POST',
           mode: 'no-cors',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ action: actionType, data: participant })
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: actionType, data: cleanItem }),
+          keepalive: true
         }).catch(function () {});
+      }
+
+      function syncAllParticipantsToSheet() {
+        if (!state.sheetUrl) {
+          showToast('URL Web App Google Sheets belum diisi.', 'error');
+          return;
+        }
+        if (!state.participants.length) {
+          showToast('Belum ada data peserta untuk dikirim ke Google Sheets.', 'error');
+          return;
+        }
+        var cleanList = state.participants.map(sanitizeParticipantForSheet);
+        fetch(state.sheetUrl, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'SYNC_ALL', list: cleanList })
+        })
+          .then(function () {
+            showToast('Berhasil mengirim ' + cleanList.length + ' data peserta ke Google Sheets!', 'success');
+          })
+          .catch(function () {
+            showToast('Gagal mengirim data ke Google Sheets. Periksa URL Web App.', 'error');
+          });
       }
 
       /* ==================== AUTH & BRUTE-FORCE GUARD ==================== */
@@ -2194,6 +2253,8 @@
           });
         } else if (act === 'sync-now') {
           pullCloudState(false);
+        } else if (act === 'sync-sheets-all') {
+          syncAllParticipantsToSheet();
         } else if (act === 'open-modal') {
           openModal(btn.getAttribute('data-modal'));
         } else if (act === 'close-modal') {
