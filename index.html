@@ -11,10 +11,10 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%230EA5E9'/%3E%3Cstop offset='50%25' stop-color='%233B82F6'/%3E%3Cstop offset='100%25' stop-color='%239333EA'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='120' height='120' rx='26' fill='%2307090E'/%3E%3Cpath d='M44 36 L52 21 Q55 16 62 16 L88 16 L44 47 Z' fill='url(%23g)'/%3E%3Cpath d='M48 66 Q52 62 60 63 L93 94 L66 94 Q60 94 56 89 L46 76 Z' fill='url(%23g)'/%3E%3Cpath d='M75 43 Q75 39 79 41 L103 55 Q107 57.5 103 60 L79 74 Q75 76 75 72 Z' fill='url(%23g)'/%3E%3Cpath d='M25 25 Q25 19 31 19 L39 19 Q44 19 44 25 L44 52 L89 29 L44 67 L25 94 Z' fill='%23FFFFFF'/%3E%3C/svg%3E" />
   <style>
     :root {
-      --glass-bg: rgba(255, 255, 255, 0.58);
-      --glass-strong: rgba(255, 255, 255, 0.82);
-      --glass-border: rgba(255, 255, 255, 0.88);
-      --border-subtle: rgba(148, 163, 184, 0.3);
+      --glass-bg: rgba(255, 255, 255, 0.78);
+      --glass-strong: rgba(255, 255, 255, 0.92);
+      --glass-border: rgba(255, 255, 255, 0.95);
+      --border-subtle: rgba(148, 163, 184, 0.32);
       --text-main: #0F172A;
       --text-muted: #334155;
       --text-light: #475569;
@@ -28,28 +28,31 @@
       --radius-md: 14px;
       --radius-lg: 18px;
       --radius-xl: 22px;
-      --shadow-glass: 0 10px 30px rgba(30, 58, 138, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      --shadow-glass: 0 10px 28px rgba(30, 58, 138, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
     }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      overflow-x: hidden;
+    }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
       background: linear-gradient(135deg, #DBEAFE 0%, #E0E7FF 34%, #F3E8FF 68%, #CCFBF1 100%);
-      background-attachment: fixed;
       color: var(--text-main);
       min-height: 100vh;
       line-height: 1.5;
-      overflow-x: clip;
+      -webkit-tap-highlight-color: rgba(37, 99, 235, 0.14);
     }
     .wallpaper-scene {
       position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
-      background: radial-gradient(circle at 15% 18%, rgba(56,189,248,0.35), transparent 45%),
-                  radial-gradient(circle at 85% 22%, rgba(168,85,247,0.28), transparent 46%),
-                  radial-gradient(circle at 50% 85%, rgba(20,184,166,0.3), transparent 50%);
+      background: radial-gradient(circle at 15% 18%, rgba(56,189,248,0.32), transparent 45%),
+                  radial-gradient(circle at 85% 22%, rgba(168,85,247,0.25), transparent 46%),
+                  radial-gradient(circle at 50% 85%, rgba(20,184,166,0.28), transparent 50%);
     }
-    .wallpaper-mountains { position: absolute; bottom: 0; left: 0; width: 100%; height: 34vh; min-height: 190px; opacity: 0.42; }
-    #auth-screen, #main-app { position: relative; z-index: 1; }
+    .wallpaper-mountains { position: absolute; bottom: 0; left: 0; width: 100%; height: 34vh; min-height: 190px; opacity: 0.4; pointer-events: none; }
+    #auth-screen, #main-app { position: relative; z-index: 2; pointer-events: auto; }
     img, svg { display: block; max-width: 100%; }
-    button, input, select, textarea { font: inherit; color: inherit; }
+    button, input, select, textarea { font: inherit; color: inherit; touch-action: manipulation; }
     button { cursor: pointer; border: none; background: none; }
     .hidden { display: none !important; }
     .container { width: 100%; max-width: 1220px; margin: 0 auto; padding: 0 16px; }
@@ -58,14 +61,14 @@
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 7px;
       min-height: 42px; padding: 9px 16px; border-radius: var(--radius-sm);
-      font-weight: 700; font-size: 13.5px; transition: transform 0.2s, box-shadow 0.2s, background-color 0.2s;
+      font-weight: 700; font-size: 13.5px; transition: transform 0.18s, box-shadow 0.18s, background-color 0.18s;
     }
     .btn:active { transform: scale(0.98); }
-    .btn-primary { background: linear-gradient(135deg, #0EA5E9, #2563EB 55%, #7C3AED); color: #FFF; box-shadow: 0 6px 16px rgba(37,99,235,0.25); }
-    .btn-outline { background: rgba(255,255,255,0.72); border: 1px solid rgba(255,255,255,0.95); color: var(--text-main); }
-    .btn-soft { background: rgba(239,246,255,0.85); border: 1px solid #BFDBFE; color: var(--primary); }
+    .btn-primary { background: linear-gradient(135deg, #0EA5E9, #2563EB 55%, #7C3AED); color: #FFF; box-shadow: 0 6px 16px rgba(37,99,235,0.24); }
+    .btn-outline { background: rgba(255,255,255,0.88); border: 1px solid #CBD5E1; color: var(--text-main); }
+    .btn-soft { background: #EFF6FF; border: 1px solid #BFDBFE; color: var(--primary); }
     .btn-success { background: var(--success); color: #FFF; }
-    .btn-danger { background: rgba(254,242,242,0.88); border: 1px solid #FECACA; color: var(--danger); }
+    .btn-danger { background: #FEF2F2; border: 1px solid #FECACA; color: var(--danger); }
     .btn-sm { min-height: 34px; padding: 5px 11px; font-size: 12px; }
     .btn-block { width: 100%; }
 
@@ -75,10 +78,10 @@
     .form-hint { font-size: 11.5px; color: var(--text-light); }
     .form-control {
       width: 100%; min-height: 42px; padding: 9px 13px;
-      background: rgba(255,255,255,0.85); border: 1px solid rgba(148,163,184,0.45);
+      background: #FFFFFF; border: 1px solid rgba(148,163,184,0.5);
       border-radius: var(--radius-sm); font-size: 14.5px; color: var(--text-main);
     }
-    .form-control:focus { outline: none; background: #FFF; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37,99,235,0.15); }
+    .form-control:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37,99,235,0.15); }
     textarea.form-control { min-height: 76px; resize: vertical; }
     .password-wrap { position: relative; display: flex; align-items: center; }
     .password-wrap .form-control { padding-right: 42px; }
@@ -87,18 +90,17 @@
     /* Auth Screen */
     #auth-screen { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px 16px; }
     .auth-shell {
-      width: 100%; max-width: 940px; background: rgba(255,255,255,0.52);
-      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      width: 100%; max-width: 940px; background: rgba(255,255,255,0.82);
       border: 1px solid var(--glass-border); border-radius: var(--radius-xl);
       box-shadow: var(--shadow-glass); overflow: hidden; display: grid; grid-template-columns: 1fr 1.15fr;
     }
     .auth-brand {
-      background: linear-gradient(155deg, rgba(255,255,255,0.68), rgba(239,246,255,0.52), rgba(243,232,255,0.55));
-      border-right: 1px solid var(--glass-border); padding: 28px 24px;
+      background: linear-gradient(155deg, rgba(255,255,255,0.9), rgba(239,246,255,0.85), rgba(243,232,255,0.85));
+      border-right: 1px solid var(--border-subtle); padding: 28px 24px;
       display: flex; flex-direction: column; justify-content: space-between;
     }
     .auth-logo-card {
-      background: rgba(255,255,255,0.78); border: 1px solid #FFF; border-radius: var(--radius-lg);
+      background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: var(--radius-lg);
       padding: 14px; display: flex; justify-content: center; box-shadow: 0 8px 20px rgba(37,99,235,0.08);
     }
     .auth-brand h1 { font-size: 22px; font-weight: 800; margin-top: 14px; }
@@ -106,23 +108,22 @@
     .auth-features { display: grid; gap: 8px; margin-top: 14px; }
     .auth-feature-item {
       display: flex; align-items: center; gap: 9px; font-size: 12px; font-weight: 700;
-      background: rgba(255,255,255,0.75); border: 1px solid #FFF; padding: 9px 11px; border-radius: var(--radius-sm);
+      background: #FFFFFF; border: 1px solid #E2E8F0; padding: 9px 11px; border-radius: var(--radius-sm);
     }
-    .auth-panel { padding: 28px 26px; background: rgba(255,255,255,0.62); }
-    .role-switcher { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: rgba(255,255,255,0.7); padding: 5px; border-radius: var(--radius-md); margin-bottom: 16px; }
+    .auth-panel { padding: 28px 26px; background: rgba(255,255,255,0.9); }
+    .role-switcher { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: #F1F5F9; padding: 5px; border-radius: var(--radius-md); margin-bottom: 16px; }
     .role-btn { min-height: 38px; border-radius: var(--radius-sm); font-size: 13px; font-weight: 700; color: var(--text-muted); }
     .role-btn.active { background: #FFF; color: var(--primary); box-shadow: 0 2px 8px rgba(37,99,235,0.12); }
     .guest-subtabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 16px; padding-bottom: 10px; border-bottom: 1px solid var(--border-subtle); }
-    .subtab-btn { padding: 7px 6px; border-radius: var(--radius-sm); font-size: 12px; font-weight: 700; color: var(--text-muted); background: rgba(255,255,255,0.65); }
-    .subtab-btn.active { background: #EFF6FF; color: var(--primary); border: 1px solid #93C5FD; }
+    .subtab-btn { padding: 7px 6px; border-radius: var(--radius-sm); font-size: 12px; font-weight: 700; color: var(--text-muted); background: #F8FAFC; border: 1px solid #E2E8F0; }
+    .subtab-btn.active { background: #EFF6FF; color: var(--primary); border-color: #93C5FD; }
     .auth-links { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-top: 10px; font-size: 12.5px; }
     .link-btn { color: var(--primary); font-weight: 700; text-decoration: underline; }
 
     /* Topbar */
     .topbar {
-      position: sticky; top: 0; z-index: 40; background: rgba(255,255,255,0.68);
-      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--glass-border);
+      position: sticky; top: 0; z-index: 40; background: rgba(255,255,255,0.92);
+      border-bottom: 1px solid #E2E8F0;
     }
     .topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 64px; padding: 8px 0; flex-wrap: wrap; }
     .brand-logo { display: flex; align-items: center; gap: 10px; }
@@ -133,7 +134,7 @@
     .topbar-actions { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
     .cloud-pill, .user-pill {
       display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 999px;
-      font-size: 12px; font-weight: 700; background: rgba(255,255,255,0.78); border: 1px solid #FFF;
+      font-size: 12px; font-weight: 700; background: #F8FAFC; border: 1px solid #E2E8F0;
     }
     .cloud-pill.connected { background: #ECFDF5; color: var(--success); border-color: #6EE7B7; }
     .cloud-dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
@@ -143,25 +144,26 @@
     /* Hero & Slider */
     .hero-section { padding: 18px 0 10px; }
     .hero-card {
-      background: var(--glass-bg); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      background: var(--glass-bg);
       border: 1px solid var(--glass-border); border-radius: var(--radius-xl);
       padding: 22px; box-shadow: var(--shadow-glass); display: grid; grid-template-columns: 1.15fr 1.1fr; gap: 20px; align-items: center;
     }
-    .hero-eyebrow { display: inline-block; background: rgba(255,255,255,0.8); color: var(--primary); border: 1px solid #BFDBFE; padding: 5px 12px; border-radius: 999px; font-size: 11.5px; font-weight: 700; margin-bottom: 10px; }
+    .hero-eyebrow { display: inline-block; background: #FFFFFF; color: var(--primary); border: 1px solid #BFDBFE; padding: 5px 12px; border-radius: 999px; font-size: 11.5px; font-weight: 700; margin-bottom: 10px; }
     .hero-card h2 { font-size: 25px; font-weight: 800; line-height: 1.22; }
     .hero-promo-caption { color: var(--text-muted); font-size: 14px; margin-top: 8px; }
     .hero-highlights { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
-    .hero-highlight-tag { background: rgba(255,255,255,0.76); border: 1px solid #FFF; padding: 5px 10px; border-radius: 8px; font-size: 11.5px; font-weight: 700; }
+    .hero-highlight-tag { background: #FFFFFF; border: 1px solid #E2E8F0; padding: 5px 10px; border-radius: 8px; font-size: 11.5px; font-weight: 700; }
     .hero-cta-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
 
-    .hero-showcase-box { background: rgba(255,255,255,0.62); border: 1px solid var(--glass-border); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-glass); }
+    .hero-showcase-box { background: rgba(255,255,255,0.88); border: 1px solid var(--glass-border); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-glass); }
     .showcase-viewport { position: relative; width: 100%; overflow: hidden; touch-action: pan-y; }
     .showcase-track { display: flex; transition: transform 0.4s ease; }
     .showcase-slide { flex: 0 0 100%; width: 100%; }
-    .showcase-media { position: relative; height: 165px; background: linear-gradient(135deg, #BFDBFE, #DDD6FE); overflow: hidden; }
+    .showcase-media { position: relative; height: 175px; background: linear-gradient(135deg, #BFDBFE, #DDD6FE); overflow: hidden; }
+    .showcase-media img { width: 100%; height: 100%; object-fit: cover; }
     .showcase-badge-left, .showcase-badge-right {
-      position: absolute; top: 10px; background: rgba(255,255,255,0.88); padding: 4px 10px;
-      border-radius: 999px; font-size: 11px; font-weight: 800;
+      position: absolute; top: 10px; background: rgba(255,255,255,0.92); padding: 4px 10px;
+      border-radius: 999px; font-size: 11px; font-weight: 800; box-shadow: 0 2px 6px rgba(0,0,0,0.08);
     }
     .showcase-badge-left { left: 10px; }
     .showcase-badge-right { right: 10px; color: var(--primary); }
@@ -171,17 +173,17 @@
     .showcase-mtn-via { font-size: 12px; font-weight: 700; color: var(--primary); }
     .showcase-shuttle-pill { background: #ECFDF5; color: var(--success); border: 1px solid #A7F3D0; padding: 3px 8px; border-radius: 6px; font-size: 10.5px; font-weight: 700; }
     .showcase-prices { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .showcase-price-box { background: rgba(255,255,255,0.8); border: 1px solid #FFF; border-radius: 8px; padding: 7px 10px; }
+    .showcase-price-box { background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 8px; padding: 7px 10px; }
     .showcase-price-lbl { font-size: 10px; font-weight: 800; color: var(--primary); }
     .showcase-price-lbl.camp { color: var(--accent); }
     .showcase-price-val { font-size: 14px; font-weight: 800; }
     .showcase-nav-btn {
-      position: absolute; top: 82px; transform: translateY(-50%); width: 32px; height: 32px; border-radius: 50%;
-      background: rgba(255,255,255,0.88); box-shadow: 0 3px 10px rgba(0,0,0,0.12); display: inline-flex; align-items: center; justify-content: center; z-index: 4;
+      position: absolute; top: 88px; transform: translateY(-50%); width: 32px; height: 32px; border-radius: 50%;
+      background: rgba(255,255,255,0.94); box-shadow: 0 3px 10px rgba(0,0,0,0.14); display: inline-flex; align-items: center; justify-content: center; z-index: 4;
     }
     .showcase-nav-btn.prev { left: 8px; }
     .showcase-nav-btn.next { right: 8px; }
-    .showcase-footer { display: flex; justify-content: space-between; align-items: center; padding: 8px 14px; background: rgba(255,255,255,0.65); border-top: 1px solid rgba(255,255,255,0.8); font-size: 11px; font-weight: 700; color: var(--text-light); }
+    .showcase-footer { display: flex; justify-content: space-between; align-items: center; padding: 8px 14px; background: #F8FAFC; border-top: 1px solid #E2E8F0; font-size: 11px; font-weight: 700; color: var(--text-light); }
     .showcase-dots { display: flex; gap: 4px; flex-wrap: wrap; }
     .showcase-dot { width: 7px; height: 7px; border-radius: 99px; background: rgba(100,116,139,0.35); }
     .showcase-dot.active { width: 18px; background: var(--primary); }
@@ -200,7 +202,7 @@
 
     /* Sections & Cards */
     .section-card {
-      background: var(--glass-bg); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      background: var(--glass-bg);
       border: 1px solid var(--glass-border); border-radius: var(--radius-lg); padding: 18px; box-shadow: var(--shadow-glass); margin-bottom: 24px;
     }
     .section-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
@@ -209,58 +211,62 @@
     .filter-toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
     .search-box { flex: 1 1 240px; }
     .chips-scroll { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 12px; }
-    .chip-btn { white-space: nowrap; padding: 5px 12px; border-radius: 999px; background: rgba(255,255,255,0.72); border: 1px solid #FFF; font-size: 12px; font-weight: 700; color: var(--text-muted); }
-    .chip-btn.active { background: var(--primary); color: #FFF; }
+    .chip-btn { white-space: nowrap; padding: 5px 12px; border-radius: 999px; background: #FFFFFF; border: 1px solid #E2E8F0; font-size: 12px; font-weight: 700; color: var(--text-muted); }
+    .chip-btn.active { background: var(--primary); color: #FFF; border-color: var(--primary); }
 
     .mountain-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-    .mtn-card { background: rgba(255,255,255,0.68); border: 1px solid var(--glass-border); border-radius: var(--radius-lg); overflow: hidden; display: flex; flex-direction: column; box-shadow: var(--shadow-glass); }
-    .mtn-media { position: relative; height: 135px; background: linear-gradient(135deg, #DBEAFE, #E0E7FF); }
-    .mtn-booked-badge { position: absolute; top: 9px; right: 9px; background: rgba(255,255,255,0.9); color: var(--primary); padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 800; }
+    .mtn-card { background: rgba(255,255,255,0.92); border: 1px solid var(--glass-border); border-radius: var(--radius-lg); overflow: hidden; display: flex; flex-direction: column; box-shadow: var(--shadow-glass); }
+    .mtn-media { position: relative; height: 150px; background: linear-gradient(135deg, #DBEAFE, #E0E7FF); overflow: hidden; }
+    .mtn-media img { width: 100%; height: 100%; object-fit: cover; }
+    .mtn-booked-badge { position: absolute; top: 9px; right: 9px; background: rgba(255,255,255,0.94); color: var(--primary); padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 800; box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
     .mtn-body { padding: 14px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
     .mtn-title { font-size: 15.5px; font-weight: 800; }
     .mtn-via { font-size: 12.5px; font-weight: 700; color: var(--primary); }
     .pkg-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
-    .pkg-box { border: 1px solid #FFF; border-radius: var(--radius-sm); padding: 8px 9px; background: rgba(255,255,255,0.75); }
+    .pkg-box { border: 1px solid #E2E8F0; border-radius: var(--radius-sm); padding: 8px 9px; background: #F8FAFC; }
     .pkg-tag { font-size: 10.5px; font-weight: 800; color: var(--primary); }
     .pkg-tag.camp { color: var(--accent); }
     .pkg-price { font-size: 14px; font-weight: 800; margin-top: 2px; }
-    .inc-exc-block { border-radius: 8px; padding: 7px 9px; font-size: 11.5px; line-height: 1.4; }
-    .inc-block { background: rgba(236,253,245,0.85); border: 1px solid #A7F3D0; color: #065F46; }
-    .exc-block { background: rgba(254,242,242,0.85); border: 1px solid #FECACA; color: #991B1B; }
+    .inc-exc-block { border-radius: 8px; padding: 8px 10px; font-size: 11.5px; line-height: 1.45; }
+    .inc-block { background: #ECFDF5; border: 1px solid #A7F3D0; color: #065F46; }
+    .exc-block { background: #FEF2F2; border: 1px solid #FECACA; color: #991B1B; }
     .mtn-actions { margin-top: auto; display: flex; flex-direction: column; gap: 6px; }
     .admin-card-tools { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
 
     /* Registration Layout */
     .reg-layout { display: grid; grid-template-columns: 1.4fr 1fr; gap: 18px; align-items: start; }
-    .form-block { background: rgba(255,255,255,0.68); border: 1px solid var(--glass-border); border-radius: var(--radius-md); padding: 15px; margin-bottom: 12px; }
+    .form-block { background: rgba(255,255,255,0.92); border: 1px solid var(--glass-border); border-radius: var(--radius-md); padding: 15px; margin-bottom: 12px; }
     .form-block-title { font-size: 14px; font-weight: 800; margin-bottom: 10px; padding-bottom: 7px; border-bottom: 1px solid var(--border-subtle); }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .bank-box { background: linear-gradient(135deg, #EFF6FF, #EEF2FF); border: 1px solid #BFDBFE; border-radius: var(--radius-md); padding: 12px; margin-bottom: 12px; }
-    .bank-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+    .bank-box { background: linear-gradient(135deg, #EFF6FF, #EEF2FF); border: 1px solid #BFDBFE; border-radius: var(--radius-md); padding: 13px; margin-bottom: 12px; }
+    .qris-box { background: linear-gradient(135deg, #F5F3FF, #EFF6FF); border: 1px solid #DDD6FE; border-radius: var(--radius-md); padding: 14px; margin-bottom: 12px; text-align: center; }
+    .qris-preview-img { max-height: 230px; margin: 10px auto; border-radius: 10px; border: 1px solid #CBD5E1; background: #FFF; padding: 6px; }
+    .bank-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
     .rek-number { font-family: monospace; font-size: 17px; font-weight: 800; color: var(--primary-dark); }
-    .summary-sticky { position: sticky; top: 78px; background: rgba(255,255,255,0.74); border: 1px solid var(--glass-border); border-radius: var(--radius-lg); padding: 16px; box-shadow: var(--shadow-glass); }
+    .summary-sticky { position: sticky; top: 78px; background: rgba(255,255,255,0.94); border: 1px solid var(--glass-border); border-radius: var(--radius-lg); padding: 16px; box-shadow: var(--shadow-glass); }
     .summary-row { display: flex; justify-content: space-between; align-items: center; font-size: 13px; padding: 6px 0; border-bottom: 1px dashed rgba(148,163,184,0.35); }
     .summary-row:last-child { border-bottom: none; }
 
     /* Tables & Badges */
     .privacy-banner { background: #EFF6FF; border: 1px solid #BFDBFE; color: #1E40AF; padding: 10px 13px; border-radius: var(--radius-sm); font-size: 12.5px; font-weight: 600; margin-bottom: 12px; }
-    .table-wrap { width: 100%; overflow-x: auto; background: rgba(255,255,255,0.72); border: 1px solid var(--glass-border); border-radius: var(--radius-md); }
+    .table-wrap { width: 100%; overflow-x: auto; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: var(--radius-md); }
     table { width: 100%; border-collapse: collapse; min-width: 820px; }
     th, td { padding: 10px 11px; text-align: left; border-bottom: 1px solid rgba(148,163,184,0.22); font-size: 12.5px; vertical-align: middle; }
-    th { background: rgba(255,255,255,0.85); font-weight: 800; white-space: nowrap; }
+    th { background: #F8FAFC; font-weight: 800; white-space: nowrap; }
     .badge { display: inline-flex; align-items: center; padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; white-space: nowrap; }
     .badge-tektok { background: #DBEAFE; color: #1E40AF; }
     .badge-camp { background: #E0E7FF; color: #3730A3; }
     .badge-lunas { background: #ECFDF5; color: var(--success); }
     .badge-dp { background: #FFFBEB; color: var(--warning); }
     .badge-pending { background: #FEF2F2; color: var(--danger); }
+    .badge-method { background: #F1F5F9; color: #334155; border: 1px solid #CBD5E1; margin-top: 3px; }
 
     /* Modals & Toast */
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,0.48); backdrop-filter: blur(5px); z-index: 100; display: flex; align-items: center; justify-content: center; padding: 14px; }
-    .modal-card { width: 100%; max-width: 640px; max-height: 90dvh; overflow-y: auto; background: rgba(255,255,255,0.95); border: 1px solid #FFF; border-radius: var(--radius-lg); padding: 18px; box-shadow: 0 24px 48px rgba(15,23,42,0.22); }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,0.55); z-index: 100; display: flex; align-items: center; justify-content: center; padding: 14px; }
+    .modal-card { width: 100%; max-width: 640px; max-height: 90vh; overflow-y: auto; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: var(--radius-lg); padding: 18px; box-shadow: 0 24px 48px rgba(15,23,42,0.24); }
     .modal-header { display: flex; align-items: center; justify-content: space-between; padding-bottom: 10px; margin-bottom: 12px; border-bottom: 1px solid var(--border-subtle); }
     .modal-title { font-size: 16.5px; font-weight: 800; }
-    .proof-thumb { max-height: 150px; border-radius: 8px; border: 1px solid #CBD5E1; margin-top: 6px; object-fit: contain; background: #F8FAFC; }
+    .proof-thumb { max-height: 155px; border-radius: 8px; border: 1px solid #CBD5E1; margin-top: 6px; object-fit: contain; background: #F8FAFC; }
     .toast-box { position: fixed; bottom: 18px; right: 18px; left: 18px; max-width: 410px; margin-left: auto; background: #0F172A; color: #FFF; padding: 12px 15px; border-radius: var(--radius-md); font-size: 13px; font-weight: 600; box-shadow: 0 14px 28px rgba(0,0,0,0.22); z-index: 9999; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .toast-box.error { background: #991B1B; }
     .toast-box.success { background: #065F46; }
@@ -273,7 +279,7 @@
     }
     @media (max-width: 780px) {
       .auth-shell, .hero-card { grid-template-columns: 1fr; }
-      .auth-brand { border-right: none; border-bottom: 1px solid var(--glass-border); }
+      .auth-brand { border-right: none; border-bottom: 1px solid var(--border-subtle); }
     }
     @media (max-width: 600px) {
       .stats-grid { grid-template-columns: repeat(2, 1fr); }
@@ -311,11 +317,11 @@
             </svg>
           </div>
           <h1>Open Trip &amp; Private Trip Gunung Jawa</h1>
-          <p>Paket pendakian hemat untuk 39 jalur gunung populer lengkap dengan layanan antar jemput langsung ke basecamp.</p>
+          <p>Paket pendakian hemat untuk jalur gunung populer lengkap dengan layanan antar jemput langsung ke basecamp.</p>
           <div class="auth-features">
-            <div class="auth-feature-item">Pricelist 39 Jalur Gunung (Paket Tektok &amp; Camp)</div>
+            <div class="auth-feature-item">Pricelist Jalur Gunung (Paket Tektok &amp; Camp)</div>
             <div class="auth-feature-item">Layanan Antar Jemput Langsung ke Basecamp</div>
-            <div class="auth-feature-item">Keamanan &amp; Privasi Data Peserta Terlindungi</div>
+            <div class="auth-feature-item">Pembayaran QRIS &amp; Transfer Bank BRI</div>
           </div>
         </div>
       </div>
@@ -466,7 +472,7 @@
         <div class="topbar-actions">
           <span class="cloud-pill" id="cloud-status-pill"><span class="cloud-dot"></span><span id="cloud-status-text">Mode Lokal</span></span>
           <div class="user-pill"><span id="hdr-user-name">Peserta</span><span class="role-tag" id="hdr-role-badge">Tamu</span></div>
-          <button type="button" class="btn btn-soft btn-sm admin-only hidden" data-action="open-modal" data-modal="modal-hero-edit">Edit Tampilan</button>
+          <button type="button" class="btn btn-soft btn-sm admin-only hidden" data-action="open-modal" data-modal="modal-hero-edit">Edit Tampilan &amp; QRIS</button>
           <button type="button" class="btn btn-soft btn-sm admin-only hidden" data-action="open-modal" data-modal="modal-firebase">Firebase</button>
           <button type="button" class="btn btn-outline btn-sm admin-only hidden" data-action="open-modal" data-modal="modal-admin-cred">Kredensial</button>
           <button type="button" class="btn btn-outline btn-sm admin-only hidden" data-action="open-modal" data-modal="modal-sheet">Google Sheets</button>
@@ -483,7 +489,7 @@
             <span class="hero-eyebrow" id="hero-eyebrow-text">Trip Pendakian Termurah + Antar Jemput Basecamp</span>
             <h2 id="hero-welcome-title">Selamat Datang di KreatorFai Trip</h2>
             <p class="hero-promo-caption" id="hero-welcome-caption">
-              Nikmati paket Open Trip &amp; Private Trip hemat untuk 39 jalur gunung populer di Pulau Jawa, lengkap dengan fasilitas antar jemput langsung ke basecamp.
+              Nikmati paket Open Trip &amp; Private Trip hemat untuk jalur gunung populer di Pulau Jawa, lengkap dengan fasilitas antar jemput langsung ke basecamp.
             </p>
             <div class="hero-highlights">
               <span class="hero-highlight-tag" id="hero-tag-1">Tarif Trip Paling Hemat</span>
@@ -504,7 +510,7 @@
             </div>
             <div class="showcase-footer">
               <div class="showcase-dots" id="showcase-dots"></div>
-              <span id="showcase-counter">1 / 39</span>
+              <span id="showcase-counter">1 / 14</span>
             </div>
           </div>
         </div>
@@ -512,7 +518,7 @@
 
       <!-- STATS -->
       <section class="stats-grid">
-        <div class="stat-card"><div class="stat-label">Total Jalur</div><div class="stat-value" id="stat-routes">39</div></div>
+        <div class="stat-card"><div class="stat-label">Total Jalur</div><div class="stat-value" id="stat-routes">14</div></div>
         <div class="stat-card"><div class="stat-label">Total Peserta</div><div class="stat-value" id="stat-total">0</div></div>
         <div class="stat-card"><div class="stat-label">Paket Tektok</div><div class="stat-value" id="stat-tektok">0</div></div>
         <div class="stat-card"><div class="stat-label">Paket Camp</div><div class="stat-value" id="stat-camp">0</div></div>
@@ -533,7 +539,7 @@
         <div class="section-header">
           <div>
             <h2 class="section-title">Katalog Gunung &amp; Pricelist Paket</h2>
-            <p class="section-sub">Rincian harga, Include, dan Exclude paket Tektok serta Camp untuk setiap jalur.</p>
+            <p class="section-sub">Rincian harga, foto jalur, Include, dan Exclude paket Tektok serta Camp.</p>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <button type="button" class="btn btn-outline btn-sm" data-action="sync-now">Muat Ulang Cloud</button>
@@ -559,7 +565,7 @@
         <div class="section-header">
           <div>
             <h2 class="section-title">Formulir Pendaftaran Pendakian</h2>
-            <p class="section-sub">Lengkapi biodata SIMAKSI, kontak darurat, jalur tujuan, dan bukti transfer BANK BRI.</p>
+            <p class="section-sub">Lengkapi biodata SIMAKSI, kontak darurat, jalur tujuan, serta pembayaran via QRIS atau Transfer BANK BRI.</p>
           </div>
         </div>
         <form id="trip-reg-form" class="reg-layout">
@@ -644,17 +650,34 @@
             </div>
 
             <div class="form-block">
-              <div class="form-block-title">4. Pembayaran &amp; Bukti Transfer BANK BRI</div>
-              <div class="bank-box">
-                <div style="font-size:12px;font-weight:700;color:var(--primary);">Rekening Resmi BANK BRI a.n. LUKMAN / KREATORFAI TRIP</div>
+              <div class="form-block-title">4. Metode Pembayaran &amp; Bukti Bayar</div>
+              <div class="form-group">
+                <label class="form-label" for="reg-pay-method">Pilih Metode Pembayaran</label>
+                <select id="reg-pay-method" class="form-control" required>
+                  <option value="Transfer Bank BRI">Transfer Bank BRI (a.n. AHMAD NADHIF ARFAI)</option>
+                  <option value="QRIS">QRIS (Scan Barcode All E-Wallet &amp; Mobile Banking)</option>
+                </select>
+              </div>
+
+              <!-- BOX TRANSFER BANK BRI -->
+              <div id="pay-box-bri" class="bank-box">
+                <div style="font-size:12px;font-weight:700;color:var(--primary);">Rekening Resmi BANK BRI a.n. AHMAD NADHIF ARFAI</div>
                 <div class="bank-row">
-                  <span class="rek-number" id="bri-rek-text">688001025614536</span>
+                  <span class="rek-number" id="bri-rek-text">679401036317537</span>
                   <button type="button" class="btn btn-soft btn-sm" data-action="copy-rek">Salin No. Rekening</button>
                 </div>
               </div>
+
+              <!-- BOX QRIS -->
+              <div id="pay-box-qris" class="qris-box hidden">
+                <div style="font-size:12.5px;font-weight:800;color:var(--accent);">Pembayaran QRIS KreatorFai Trip (a.n. AHMAD NADHIF ARFAI)</div>
+                <div id="qris-image-container"></div>
+                <div id="qris-action-row" style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px;"></div>
+              </div>
+
               <div class="grid-2">
                 <div class="form-group">
-                  <label class="form-label" for="reg-pay-type">Jenis Pembayaran</label>
+                  <label class="form-label" for="reg-pay-type">Status / Jenis Pembayaran</label>
                   <select id="reg-pay-type" class="form-control">
                     <option value="DP">DP (Down Payment)</option>
                     <option value="Lunas">Bayar Lunas</option>
@@ -662,14 +685,14 @@
                   </select>
                 </div>
                 <div class="form-group">
-                  <label class="form-label" for="reg-pay-amount">Nominal Ditransfer (Rp)</label>
+                  <label class="form-label" for="reg-pay-amount">Nominal Dibayarkan (Rp)</label>
                   <input type="number" id="reg-pay-amount" class="form-control" min="0" step="1000" value="0" required />
                 </div>
               </div>
               <div class="form-group" style="margin-bottom:0;">
-                <label class="form-label" for="reg-proof">Unggah Foto Bukti Transfer (JPG/PNG)</label>
+                <label class="form-label" for="reg-proof">Unggah Foto Bukti Transfer / QRIS (JPG/PNG)</label>
                 <input type="file" id="reg-proof" class="form-control" accept="image/*" />
-                <img id="reg-proof-preview" class="proof-thumb hidden" alt="Preview Bukti Transfer" />
+                <img id="reg-proof-preview" class="proof-thumb hidden" alt="Preview Bukti Pembayaran" />
               </div>
             </div>
           </div>
@@ -680,6 +703,7 @@
             <div class="summary-row"><span>Paket</span><strong id="sum-pkg">TEKTOK</strong></div>
             <div class="summary-row"><span>Tanggal</span><strong id="sum-date">-</strong></div>
             <div class="summary-row"><span>Antar Jemput</span><strong id="sum-shuttle">Tidak</strong></div>
+            <div class="summary-row"><span>Metode Bayar</span><strong id="sum-pay-method">Transfer Bank BRI</strong></div>
             <div class="summary-row"><span>Estimasi Tarif Paket</span><strong id="sum-total">Rp 0</strong></div>
             <div class="summary-row"><span>Nominal Dibayar</span><strong id="sum-pay-now" style="color:var(--success);">Rp 0</strong></div>
             <button type="submit" class="btn btn-primary btn-block" style="margin-top:14px;">Kirim Pendaftaran Sekarang</button>
@@ -692,7 +716,7 @@
         <div class="section-header">
           <div>
             <h2 class="section-title">Data Peserta Terdaftar</h2>
-            <p class="section-sub">Admin dapat mengedit biodata, jalur, paket, bukti transfer, maupun status pembayaran peserta.</p>
+            <p class="section-sub">Admin dapat mengedit biodata, jalur, paket, metode pembayaran, bukti bayar, maupun status pembayaran peserta.</p>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <input type="search" id="part-search" class="form-control" style="max-width:220px;min-height:36px;" placeholder="Cari nama / gunung..." />
@@ -705,7 +729,7 @@
           </div>
         </div>
         <div class="privacy-banner" id="privacy-notice">
-          Mode Tamu Aktif: NIK, Nomor WA, Alamat, Kontak Darurat, dan Bukti Transfer peserta lain disensor otomatis demi privasi.
+          Mode Tamu Aktif: NIK, Nomor WA, Alamat, Kontak Darurat, dan Bukti Pembayaran peserta lain disensor otomatis demi privasi.
         </div>
         <div class="table-wrap">
           <table>
@@ -718,7 +742,7 @@
                 <th>Paket</th>
                 <th>Antar Jemput</th>
                 <th>Pembayaran</th>
-                <th>Bukti TF</th>
+                <th>Bukti Bayar</th>
                 <th class="admin-only hidden">Aksi Admin</th>
               </tr>
             </thead>
@@ -835,6 +859,13 @@
         <hr style="border:none;border-top:1px solid var(--border-subtle);margin:10px 0;" />
         <div class="grid-2">
           <div class="form-group">
+            <label class="form-label" for="ep-pay-method">Metode Pembayaran</label>
+            <select id="ep-pay-method" class="form-control">
+              <option value="Transfer Bank BRI">Transfer Bank BRI</option>
+              <option value="QRIS">QRIS</option>
+            </select>
+          </div>
+          <div class="form-group">
             <label class="form-label" for="ep-status">Status Pembayaran</label>
             <select id="ep-status" class="form-control">
               <option value="Pending">Pending</option>
@@ -842,17 +873,17 @@
               <option value="Lunas">Lunas</option>
             </select>
           </div>
-          <div class="form-group">
-            <label class="form-label" for="ep-paid">Nominal Terbayar (Rp)</label>
-            <input type="number" id="ep-paid" class="form-control" min="0" step="1000" required />
-          </div>
         </div>
         <div class="form-group">
-          <label class="form-label" for="ep-proof-file">Bukti Transfer (Unggah Baru untuk Mengganti)</label>
+          <label class="form-label" for="ep-paid">Nominal Terbayar (Rp)</label>
+          <input type="number" id="ep-paid" class="form-control" min="0" step="1000" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="ep-proof-file">Bukti Pembayaran (Unggah Baru untuk Mengganti)</label>
           <input type="file" id="ep-proof-file" class="form-control" accept="image/*" />
-          <img id="ep-proof-preview" class="proof-thumb hidden" alt="Bukti Transfer Peserta" />
+          <img id="ep-proof-preview" class="proof-thumb hidden" alt="Bukti Pembayaran Peserta" />
           <label style="display:inline-flex;align-items:center;gap:6px;font-size:12px;margin-top:6px;cursor:pointer;">
-            <input type="checkbox" id="ep-remove-proof" /> Hapus lampiran bukti transfer saat ini
+            <input type="checkbox" id="ep-remove-proof" /> Hapus lampiran bukti pembayaran saat ini
           </label>
         </div>
         <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px;">
@@ -863,7 +894,7 @@
     </div>
   </div>
 
-  <!-- MODAL: TAMBAH / EDIT JALUR GUNUNG -->
+  <!-- MODAL: TAMBAH / EDIT JALUR GUNUNG + FOTO -->
   <div id="modal-route" class="modal-backdrop hidden">
     <div class="modal-card">
       <div class="modal-header">
@@ -873,40 +904,58 @@
       <form id="form-route">
         <input type="hidden" id="mr-id" />
         <div class="grid-2">
-          <div class="form-group"><label class="form-label">Nama Gunung</label><input type="text" id="mr-mtn" class="form-control" required /></div>
-          <div class="form-group"><label class="form-label">Jalur Via</label><input type="text" id="mr-via" class="form-control" required /></div>
+          <div class="form-group"><label class="form-label" for="mr-mtn">Nama Gunung</label><input type="text" id="mr-mtn" class="form-control" required /></div>
+          <div class="form-group"><label class="form-label" for="mr-via">Jalur Via</label><input type="text" id="mr-via" class="form-control" required /></div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="mr-photo-file">Foto Gunung / Jalur (Tambah atau Ganti Foto)</label>
+          <input type="file" id="mr-photo-file" class="form-control" accept="image/*" />
+          <img id="mr-photo-preview" class="proof-thumb hidden" alt="Preview Foto Gunung" />
+          <div style="display:flex;gap:8px;align-items:center;margin-top:6px;">
+            <button type="button" id="mr-remove-photo-btn" class="btn btn-danger btn-sm hidden" data-action="remove-route-photo">Hapus Foto Jalur</button>
+            <span class="form-hint">Jika tidak ada foto, otomatis memakai ilustrasi gunung.</span>
+          </div>
         </div>
         <div class="grid-2">
-          <div class="form-group"><label class="form-label">Harga Paket TEKTOK (Rp)</label><input type="number" id="mr-tektok" class="form-control" min="0" step="5000" required /></div>
-          <div class="form-group"><label class="form-label">Harga Paket CAMP (Rp)</label><input type="number" id="mr-camp" class="form-control" min="0" step="5000" required /></div>
+          <div class="form-group"><label class="form-label" for="mr-tektok">Harga Paket TEKTOK (Rp)</label><input type="number" id="mr-tektok" class="form-control" min="0" step="5000" required /></div>
+          <div class="form-group"><label class="form-label" for="mr-camp">Harga Paket CAMP (Rp)</label><input type="number" id="mr-camp" class="form-control" min="0" step="5000" required /></div>
         </div>
         <div class="grid-2">
-          <div class="form-group"><label class="form-label">Include Tektok</label><textarea id="mr-inc-t" class="form-control" required></textarea></div>
-          <div class="form-group"><label class="form-label">Exclude Tektok</label><textarea id="mr-exc-t" class="form-control" required></textarea></div>
+          <div class="form-group"><label class="form-label" for="mr-inc-t">Include Tektok</label><textarea id="mr-inc-t" class="form-control" required></textarea></div>
+          <div class="form-group"><label class="form-label" for="mr-exc-t">Exclude Tektok</label><textarea id="mr-exc-t" class="form-control" required></textarea></div>
         </div>
         <div class="grid-2">
-          <div class="form-group"><label class="form-label">Include Camp</label><textarea id="mr-inc-c" class="form-control" required></textarea></div>
-          <div class="form-group"><label class="form-label">Exclude Camp</label><textarea id="mr-exc-c" class="form-control" required></textarea></div>
+          <div class="form-group"><label class="form-label" for="mr-inc-c">Include Camp</label><textarea id="mr-inc-c" class="form-control" required></textarea></div>
+          <div class="form-group"><label class="form-label" for="mr-exc-c">Exclude Camp</label><textarea id="mr-exc-c" class="form-control" required></textarea></div>
         </div>
         <button type="submit" class="btn btn-primary btn-block">Simpan Jalur Gunung</button>
       </form>
     </div>
   </div>
 
-  <!-- MODAL: EDIT TAMPILAN HERO -->
+  <!-- MODAL: EDIT TAMPILAN HERO & QRIS -->
   <div id="modal-hero-edit" class="modal-backdrop hidden">
     <div class="modal-card">
-      <div class="modal-header"><h3 class="modal-title">Edit Tampilan Awal</h3><button type="button" class="btn btn-outline btn-sm" data-action="close-modal">Tutup</button></div>
+      <div class="modal-header"><h3 class="modal-title">Edit Tampilan Awal &amp; Barcode QRIS</h3><button type="button" class="btn btn-outline btn-sm" data-action="close-modal">Tutup</button></div>
       <form id="form-hero-edit">
-        <div class="form-group"><label class="form-label">Label Atas (Eyebrow)</label><input type="text" id="he-eyebrow" class="form-control" required /></div>
-        <div class="form-group"><label class="form-label">Judul Utama</label><input type="text" id="he-title" class="form-control" required /></div>
-        <div class="form-group"><label class="form-label">Deskripsi Promo</label><textarea id="he-caption" class="form-control" required></textarea></div>
+        <div class="form-group"><label class="form-label" for="he-eyebrow">Label Atas (Eyebrow)</label><input type="text" id="he-eyebrow" class="form-control" required /></div>
+        <div class="form-group"><label class="form-label" for="he-title">Judul Utama</label><input type="text" id="he-title" class="form-control" required /></div>
+        <div class="form-group"><label class="form-label" for="he-caption">Deskripsi Promo</label><textarea id="he-caption" class="form-control" required></textarea></div>
         <div class="grid-2">
-          <div class="form-group"><label class="form-label">Tag Highlight 1</label><input type="text" id="he-t1" class="form-control" /></div>
-          <div class="form-group"><label class="form-label">Tag Highlight 2</label><input type="text" id="he-t2" class="form-control" /></div>
+          <div class="form-group"><label class="form-label" for="he-t1">Tag Highlight 1</label><input type="text" id="he-t1" class="form-control" /></div>
+          <div class="form-group"><label class="form-label" for="he-t2">Tag Highlight 2</label><input type="text" id="he-t2" class="form-control" /></div>
         </div>
-        <div class="form-group"><label class="form-label">Tag Highlight 3</label><input type="text" id="he-t3" class="form-control" /></div>
-        <button type="submit" class="btn btn-primary btn-block">Simpan Tampilan</button>
+        <div class="form-group"><label class="form-label" for="he-t3">Tag Highlight 3</label><input type="text" id="he-t3" class="form-control" /></div>
+        <hr style="border:none;border-top:1px solid var(--border-subtle);margin:12px 0;" />
+        <div class="form-group">
+          <label class="form-label" for="he-qris-file">Gambar Barcode QRIS Resmi (Opsional - Tampil di Form Bayar)</label>
+          <input type="file" id="he-qris-file" class="form-control" accept="image/*" />
+          <img id="he-qris-preview" class="proof-thumb hidden" alt="Preview QRIS" />
+          <div style="margin-top:6px;">
+            <button type="button" id="he-remove-qris-btn" class="btn btn-danger btn-sm hidden" data-action="remove-qris-photo">Hapus Gambar QRIS</button>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Simpan Tampilan &amp; QRIS</button>
       </form>
     </div>
   </div>
@@ -947,11 +996,11 @@
     </div>
   </div>
 
-  <!-- MODAL: LIHAT BUKTI TRANSFER -->
+  <!-- MODAL: LIHAT GAMBAR (BUKTI TRANSFER / QRIS) -->
   <div id="modal-proof-view" class="modal-backdrop hidden">
     <div class="modal-card" style="text-align:center;">
-      <div class="modal-header"><h3 class="modal-title">Bukti Transfer Peserta</h3><button type="button" class="btn btn-outline btn-sm" data-action="close-modal">Tutup</button></div>
-      <img id="pv-img" style="max-height:68vh;margin:0 auto;border-radius:10px;" alt="Bukti Transfer" />
+      <div class="modal-header"><h3 class="modal-title" id="pv-title">Bukti Pembayaran Peserta</h3><button type="button" class="btn btn-outline btn-sm" data-action="close-modal">Tutup</button></div>
+      <img id="pv-img" style="max-height:68vh;margin:0 auto;border-radius:10px;" alt="Pratinjau Gambar" />
       <p id="pv-caption" class="form-hint" style="margin-top:8px;"></p>
     </div>
   </div>
@@ -970,6 +1019,13 @@
       };
       var DEFAULT_FIREBASE_URL = 'https://kreatorfaitrip-f8cc4-default-rtdb.asia-southeast1.firebasedatabase.app/';
       var DEFAULT_SHEET_URL = 'https://script.google.com/macros/s/AKfycbwcQmScP22Lh3Mn99kbmWn_BFyIEn3nVmKLoLlI9PK5o-KmNjGjFVDgE4tpV4zHF0uy/exec';
+      var BRI_REK_NUMBER = '679401036317537';
+      var BRI_REK_OWNER = 'AHMAD NADHIF ARFAI';
+
+      var DEFAULT_INC_TEKTOK = 'Simaksi, Guide & Porter, P3K Standart, Dokumentasi Video & Foto Sepuasnya';
+      var DEFAULT_INC_CAMP = 'Cooming Soon';
+      var DEFAULT_EXC_TEKTOK = 'Transportasi ke Basecamp, Logistik/Makan Pribadi, Headlamp & Tracking Pole, Porter Pribadi Dan Perlengkapan Lainnya';
+      var DEFAULT_EXC_CAMP = 'Cooming Soon';
 
       /* ==================== SECURITY & SANITIZATION ==================== */
       function esc(str) {
@@ -995,7 +1051,7 @@
         return 'Rp ' + (Number(num) || 0).toLocaleString('id-ID');
       }
 
-      /* ==================== DEFAULT 39 JALUR GUNUNG ==================== */
+      /* ==================== DEFAULT JALUR GUNUNG ==================== */
       var RAW_ROUTES = [
         ['Gunung Merbabu', 'Via Selo', 200000, 0],
         ['Gunung Sindoro', 'Via Kledung', 200000, 0],
@@ -1010,7 +1066,7 @@
         ['Gunung Andong', 'Via Pendem', 160000, 0],
         ['Gunung Ungaran', 'Via Perantunan', 200000, 0],
         ['Gunung Bismo', 'Via Sikunir', 200000, 0],
-        ['Gunung Kembang', 'Via Blembem', 200000, 0],
+        ['Gunung Kembang', 'Via Blembem', 200000, 0]
       ];
 
       function buildDefaultRoutes() {
@@ -1021,12 +1077,38 @@
             via: r[1],
             tektokPrice: r[2],
             campPrice: r[3],
-            incTektok: 'Tiket SIMAKSI, Guide Pendamping, P3K Standar, Dokumentasi Foto/Video, Air Mineral 1.5L',
-            excTektok: 'Transport Antar Jemput (Opsional), Logistik Pribadi, Jaket/Headlamp, Porter Pribadi',
-            incCamp: 'Tiket SIMAKSI, Tenda Kapasitas 4, Alat Masak & Nesting, Makan 2x di Gunung, Guide & P3K',
-            excCamp: 'Transport Antar Jemput (Opsional), Sleeping Bag & Matras Pribadi, Camilan, Porter Pribadi'
+            photoUrl: '',
+            incTektok: DEFAULT_INC_TEKTOK,
+            excTektok: DEFAULT_EXC_TEKTOK,
+            incCamp: DEFAULT_INC_CAMP,
+            excCamp: DEFAULT_EXC_CAMP
           };
         });
+      }
+
+      function migrateRoutePolicies(routesList) {
+        var changed = false;
+        var updated = routesList.map(function (r) {
+          var item = Object.assign({ photoUrl: '' }, r);
+          if (!item.incTektok || item.incTektok.indexOf('Tiket SIMAKSI, Guide Pendamping') !== -1) {
+            item.incTektok = DEFAULT_INC_TEKTOK;
+            changed = true;
+          }
+          if (!item.excTektok || item.excTektok.indexOf('Transport Antar Jemput (Opsional), Logistik Pribadi') !== -1) {
+            item.excTektok = DEFAULT_EXC_TEKTOK;
+            changed = true;
+          }
+          if (!item.incCamp || item.incCamp.indexOf('Tiket SIMAKSI, Tenda Kapasitas 4') !== -1) {
+            item.incCamp = DEFAULT_INC_CAMP;
+            changed = true;
+          }
+          if (!item.excCamp || item.excCamp.indexOf('Transport Antar Jemput (Opsional), Sleeping Bag') !== -1) {
+            item.excCamp = DEFAULT_EXC_CAMP;
+            changed = true;
+          }
+          return item;
+        });
+        return { list: updated, changed: changed };
       }
 
       /* ==================== STATE & STORAGE ==================== */
@@ -1055,7 +1137,7 @@
         try {
           localStorage.setItem(key, JSON.stringify(val));
         } catch (e) {
-          showToast('Penyimpanan lokal penuh. Hapus lampiran foto lama jika diperlukan.', 'error');
+          showToast('Penyimpanan lokal penuh. Hapus foto lama yang tidak terpakai.', 'error');
         }
       }
 
@@ -1080,26 +1162,40 @@
         saveJSON(STORAGE_KEYS.SHEET, savedSheetUrl);
       }
 
+      var initialRoutes = loadJSON(STORAGE_KEYS.ROUTES, null) || buildDefaultRoutes();
+      var migratedInit = migrateRoutePolicies(initialRoutes);
+      if (migratedInit.changed) {
+        saveJSON(STORAGE_KEYS.ROUTES, migratedInit.list);
+      }
+
+      var savedHero = loadJSON(STORAGE_KEYS.HERO, {
+        eyebrow: 'Trip Pendakian Termurah + Antar Jemput Basecamp',
+        title: 'Selamat Datang di KreatorFai Trip',
+        caption: 'Nikmati paket Open Trip & Private Trip hemat untuk jalur gunung populer di Pulau Jawa, lengkap dengan fasilitas antar jemput langsung ke basecamp.',
+        t1: 'Tarif Trip Paling Hemat',
+        t2: 'Antar Jemput Basecamp',
+        t3: 'Paket Tektok & Camp Lengkap',
+        qrisUrl: ''
+      });
+      if (typeof savedHero.qrisUrl === 'undefined') savedHero.qrisUrl = '';
+
       var state = {
-        routes: loadJSON(STORAGE_KEYS.ROUTES, null) || buildDefaultRoutes(),
+        routes: migratedInit.list,
         participants: loadJSON(STORAGE_KEYS.PARTICIPANTS, []),
         users: loadJSON(STORAGE_KEYS.USERS, []),
         session: loadJSON(STORAGE_KEYS.SESSION, null),
         adminCred: savedAdminCred,
-        hero: loadJSON(STORAGE_KEYS.HERO, {
-          eyebrow: 'Trip Pendakian Termurah + Antar Jemput Basecamp',
-          title: 'Selamat Datang di KreatorFai Trip',
-          caption: 'Nikmati paket Open Trip & Private Trip hemat untuk 39 jalur gunung populer di Pulau Jawa, lengkap dengan fasilitas antar jemput langsung ke basecamp.',
-          t1: 'Tarif Trip Paling Hemat',
-          t2: 'Antar Jemput Basecamp',
-          t3: 'Paket Tektok & Camp Lengkap'
-        }),
+        hero: savedHero,
         firebase: savedFirebase,
         sheetUrl: savedSheetUrl,
         selectedMountainFilter: 'ALL',
         slideIndex: 0,
         regProofDataUrl: '',
-        epNewProofDataUrl: null
+        epNewProofDataUrl: null,
+        mrNewPhotoDataUrl: null,
+        mrRemovePhoto: false,
+        heNewQrisDataUrl: null,
+        heRemoveQris: false
       };
 
       var toastTimer = null;
@@ -1112,7 +1208,7 @@
       }
 
       /* ==================== IMAGE COMPRESSION ==================== */
-      function compressImageFile(file, callback) {
+      function compressImageFile(file, maxW, quality, callback) {
         if (!file || !file.type || file.type.indexOf('image/') !== 0) {
           showToast('File harus berupa gambar (JPG/PNG/WebP).', 'error');
           return;
@@ -1121,7 +1217,6 @@
         reader.onload = function (ev) {
           var img = new Image();
           img.onload = function () {
-            var maxW = 900;
             var w = img.width;
             var h = img.height;
             if (w > maxW) {
@@ -1133,7 +1228,7 @@
             canvas.height = h;
             var ctx = canvas.getContext('2d');
             ctx.drawImage(img, 0, 0, w, h);
-            callback(canvas.toDataURL('image/jpeg', 0.72));
+            callback(canvas.toDataURL('image/jpeg', quality));
           };
           img.src = ev.target.result;
         };
@@ -1189,19 +1284,23 @@
           .then(function (r) { return r.json(); })
           .then(function (data) {
             if (data) {
+              var needsPush = false;
               var cloudRoutes = normalizeList(data.routes);
               if (cloudRoutes.length) {
-                state.routes = cloudRoutes;
+                var mig = migrateRoutePolicies(cloudRoutes);
+                state.routes = mig.list;
                 saveJSON(STORAGE_KEYS.ROUTES, state.routes);
+                if (mig.changed) needsPush = true;
               }
               if (data.participants !== undefined) {
                 state.participants = normalizeList(data.participants);
                 saveJSON(STORAGE_KEYS.PARTICIPANTS, state.participants);
               }
               if (data.hero) {
-                state.hero = data.hero;
+                state.hero = Object.assign({ qrisUrl: '' }, data.hero);
                 saveJSON(STORAGE_KEYS.HERO, state.hero);
               }
+              if (needsPush) pushCloudState();
               populateRouteSelects();
               renderAll();
               if (!silent) showToast('Data berhasil disinkronkan dari Firebase!', 'success');
@@ -1346,7 +1445,29 @@
         }
       });
 
-      /* ==================== RENDERING: HERO, SLIDER, STATS, CATALOG ==================== */
+      /* ==================== RENDERING: HERO, SLIDER, QRIS, STATS, CATALOG ==================== */
+      function renderQrisPaymentBox() {
+        var container = document.getElementById('qris-image-container');
+        var actions = document.getElementById('qris-action-row');
+        var isAdmin = state.session && state.session.role === 'admin';
+
+        if (state.hero.qrisUrl) {
+          container.innerHTML = '<img src="' + esc(state.hero.qrisUrl) + '" class="qris-preview-img" alt="QRIS KreatorFai Trip" />';
+          actions.innerHTML =
+            '<button type="button" class="btn btn-soft btn-sm" data-action="view-qris-full">Perbesar QRIS</button>' +
+            '<a href="' + esc(state.hero.qrisUrl) + '" download="QRIS-KreatorFai-Trip.jpg" class="btn btn-outline btn-sm">Unduh Gambar QRIS</a>';
+        } else {
+          container.innerHTML =
+            '<div style="background:#FFF;border:1px dashed #A78BFA;border-radius:10px;padding:14px;margin:8px 0;font-size:12.5px;color:var(--text-muted);">' +
+              'Scan QRIS Resmi <strong>KreatorFai Trip (a.n. AHMAD NADHIF ARFAI)</strong> melalui DANA, GoPay, OVO, ShopeePay, atau Mobile Banking.<br/>' +
+              '<span style="font-size:11.5px;color:var(--text-light);">Jika barcode QRIS belum tampil, silakan hubungi WhatsApp Admin (0821-3691-5198) atau gunakan metode Transfer Bank BRI.</span>' +
+            '</div>';
+          actions.innerHTML = isAdmin
+            ? '<button type="button" class="btn btn-soft btn-sm" data-action="open-modal" data-modal="modal-hero-edit">+ Unggah Barcode QRIS Sekarang</button>'
+            : '';
+        }
+      }
+
       function renderHeroAndSlider() {
         document.getElementById('hero-eyebrow-text').textContent = state.hero.eyebrow;
         document.getElementById('hero-welcome-title').textContent = state.hero.title;
@@ -1355,6 +1476,8 @@
         document.getElementById('hero-tag-2').textContent = state.hero.t2;
         document.getElementById('hero-tag-3').textContent = state.hero.t3;
 
+        renderQrisPaymentBox();
+
         var track = document.getElementById('showcase-track');
         var dots = document.getElementById('showcase-dots');
         if (!state.routes.length) return;
@@ -1362,14 +1485,18 @@
 
         track.innerHTML = state.routes.map(function (r, idx) {
           var count = state.participants.filter(function (p) { return p.routeId === r.id; }).length;
-          return '<div class="showcase-slide">' +
-            '<div class="showcase-media">' +
-              '<svg viewBox="0 0 600 180" width="100%" height="100%" preserveAspectRatio="none">' +
+          var mediaHtml = r.photoUrl
+            ? '<img src="' + esc(r.photoUrl) + '" alt="' + esc(r.mountain + ' ' + r.via) + '" loading="lazy" />'
+            : '<svg viewBox="0 0 600 180" width="100%" height="100%" preserveAspectRatio="none">' +
                 '<defs><linearGradient id="slG' + idx + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#38BDF8"/><stop offset="50%" stop-color="#3B82F6"/><stop offset="100%" stop-color="#8B5CF6"/></linearGradient></defs>' +
                 '<rect width="600" height="180" fill="url(#slG' + idx + ')" opacity="0.35"/>' +
                 '<polygon points="0,180 140,55 290,145 430,40 600,180" fill="#1E3A8A" opacity="0.32"/>' +
                 '<polygon points="80,180 260,70 460,180" fill="#FFFFFF" opacity="0.45"/>' +
-              '</svg>' +
+              '</svg>';
+
+          return '<div class="showcase-slide">' +
+            '<div class="showcase-media">' +
+              mediaHtml +
               '<span class="showcase-badge-left">Jalur #' + (idx + 1) + '</span>' +
               '<span class="showcase-badge-right">' + count + ' Peserta Terdaftar</span>' +
             '</div>' +
@@ -1380,7 +1507,7 @@
               '</div>' +
               '<div class="showcase-prices">' +
                 '<div class="showcase-price-box"><div class="showcase-price-lbl">PAKET TEKTOK</div><div class="showcase-price-val">' + formatRp(r.tektokPrice) + '</div></div>' +
-                '<div class="showcase-price-box"><div class="showcase-price-lbl camp">PAKET CAMP</div><div class="showcase-price-val">' + formatRp(r.campPrice) + '</div></div>' +
+                '<div class="showcase-price-box"><div class="showcase-price-lbl camp">PAKET CAMP</div><div class="showcase-price-val">' + (Number(r.campPrice) > 0 ? formatRp(r.campPrice) : 'Cooming Soon') + '</div></div>' +
               '</div>' +
             '</div>' +
           '</div>';
@@ -1435,28 +1562,43 @@
 
         document.getElementById('mountain-grid').innerHTML = filtered.map(function (r) {
           var count = state.participants.filter(function (p) { return p.routeId === r.id; }).length;
-          var incText = viewMode === 'CAMP' ? r.incCamp : r.incTektok;
-          var excText = viewMode === 'CAMP' ? r.excCamp : r.excTektok;
-          return '<article class="mtn-card">' +
-            '<div class="mtn-media">' +
-              '<svg viewBox="0 0 400 135" width="100%" height="100%" preserveAspectRatio="none">' +
+          var mediaHtml = r.photoUrl
+            ? '<img src="' + esc(r.photoUrl) + '" alt="' + esc(r.mountain + ' ' + r.via) + '" loading="lazy" />'
+            : '<svg viewBox="0 0 400 135" width="100%" height="100%" preserveAspectRatio="none">' +
                 '<polygon points="0,135 110,35 230,115 330,25 400,135" fill="#2563EB" opacity="0.24"/>' +
                 '<polygon points="60,135 190,50 350,135" fill="#FFFFFF" opacity="0.5"/>' +
-              '</svg>' +
+              '</svg>';
+
+          var incBlockHtml = '';
+          var excBlockHtml = '';
+          if (viewMode === 'TEKTOK') {
+            incBlockHtml = '<strong>Include (Tektok):</strong> ' + esc(r.incTektok);
+            excBlockHtml = '<strong>Exclude (Tektok):</strong> ' + esc(r.excTektok);
+          } else if (viewMode === 'CAMP') {
+            incBlockHtml = '<strong>Include (Camp):</strong> ' + esc(r.incCamp);
+            excBlockHtml = '<strong>Exclude (Camp):</strong> ' + esc(r.excCamp);
+          } else {
+            incBlockHtml = '<strong>Include:</strong><br/>• <strong>Tektok:</strong> ' + esc(r.incTektok) + '<br/>• <strong>Camp:</strong> ' + esc(r.incCamp);
+            excBlockHtml = '<strong>Exclude:</strong><br/>• <strong>Tektok:</strong> ' + esc(r.excTektok) + '<br/>• <strong>Camp:</strong> ' + esc(r.excCamp);
+          }
+
+          return '<article class="mtn-card">' +
+            '<div class="mtn-media">' +
+              mediaHtml +
               '<span class="mtn-booked-badge">' + count + ' Peserta</span>' +
             '</div>' +
             '<div class="mtn-body">' +
               '<div><h3 class="mtn-title">' + esc(r.mountain) + '</h3><div class="mtn-via">' + esc(r.via) + '</div></div>' +
               '<div class="pkg-compare">' +
                 '<div class="pkg-box"><div class="pkg-tag">PAKET TEKTOK</div><div class="pkg-price">' + formatRp(r.tektokPrice) + '</div></div>' +
-                '<div class="pkg-box"><div class="pkg-tag camp">PAKET CAMP</div><div class="pkg-price">' + formatRp(r.campPrice) + '</div></div>' +
+                '<div class="pkg-box"><div class="pkg-tag camp">PAKET CAMP</div><div class="pkg-price">' + (Number(r.campPrice) > 0 ? formatRp(r.campPrice) : 'Cooming Soon') + '</div></div>' +
               '</div>' +
-              '<div class="inc-exc-block inc-block"><strong>Include (' + (viewMode === 'CAMP' ? 'Camp' : 'Tektok') + '):</strong> ' + esc(incText) + '</div>' +
-              '<div class="inc-exc-block exc-block"><strong>Exclude:</strong> ' + esc(excText) + '</div>' +
+              '<div class="inc-exc-block inc-block">' + incBlockHtml + '</div>' +
+              '<div class="inc-exc-block exc-block">' + excBlockHtml + '</div>' +
               '<div class="mtn-actions">' +
                 '<button type="button" class="btn btn-primary btn-sm btn-block" data-action="book-route" data-id="' + esc(r.id) + '">Daftar Jalur Ini</button>' +
                 (isAdmin ? '<div class="admin-card-tools">' +
-                  '<button type="button" class="btn btn-outline btn-sm" data-action="edit-route" data-id="' + esc(r.id) + '">Edit Jalur</button>' +
+                  '<button type="button" class="btn btn-outline btn-sm" data-action="edit-route" data-id="' + esc(r.id) + '">Edit Jalur &amp; Foto</button>' +
                   '<button type="button" class="btn btn-danger btn-sm" data-action="del-route" data-id="' + esc(r.id) + '">Hapus</button>' +
                 '</div>' : '') +
               '</div>' +
@@ -1468,7 +1610,8 @@
       /* ==================== REGISTRATION & SUMMARY ==================== */
       function populateRouteSelects() {
         var optionsHtml = state.routes.map(function (r) {
-          return '<option value="' + esc(r.id) + '">' + esc(r.mountain + ' - ' + r.via) + ' (Tektok ' + formatRp(r.tektokPrice) + ' | Camp ' + formatRp(r.campPrice) + ')</option>';
+          var campTxt = Number(r.campPrice) > 0 ? formatRp(r.campPrice) : 'Cooming Soon';
+          return '<option value="' + esc(r.id) + '">' + esc(r.mountain + ' - ' + r.via) + ' (Tektok ' + formatRp(r.tektokPrice) + ' | Camp ' + campTxt + ')</option>';
         }).join('');
         document.getElementById('reg-route').innerHTML = optionsHtml;
         document.getElementById('ep-route').innerHTML = optionsHtml;
@@ -1480,17 +1623,22 @@
         var pkg = document.getElementById('reg-pkg').value;
         var dateVal = document.getElementById('reg-date').value || '-';
         var shuttle = document.getElementById('reg-shuttle').value;
+        var payMethod = document.getElementById('reg-pay-method').value;
         var payAmount = Number(document.getElementById('reg-pay-amount').value) || 0;
         var routeObj = state.routes.find(function (r) { return r.id === routeId; }) || state.routes[0];
 
         document.getElementById('reg-pickup-wrap').classList.toggle('hidden', shuttle !== 'Ya');
+        document.getElementById('pay-box-bri').classList.toggle('hidden', payMethod !== 'Transfer Bank BRI');
+        document.getElementById('pay-box-qris').classList.toggle('hidden', payMethod !== 'QRIS');
+
         if (routeObj) {
           var price = pkg === 'CAMP' ? routeObj.campPrice : routeObj.tektokPrice;
           document.getElementById('sum-route').textContent = routeObj.mountain + ' (' + routeObj.via + ')';
           document.getElementById('sum-pkg').textContent = pkg;
           document.getElementById('sum-date').textContent = dateVal;
           document.getElementById('sum-shuttle').textContent = shuttle;
-          document.getElementById('sum-total').textContent = formatRp(price);
+          document.getElementById('sum-pay-method').textContent = payMethod;
+          document.getElementById('sum-total').textContent = (pkg === 'CAMP' && Number(price) === 0) ? 'Cooming Soon' : formatRp(price);
           document.getElementById('sum-pay-now').textContent = formatRp(payAmount);
         }
       }
@@ -1498,7 +1646,7 @@
       document.getElementById('reg-proof').addEventListener('change', function (e) {
         var file = e.target.files[0];
         if (!file) return;
-        compressImageFile(file, function (dataUrl) {
+        compressImageFile(file, 900, 0.72, function (dataUrl) {
           state.regProofDataUrl = dataUrl;
           var prev = document.getElementById('reg-proof-preview');
           prev.src = dataUrl;
@@ -1506,7 +1654,7 @@
         });
       });
 
-      ['reg-route', 'reg-pkg', 'reg-date', 'reg-shuttle', 'reg-pay-amount'].forEach(function (id) {
+      ['reg-route', 'reg-pkg', 'reg-date', 'reg-shuttle', 'reg-pay-method', 'reg-pay-amount'].forEach(function (id) {
         document.getElementById(id).addEventListener('change', updateRegSummary);
         document.getElementById(id).addEventListener('input', updateRegSummary);
       });
@@ -1534,6 +1682,7 @@
           pkg: pkg,
           shuttle: document.getElementById('reg-shuttle').value,
           pickup: document.getElementById('reg-pickup').value.trim(),
+          payMethod: document.getElementById('reg-pay-method').value,
           status: document.getElementById('reg-pay-type').value,
           totalPrice: price,
           paidAmount: Number(document.getElementById('reg-pay-amount').value) || 0,
@@ -1589,6 +1738,7 @@
           tbody.innerHTML = list.map(function (p, i) {
             var stClass = p.status === 'Lunas' ? 'badge-lunas' : (p.status === 'DP' ? 'badge-dp' : 'badge-pending');
             var pkgClass = p.pkg === 'CAMP' ? 'badge-camp' : 'badge-tektok';
+            var methodLabel = p.payMethod || 'Transfer Bank BRI';
             var detailHtml = isAdmin
               ? '<div style="font-size:11px;color:var(--text-muted);">NIK: ' + esc(p.nik) + ' • WA: ' + esc(p.wa) + '<br/>Darurat: ' + esc(p.emName) + ' (' + esc(p.emPhone) + ')</div>'
               : '<div style="font-size:11px;color:var(--text-light);">NIK: ' + maskText(p.nik, 4) + ' • WA: ' + maskText(p.wa, 4) + '</div>';
@@ -1614,14 +1764,13 @@
               '<td>' + esc(p.date) + '</td>' +
               '<td><span class="badge ' + pkgClass + '">' + esc(p.pkg) + '</span></td>' +
               '<td>' + esc(p.shuttle) + (p.shuttle === 'Ya' && p.pickup ? '<br/><small>' + esc(p.pickup) + '</small>' : '') + '</td>' +
-              '<td><span class="badge ' + stClass + '">' + esc(p.status) + '</span><br/><small>' + formatRp(p.paidAmount) + '</small></td>' +
+              '<td><span class="badge ' + stClass + '">' + esc(p.status) + '</span><br/><small>' + formatRp(p.paidAmount) + '</small><br/><span class="badge badge-method">' + esc(methodLabel) + '</span></td>' +
               '<td>' + proofHtml + '</td>' +
               adminCell +
             '</tr>';
           }).join('');
         }
 
-        // Shuttle Table
         var shuttles = state.participants.filter(function (p) { return p.shuttle === 'Ya'; });
         var sTbody = document.getElementById('shuttle-tbody');
         if (!shuttles.length) {
@@ -1642,7 +1791,7 @@
         }
       }
 
-      /* ==================== ADMIN EDIT PESERTA (BIODATA, JALUR, PAKET, BUKTI TF) ==================== */
+      /* ==================== ADMIN EDIT PESERTA ==================== */
       function openEditParticipantModal(partId) {
         var p = state.participants.find(function (x) { return x.id === partId; });
         if (!p) return;
@@ -1660,6 +1809,7 @@
         document.getElementById('ep-pkg').value = p.pkg || 'TEKTOK';
         document.getElementById('ep-shuttle').value = p.shuttle || 'Tidak';
         document.getElementById('ep-pickup').value = p.pickup || '';
+        document.getElementById('ep-pay-method').value = p.payMethod || 'Transfer Bank BRI';
         document.getElementById('ep-status').value = p.status || 'Pending';
         document.getElementById('ep-paid').value = p.paidAmount || 0;
         document.getElementById('ep-proof-file').value = '';
@@ -1678,7 +1828,7 @@
       document.getElementById('ep-proof-file').addEventListener('change', function (e) {
         var file = e.target.files[0];
         if (!file) return;
-        compressImageFile(file, function (dataUrl) {
+        compressImageFile(file, 900, 0.72, function (dataUrl) {
           state.epNewProofDataUrl = dataUrl;
           var prev = document.getElementById('ep-proof-preview');
           prev.src = dataUrl;
@@ -1722,6 +1872,7 @@
           pkg: pkg,
           shuttle: document.getElementById('ep-shuttle').value,
           pickup: document.getElementById('ep-pickup').value.trim(),
+          payMethod: document.getElementById('ep-pay-method').value,
           status: document.getElementById('ep-status').value,
           totalPrice: routeObj ? (pkg === 'CAMP' ? routeObj.campPrice : routeObj.tektokPrice) : old.totalPrice,
           paidAmount: Number(document.getElementById('ep-paid').value) || 0,
@@ -1736,14 +1887,37 @@
         showToast('Biodata, paket & status peserta berhasil diperbarui!', 'success');
       });
 
-      /* ==================== ADMIN ROUTE & SETTINGS MODALS ==================== */
+      /* ==================== ADMIN ROUTE (WITH PHOTO EDIT/ADD/DELETE) ==================== */
+      document.getElementById('mr-photo-file').addEventListener('change', function (e) {
+        var file = e.target.files[0];
+        if (!file) return;
+        compressImageFile(file, 780, 0.72, function (dataUrl) {
+          state.mrNewPhotoDataUrl = dataUrl;
+          state.mrRemovePhoto = false;
+          var prev = document.getElementById('mr-photo-preview');
+          prev.src = dataUrl;
+          prev.classList.remove('hidden');
+          document.getElementById('mr-remove-photo-btn').classList.remove('hidden');
+        });
+      });
+
       document.getElementById('form-route').addEventListener('submit', function (e) {
         e.preventDefault();
         var id = document.getElementById('mr-id').value;
+        var existing = id ? state.routes.find(function (x) { return x.id === id; }) : null;
+
+        var finalPhoto = existing && existing.photoUrl ? existing.photoUrl : '';
+        if (state.mrRemovePhoto) {
+          finalPhoto = '';
+        } else if (state.mrNewPhotoDataUrl) {
+          finalPhoto = state.mrNewPhotoDataUrl;
+        }
+
         var obj = {
           id: id || ('rt_' + Date.now()),
           mountain: document.getElementById('mr-mtn').value.trim(),
           via: document.getElementById('mr-via').value.trim(),
+          photoUrl: finalPhoto,
           tektokPrice: Number(document.getElementById('mr-tektok').value) || 0,
           campPrice: Number(document.getElementById('mr-camp').value) || 0,
           incTektok: document.getElementById('mr-inc-t').value.trim(),
@@ -1762,24 +1936,46 @@
         closeAllModals();
         populateRouteSelects();
         renderAll();
-        showToast('Data jalur gunung berhasil disimpan!', 'success');
+        showToast('Data & foto jalur gunung berhasil disimpan!', 'success');
+      });
+
+      /* ==================== HERO & QRIS SETTINGS MODAL ==================== */
+      document.getElementById('he-qris-file').addEventListener('change', function (e) {
+        var file = e.target.files[0];
+        if (!file) return;
+        compressImageFile(file, 720, 0.8, function (dataUrl) {
+          state.heNewQrisDataUrl = dataUrl;
+          state.heRemoveQris = false;
+          var prev = document.getElementById('he-qris-preview');
+          prev.src = dataUrl;
+          prev.classList.remove('hidden');
+          document.getElementById('he-remove-qris-btn').classList.remove('hidden');
+        });
       });
 
       document.getElementById('form-hero-edit').addEventListener('submit', function (e) {
         e.preventDefault();
+        var finalQris = state.hero.qrisUrl || '';
+        if (state.heRemoveQris) {
+          finalQris = '';
+        } else if (state.heNewQrisDataUrl) {
+          finalQris = state.heNewQrisDataUrl;
+        }
+
         state.hero = {
           eyebrow: document.getElementById('he-eyebrow').value.trim(),
           title: document.getElementById('he-title').value.trim(),
           caption: document.getElementById('he-caption').value.trim(),
           t1: document.getElementById('he-t1').value.trim(),
           t2: document.getElementById('he-t2').value.trim(),
-          t3: document.getElementById('he-t3').value.trim()
+          t3: document.getElementById('he-t3').value.trim(),
+          qrisUrl: finalQris
         };
         saveJSON(STORAGE_KEYS.HERO, state.hero);
         pushCloudState();
         closeAllModals();
         renderHeroAndSlider();
-        showToast('Tampilan awal berhasil diperbarui!', 'success');
+        showToast('Tampilan awal & QRIS berhasil diperbarui!', 'success');
       });
 
       document.getElementById('form-firebase').addEventListener('submit', function (e) {
@@ -1831,12 +2027,25 @@
 
       function openModal(id) {
         if (id === 'modal-hero-edit') {
+          state.heNewQrisDataUrl = null;
+          state.heRemoveQris = false;
           document.getElementById('he-eyebrow').value = state.hero.eyebrow;
           document.getElementById('he-title').value = state.hero.title;
           document.getElementById('he-caption').value = state.hero.caption;
           document.getElementById('he-t1').value = state.hero.t1;
           document.getElementById('he-t2').value = state.hero.t2;
           document.getElementById('he-t3').value = state.hero.t3;
+          document.getElementById('he-qris-file').value = '';
+          var qPrev = document.getElementById('he-qris-preview');
+          var qRmBtn = document.getElementById('he-remove-qris-btn');
+          if (state.hero.qrisUrl) {
+            qPrev.src = state.hero.qrisUrl;
+            qPrev.classList.remove('hidden');
+            qRmBtn.classList.remove('hidden');
+          } else {
+            qPrev.classList.add('hidden');
+            qRmBtn.classList.add('hidden');
+          }
         } else if (id === 'modal-firebase') {
           document.getElementById('fb-url').value = state.firebase.url || '';
           document.getElementById('fb-secret').value = state.firebase.secret || '';
@@ -1888,14 +2097,24 @@
           updateRegSummary();
           switchTab('register');
         } else if (act === 'open-add-route') {
+          state.mrNewPhotoDataUrl = null;
+          state.mrRemovePhoto = false;
           document.getElementById('mr-title').textContent = 'Tambah Jalur Gunung Baru';
           document.getElementById('form-route').reset();
           document.getElementById('mr-id').value = '';
+          document.getElementById('mr-inc-t').value = DEFAULT_INC_TEKTOK;
+          document.getElementById('mr-exc-t').value = DEFAULT_EXC_TEKTOK;
+          document.getElementById('mr-inc-c').value = DEFAULT_INC_CAMP;
+          document.getElementById('mr-exc-c').value = DEFAULT_EXC_CAMP;
+          document.getElementById('mr-photo-preview').classList.add('hidden');
+          document.getElementById('mr-remove-photo-btn').classList.add('hidden');
           openModal('modal-route');
         } else if (act === 'edit-route') {
           var r = state.routes.find(function (x) { return x.id === btn.getAttribute('data-id'); });
           if (!r) return;
-          document.getElementById('mr-title').textContent = 'Edit Jalur Gunung';
+          state.mrNewPhotoDataUrl = null;
+          state.mrRemovePhoto = false;
+          document.getElementById('mr-title').textContent = 'Edit Jalur Gunung & Foto';
           document.getElementById('mr-id').value = r.id;
           document.getElementById('mr-mtn').value = r.mountain;
           document.getElementById('mr-via').value = r.via;
@@ -1905,7 +2124,33 @@
           document.getElementById('mr-exc-t').value = r.excTektok;
           document.getElementById('mr-inc-c').value = r.incCamp;
           document.getElementById('mr-exc-c').value = r.excCamp;
+          document.getElementById('mr-photo-file').value = '';
+
+          var rPrev = document.getElementById('mr-photo-preview');
+          var rRmBtn = document.getElementById('mr-remove-photo-btn');
+          if (r.photoUrl) {
+            rPrev.src = r.photoUrl;
+            rPrev.classList.remove('hidden');
+            rRmBtn.classList.remove('hidden');
+          } else {
+            rPrev.classList.add('hidden');
+            rRmBtn.classList.add('hidden');
+          }
           openModal('modal-route');
+        } else if (act === 'remove-route-photo') {
+          state.mrNewPhotoDataUrl = null;
+          state.mrRemovePhoto = true;
+          document.getElementById('mr-photo-file').value = '';
+          document.getElementById('mr-photo-preview').classList.add('hidden');
+          document.getElementById('mr-remove-photo-btn').classList.add('hidden');
+          showToast('Foto ditandai untuk dihapus. Klik Simpan Jalur Gunung untuk menerapkan.');
+        } else if (act === 'remove-qris-photo') {
+          state.heNewQrisDataUrl = null;
+          state.heRemoveQris = true;
+          document.getElementById('he-qris-file').value = '';
+          document.getElementById('he-qris-preview').classList.add('hidden');
+          document.getElementById('he-remove-qris-btn').classList.add('hidden');
+          showToast('Gambar QRIS ditandai untuk dihapus. Klik Simpan untuk menerapkan.');
         } else if (act === 'del-route') {
           if (!confirm('Hapus jalur gunung ini dari katalog?')) return;
           var rId = btn.getAttribute('data-id');
@@ -1929,13 +2174,23 @@
         } else if (act === 'view-proof') {
           var pt = state.participants.find(function (x) { return x.id === btn.getAttribute('data-id'); });
           if (pt && pt.proofUrl) {
+            document.getElementById('pv-title').textContent = 'Bukti Pembayaran Peserta';
             document.getElementById('pv-img').src = pt.proofUrl;
-            document.getElementById('pv-caption').textContent = pt.name + ' • ' + pt.status + ' (' + formatRp(pt.paidAmount) + ')';
+            document.getElementById('pv-caption').textContent = pt.name + ' • ' + (pt.payMethod || 'Transfer Bank BRI') + ' • ' + pt.status + ' (' + formatRp(pt.paidAmount) + ')';
+            openModal('modal-proof-view');
+          }
+        } else if (act === 'view-qris-full') {
+          if (state.hero.qrisUrl) {
+            document.getElementById('pv-title').textContent = 'QRIS KreatorFai Trip';
+            document.getElementById('pv-img').src = state.hero.qrisUrl;
+            document.getElementById('pv-caption').textContent = 'Scan QRIS resmi a.n. ' + BRI_REK_OWNER;
             openModal('modal-proof-view');
           }
         } else if (act === 'copy-rek') {
-          navigator.clipboard.writeText('688001025614536').then(function () {
-            showToast('Nomor rekening BRI 688001025614536 disalin!', 'success');
+          navigator.clipboard.writeText(BRI_REK_NUMBER).then(function () {
+            showToast('No. Rekening BRI ' + BRI_REK_NUMBER + ' a.n. ' + BRI_REK_OWNER + ' disalin!', 'success');
+          }).catch(function () {
+            showToast('No. Rekening BRI: ' + BRI_REK_NUMBER + ' a.n. ' + BRI_REK_OWNER, 'success');
           });
         } else if (act === 'sync-now') {
           pullCloudState(false);
